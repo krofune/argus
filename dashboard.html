@@ -288,6 +288,8 @@ td.mut{color:var(--tx3)}
 .dash{display:flex;flex-direction:column;min-height:0}.dash .ph{gap:0;align-items:center}.dash .ph h1{color:var(--tx);font-size:15px;font-weight:600;margin-right:14px}.dtabs{border:0;gap:20px;height:43px;align-self:flex-start;margin-left:4px}.dtabs button{font-size:13px;color:var(--tx2);border:0;border-bottom:2px solid transparent;background:none;padding:0 1px;height:100%;border-radius:0;outline:none;box-shadow:none;display:flex;align-items:center}.dtabs button:focus,.dtabs button:focus-visible{outline:none;box-shadow:none}.dtabs button:hover{color:var(--tx)}.dtabs button.on{color:var(--tx);border-bottom-color:var(--ac);font-weight:500}
 .dpop{font-size:12px;color:var(--tx2);text-decoration:none;border:1px solid var(--line);padding:4px 10px;background:#fff}.dpop:hover{color:var(--ac);border-color:#b9c2ce}
 .dframe{flex:1;min-height:0;position:relative}.dframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#eef1f5}
+.dplan{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#eef1f5}.dplan-in{text-align:center;background:#fff;border:1px solid var(--line);padding:28px 40px;border-radius:3px}
+.dplan-k{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:8px}.dplan p{margin:0;font-size:13px;color:var(--tx2)}
 
 body{min-width:1200px}
 .rail a{text-decoration:none}
@@ -429,13 +431,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </nav>
 
   <section class="work dash">
-    <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
-    <div class="dframe"><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
+    <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="office">오피스</button><button data-k="logi">물류센터</button><button data-k="hotel">호텔</button><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
+    <div class="dframe"><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe><div class="dplan" id="dbp-office"><div class="dplan-in"><div class="dplan-k">오피스 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div><div class="dplan" id="dbp-logi"><div class="dplan-in"><div class="dplan-k">물류센터 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div><div class="dplan" id="dbp-hotel"><div class="dplan-in"><div class="dplan-k">호텔 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div></div>
   </section>
 </div>
-<script>(function(){var V="8c40ac40",K=["dc","cons","abs","apt"],B=document.querySelectorAll(".dtabs button");
-function go(k){if(K.indexOf(k)<0)k=K[0];B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+<script>(function(){var V="8c40ac40",K=["dc","cons","abs","apt"],P=["office","logi","hotel"],B=document.querySelectorAll(".dtabs button");
+function go(k){if(K.indexOf(k)<0&&P.indexOf(k)<0)k=K[0];B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
+ P.forEach(function(x){document.getElementById("dbp-"+x).style.display=x===k?"flex":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;
- document.getElementById("dpop").href="npf-"+k+".html?v="+V;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}
+ var d=document.getElementById("dpop");d.style.visibility=P.indexOf(k)<0?"visible":"hidden";d.href="npf-"+k+".html?v="+V;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}
 B.forEach(function(b){b.onclick=function(){go(b.dataset.k)}});addEventListener("hashchange",function(){go(location.hash.slice(1))});go(location.hash.slice(1));})();</script></body></html>
