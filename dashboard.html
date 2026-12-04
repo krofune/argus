@@ -432,13 +432,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section class="work dash">
     <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="office">오피스</button><button data-k="logi">물류센터</button><button data-k="hotel">호텔</button><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
-    <div class="dframe"><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe><div class="dplan" id="dbp-office"><div class="dplan-in"><div class="dplan-k">오피스 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div><div class="dplan" id="dbp-logi"><div class="dplan-in"><div class="dplan-k">물류센터 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div><div class="dplan" id="dbp-hotel"><div class="dplan-in"><div class="dplan-k">호텔 대시보드</div><p>준비 중입니다. 데이터 출처와 화면 구성을 정리한 뒤 열 예정입니다.</p></div></div></div>
+    <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="8c40ac40",K=["dc","cons","abs","apt"],P=["office","logi","hotel"],B=document.querySelectorAll(".dtabs button");
-function go(k){if(K.indexOf(k)<0&&P.indexOf(k)<0)k=K[0];B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+<script>(function(){var V="6ea45a0f",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+function go(k){if(K.indexOf(k)<0)k="dc";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
- P.forEach(function(x){document.getElementById("dbp-"+x).style.display=x===k?"flex":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;
  var d=document.getElementById("dpop");d.style.visibility=P.indexOf(k)<0?"visible":"hidden";d.href="npf-"+k+".html?v="+V;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}
 B.forEach(function(b){b.onclick=function(){go(b.dataset.k)}});addEventListener("hashchange",function(){go(location.hash.slice(1))});go(location.hash.slice(1));})();</script></body></html>
