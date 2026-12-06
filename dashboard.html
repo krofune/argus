@@ -429,14 +429,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a href="fs.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h5v11M10 21V6h5v15"/><path d="m14 12 3-3 2 2 3-3"/></svg>F/S검토</a>
     <a href="legal.html" class=""><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>법률검토</a>
   </nav>
-
+<script>try{sessionStorage.setItem("argusIn","1")}catch(e){}</script>
   <section class="work dash">
     <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="office">오피스</button><button data-k="logi">물류센터</button><button data-k="hotel">호텔</button><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
     <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
 <script>(function(){var V="6ea45a0f",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
-function go(k){if(K.indexOf(k)<0)k="dc";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+function go(k){if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;
  var d=document.getElementById("dpop");d.style.visibility=P.indexOf(k)<0?"visible":"hidden";d.href="npf-"+k+".html?v="+V;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}

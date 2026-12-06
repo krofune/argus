@@ -491,11 +491,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a href="fs.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h5v11M10 21V6h5v15"/><path d="m14 12 3-3 2 2 3-3"/></svg>F/S검토</a>
     <a href="legal.html" class=""><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>법률검토</a>
   </nav>
-
-<section class="work">
-<div class="ph"><h1>리서치 센터</h1><div class="tabs"><a href="#news" data-v="news">뉴스</a><a href="#" data-v="cat">카테고리</a><a href="#h" data-v="h">하우스별</a><a href="#f" data-v="f">발간 피드</a><a href="#cov" data-v="cov">커버리지</a><a href="#ms" data-v="ms">마켓 사운딩</a></div><span class="sp"></span><label class="srch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="리포트 제목 · 하우스 검색"></label></div>
-<div id="view"></div>
-</section></div>
 <script>// Argus 워크스페이스 — RedOps식 검토 보드. 로그인하면 Argus 서버(Supabase ws_*)에 저장해 초대한 멤버와 함께 보고 편집한다.
 // 브라우저(localStorage)에는 화면을 빨리 띄우기 위한 사본만 둔다. 서버 표가 아직 없으면 예전처럼 이 브라우저에만 저장.
 // 모든 페이지에서 불러와 window.ARGUS_WS(추가 API)를 제공하고, #wsapp이 있는 페이지(workspace.html)에서는 보드 전체를 그린다.
@@ -904,6 +899,11 @@ render();
 addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const sp=h.get('space');if(sp&&sp!==S.cur&&S.spaces.some(s=>s.id===sp)){S.cur=sp;render()}const it=h.get('item');if(it&&(!$('#wdlg .task')||$('#wdlg .task').dataset.id!==it)&&S.items.some(i=>i.id===it))detail(it)});
 })();
 </script>
+<script>try{sessionStorage.setItem("argusIn","1")}catch(e){}</script>
+<section class="work">
+<div class="ph"><h1>리서치 센터</h1><div class="tabs"><a href="#news" data-v="news">뉴스</a><a href="#" data-v="cat">카테고리</a><a href="#h" data-v="h">하우스별</a><a href="#f" data-v="f">발간 피드</a><a href="#cov" data-v="cov">커버리지</a><a href="#ms" data-v="ms">마켓 사운딩</a></div><span class="sp"></span><label class="srch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="리포트 제목 · 하우스 검색"></label></div>
+<div id="view"></div>
+</section></div>
 <script>
 const CATS=[['office','오피스'],['residential','주거'],['retail','리테일'],['logistics','물류·산업'],['hotel','호텔'],['datacenter','데이터센터'],['capital','투자·금융'],['outlook','시장전망'],['etc','기타']];
 const SUBORDER={'오피스':['분기 마켓리포트','권역 분석','투자·거래','임차·수요','공급·개발'],'물류·산업':['마켓리포트','산업·지산','투자·거래','콜드체인'],'리테일':['마켓리포트','상권 분석','트렌드'],'호텔':['호텔 시장','숙박 동향','호텔 투자','관광·인바운드'],'데이터센터':['마켓리포트','투자·개발','전력·인프라'],'주거':['지표·시장','임대·리빙','정책·공급','기타'],'투자·금융':['투자자 동향','거래 리뷰','리츠·자본시장','투자 리포트'],'시장전망':['연간 전망','분기 지표','시장 리포트'],'기타':['정책·도시계획','기타']};
