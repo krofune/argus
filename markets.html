@@ -352,6 +352,7 @@ table.heat td.cu{font-weight:600;font-size:12px;padding:0 8px}table.heat td.cu .
 .anim .ar{animation:mkFade .8s .35s ease-out both}.anim .el{animation:mkFade .35s ease-out both}
 @keyframes mkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes mkFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.anim .ln,.anim .ar,.anim .el{animation:none}}
+table.mt td.lv b{font-weight:600}table.mt td.lv small{display:block;font-size:10px;color:var(--tx3);font-weight:400}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -522,17 +523,19 @@ const gapOf=pts=>{if(pts._g)return pts._g;const d=pts.slice(1).map((p,i)=>p.t-pt
 const nice=x=>{if(!(x>0))return 1;const e=10**Math.floor(Math.log10(x)),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
 function chart(W,H,ser,o={}){
   const dual=ser.some(s=>s.ax===1),U=o.units||[o.unit],Z=o.zeros||[o.zero];
-  const P={l:50,r:82+(dual?52:0),t:dual?24:14,b:26},PR=W-P.r;const vis=s=>s.pts.filter(p=>p.t>=(o.t0??-1e9));
+  const P={l:50,r:82,t:dual?24:14,b:26};let PR=W-P.r;const vis=s=>s.pts.filter(p=>p.t>=(o.t0??-1e9));
   const all=ser.flatMap(vis);if(!all.length)return `<div class="empty">표시할 값이 없습니다.</div>`;
   let t0=o.t0??Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t));if(t1-t0<.5){t0-=.25;t1+=.25}
   const ext=ax=>{const v=ser.filter(s=>(s.ax||0)===ax).flatMap(vis).map(p=>p.y);if(!v.length)return null;let mn=Math.min(...v),mx=Math.max(...v);const pad=(mx-mn)*.06||Math.abs(mx)*.1||1;mn=Z[ax]&&mn>=0?0:mn-pad;mx+=pad;return [mn,mx]};
   const e0=ext(0)||ext(1),e1=dual?ext(1):null;let st0=nice((e0[1]-e0[0])/10),a0=Math.floor(e0[0]/st0)*st0;const n=Math.max(2,Math.ceil((e0[1]-a0)/st0-1e-9));
   const AX=[[a0,a0+st0*n]];if(e1){let s1=nice((e1[1]-e1[0])/n),a1=Math.floor(e1[0]/s1)*s1;for(let k=0;k<20&&a1+s1*n<e1[1]-1e-9;k++){s1=nice(s1*1.001);a1=Math.floor(e1[0]/s1)*s1}AX[1]=[a1,a1+s1*n]}
+  const fx=v=>f1(+v.toPrecision(10)),tw=ax=>Math.max(...Array.from({length:n+1},(_,i)=>fx(AX[ax][0]+(AX[ax][1]-AX[ax][0])*i/n).length))*6.4+14;
+  P.l=Math.max(42,tw(0));if(AX[1]){P.r=82+tw(1)};PR=W-P.r;
   const X=t=>P.l+(t-t0)/(t1-t0)*(PR-P.l),Y=(v,ax=0)=>{const [a,b]=AX[ax]||AX[0];return P.t+(1-(v-a)/(b-a))*(H-P.t-P.b)};
-  const fx=v=>f1(+v.toPrecision(10));let g='';const gid='g'+Math.random().toString(36).slice(2,7);
+  let g='';const gid='g'+Math.random().toString(36).slice(2,7);
   for(let i=0;i<=n;i++){const y=P.t+(1-i/n)*(H-P.t-P.b);g+=`<line x1="${P.l}" x2="${PR}" y1="${y}" y2="${y}" stroke="${i?'#eef0f4':'#c9ced8'}"/><text x="${P.l-8}" y="${y+3.5}" text-anchor="end" class="ax">${fx(AX[0][0]+(AX[0][1]-AX[0][0])*i/n)}</text>`;
-    if(AX[1])g+=`<text x="${W-46}" y="${y+3.5}" class="ax">${fx(AX[1][0]+(AX[1][1]-AX[1][0])*i/n)}</text>`}
-  if(dual){g+=`<text x="${P.l-8}" y="11" text-anchor="end" class="axu">${esc(U[0]||'')} 좌</text><text x="${W-46}" y="11" class="axu">우 ${esc(U[1]||'')}</text>`}
+    if(AX[1])g+=`<text x="${W-P.r+82+6}" y="${y+3.5}" class="ax">${fx(AX[1][0]+(AX[1][1]-AX[1][0])*i/n)}</text>`}
+  if(dual){g+=`<text x="2" y="11" class="axu">좌 ${esc(U[0]||'')}</text><text x="${W-2}" y="11" text-anchor="end" class="axu">우 ${esc(U[1]||'')}</text>`}
   const ys=Math.ceil(t0),ye=Math.floor(t1),step=Math.max(1,Math.ceil((ye-ys+1)/10));for(let y=ys;y<=ye;y+=step)g+=`<line x1="${X(y)}" x2="${X(y)}" y1="${H-P.b}" y2="${H-P.b+4}" stroke="#c9ced8"/><line x1="${X(y)}" x2="${X(y)}" y1="${P.t}" y2="${H-P.b}" stroke="#f1f3f6"/><text x="${X(y)}" y="${H-8}" text-anchor="middle" class="ax">${y}</text>`;
   if(o.band){const by={};ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const k=p.t.toFixed(3);(by[k]=by[k]||[]).push(p.y)}));
     const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#3354c4" opacity=".07"/>`}}
@@ -605,8 +608,8 @@ function explorer(){
       <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
     <div class="chartbox">${sel.length?chart(cw(tc?0:280),340,ser,{t0,key:'ex'+st.sel.join()+st.span+st.mode,units:units.map(mu),zeros:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
       <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}</span>`).join('')}</div></div>
-    ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
-      return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}</td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v):'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
+    ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">최근값</th><th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
+      return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}</td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}</b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v):'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
   </div></div>`;
   $('#tq').oninput=e=>{st.q=e.target.value;const pos=e.target.selectionStart;explorer();const n=$('#tq');n.focus();n.setSelectionRange(pos,pos)};
   $$('.tree .th').forEach(h=>h.onclick=()=>{const k=h.dataset.h;st.open[k]=!h.classList.contains('op');explorer()});
