@@ -517,6 +517,8 @@ $('#updated').textContent=`KOREA CRE DB · 시계열 ${S.length.toLocaleString()
 
 // ── 공통 차트 (시간축 · 좌/우 2단위) — 오피스 대시보드 톤 · 첫 렌더 라인 드로우 · 끝값 라벨
 const TXC={'#9aabdc':'#6f84c6','#8b93a3':'#6b7383'};let lastKey='';
+// 시계열 간격(중앙값)의 1.6배를 넘으면 끊긴 구간으로 본다 — 연간·반기·분기·월간 모두
+const gapOf=pts=>{if(pts._g)return pts._g;const d=pts.slice(1).map((p,i)=>p.t-pts[i].t).sort((a,b)=>a-b);const m=d.length?d[d.length>>1]:1;return Object.defineProperty(pts,'_g',{value:m*1.6+.01})._g};
 const nice=x=>{if(!(x>0))return 1;const e=10**Math.floor(Math.log10(x)),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
 function chart(W,H,ser,o={}){
   const dual=ser.some(s=>s.ax===1),U=o.units||[o.unit],Z=o.zeros||[o.zero];
@@ -535,9 +537,10 @@ function chart(W,H,ser,o={}){
   if(o.band){const by={};ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const k=p.t.toFixed(3);(by[k]=by[k]||[]).push(p.y)}));
     const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#3354c4" opacity=".07"/>`}}
   const ends=[];let defs='';
-  ser.forEach((s,si)=>{const ps=vis(s),ax=s.ax||0;if(!ps.length)return;let d='';ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>(s.gap||.6);d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1)});
+  ser.forEach((s,si)=>{const ps=vis(s),ax=s.ax||0;if(!ps.length)return;let d='';const gt=s.gap||gapOf(s.pts);ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>gt;d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1);
+      const nx=ps[i+1],solo=(!i||gap)&&(!nx||nx.t-p.t>gt);if(solo)g+=`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.y,ax).toFixed(1)}" r="2.6" fill="${s.col}"/>`});
     if(si===0&&!o.band&&ser.length<=3&&ps.length>1){defs+=`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.col}" stop-opacity=".16"/><stop offset="1" stop-color="${s.col}" stop-opacity="0"/></linearGradient>`;
-      g+=`<path class="ar" d="${d.replace(/M/g,(m,i)=>i?'L':'M')}L${X(ps[ps.length-1].t).toFixed(1)},${H-P.b}L${X(ps[0].t).toFixed(1)},${H-P.b}Z" fill="url(#${gid})"/>`}
+      const ad=d.split('M').filter(x=>x.includes('L')).map(x=>{const q=x.split(/[ML]/).filter(Boolean),f=q[0].split(',')[0],l=q[q.length-1].split(',')[0];return `M${f},${H-P.b}L${q.join('L')}L${l},${H-P.b}Z`}).join('');if(ad)g+=`<path class="ar" d="${ad}" fill="url(#${gid})"/>`}
     g+=`<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||(si?1.8:2.2)}" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:${si*90}ms"/>`;
     const L=ps[ps.length-1];ends.push({x:X(L.t),y:Y(L.y,ax),col:s.col,si,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')})});
   ends.sort((a,b)=>a.y-b.y);const ly=ends.map(e=>e.y);for(let i=1;i<ly.length;i++)if(ly[i]<ly[i-1]+18)ly[i]=ly[i-1]+18;
@@ -556,7 +559,7 @@ function chart(W,H,ser,o={}){
 }
 const cw=side=>Math.max(560,Math.round(($('#ct')?.clientWidth||1300)-side-30));
 // 모드: 값 / 전기 대비 / 전년 대비 (y 계산)
-function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq'){const q=s.pts[i-1];y=q&&p.t-q.t<.6?p.v-q.v:null}
+function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq'){const q=s.pts[i-1];y=q&&p.t-q.t<=gapOf(s.pts)?p.v-q.v:null}
   if(mode==='yoy'){const q=s.pts.find(x=>Math.abs(x.t-(p.t-1))<.05);y=q?p.v-q.v:null}return {...p,y}}).filter(p=>p.y!=null);return {...s,pts}}
 
 // ── 상태
@@ -589,7 +592,7 @@ function explorer(){
       ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(units.length>=2&&!units.includes(s.u)));
         return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+')'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
   const span=st.span,tmax=Math.max(...(sel.length?sel:pool).flatMap(s=>s.pts.map(p=>p.t))),t0=span?tmax-span:null;
-  const ser=sel.map((s,i)=>({...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name,gap:/\.\d{2}$/.test(s.last.p)?.2:.6}));
+  const ser=sel.map((s,i)=>({...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}));
   const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-8);
   const yu=units.map(mu).join(' · 우 ');
   const tc=(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})();
