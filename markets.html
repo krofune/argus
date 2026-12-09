@@ -354,6 +354,7 @@ table.heat td.cu{font-weight:600;font-size:12px;padding:0 8px}table.heat td.cu .
 @media (prefers-reduced-motion:reduce){.anim .ln,.anim .ar,.anim .el{animation:none}}
 table.mt td.lv b{font-weight:600}table.mt td.lv small{display:block;font-size:10px;color:var(--tx3);font-weight:400}
 table.mt .ut{margin-left:6px;font-size:10px;color:var(--tx3);border:1px solid var(--line);border-radius:2px;padding:0 4px;font-weight:400}table.mt i.uu{font-style:normal;font-size:10px;font-weight:400;color:var(--tx3);margin-left:1px}
+.ph2 .vsep{width:1px;height:18px;background:var(--line);margin:0 2px}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -576,14 +577,14 @@ $('#tabs').innerHTML=[['ex','탐색기'],['cmp','발행사 비교'],['mon','공�
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>st.tab!=='mon'&&draw(),150)});
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.t;save();draw()};
 $('#assets').innerHTML=ASSETS.map(a=>`<button data-a="${a}">${a}</button>`).join('');
-$('#assets').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.asset=b.dataset.a;st.q='';
+const onAsset=e=>{const b=e.target.closest('button');if(!b)return;st.asset=b.dataset.a;st.q='';
   st.sel=st.sel.filter(i=>S.find(s=>s.ix===i)?.a===st.asset);
   if(!st.sel.length){const pool=S.filter(s=>s.a===st.asset).sort((a,b)=>b.pts.length-a.pts.length);const vac=pool.filter(s=>/^공실률/.test(s.m));const first=(vac.length?vac:pool)[0];
     if(first)st.sel=pool.filter(s=>s.h===first.h&&s.m===first.m&&s.u===first.u&&s.g===first.g).slice(0,4).map(s=>s.ix)}
   save();draw()};
 
 function draw(){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===st.tab));$$('#assets button').forEach(b=>b.classList.toggle('on',b.dataset.a===st.asset));
-  $('#assets').style.visibility=st.tab==='ex'?'':'hidden';({ex:explorer,cmp:compare,mon:monitor})[st.tab]()}
+  $('#assets').style.display='none';({ex:explorer,cmp:compare,mon:monitor})[st.tab]()}
 
 // ── A. 탐색기
 function explorer(){
@@ -607,6 +608,7 @@ function explorer(){
     <div class="tsel"><span>선택 <b>${sel.length}</b> / 6${units.length?` · 단위 <b>${esc(units.join(' / '))}</b>`:''}</span>${sel.length?'<button id="clr">모두 해제</button>':''}</div><div class="tl">${tree}</div></aside>
   <div class="exm">
     <div class="ph2">${tc?`<button class="sbt" data-tt="0" title="지표 목록 펼치기" aria-label="지표 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`:''}<b>${sel.length?esc(sel.length===1?sel[0].h+' · '+sel[0].name:[...new Set(sel.map(s=>s.m))].join(' · ')):'왼쪽에서 시계열을 고르세요'}</b><span class="s">${yu?esc(yu):''}</span><span class="sp"></span>
+      <div class="seg xa" id="xa">${ASSETS.map(a=>`<button data-a="${a}" class="${st.asset===a?'on':''}">${a}</button>`).join('')}</div><span class="vsep"></span>
       <div class="seg" id="span">${[[3,'3년'],[5,'5년'],[10,'10년'],[0,'전체']].map(([v,t])=>`<button data-v="${v}" class="${st.span===v?'on':''}">${t}</button>`).join('')}</div>
       <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비'],['idx','지수(=100)']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
     <div class="chartbox">${sel.length?chart(cw(tc?0:280),340,ser,{t0:IX?tb-.01:t0,key:'ex'+st.sel.join()+st.span+st.mode,orig:IX,units:IX?['']:units.map(mu),zeros:IX?[false]:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
@@ -619,6 +621,7 @@ function explorer(){
   $$('.tree input[type=checkbox]').forEach(c=>c.onchange=()=>{const ix=+c.dataset.ix;st.sel=c.checked?[...st.sel,ix]:st.sel.filter(x=>x!==ix);save();explorer()});
   $$('[data-tt]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('mk_tree',b.dataset.tt==='1'?'0':'1')}catch(e){}explorer()});
   $('#clr')&&($('#clr').onclick=()=>{st.sel=[];save();explorer()});
+  $('#xa').onclick=onAsset;
   $$('#span button').forEach(b=>b.onclick=()=>{st.span=+b.dataset.v;save();explorer()});
   $$('#mode button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.v;save();explorer()});
 }
