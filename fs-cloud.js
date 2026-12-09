@@ -113,7 +113,7 @@
     var box = $("#fsc-list");
     if (box.classList.contains("on")) { box.classList.remove("on"); return; }
     box.innerHTML = '<div class="fsc-li note">불러오는 중…</div>'; box.classList.add("on");
-    var r = await sb.from("fs_projects").select("id,name,kind,updated_at,user_id").order("updated_at", { ascending: false }).limit(200);
+    var r = await sb.from("fs_projects").select("id,name,kind,updated_at,user_id").not("kind", "like", "법률검토%").order("updated_at", { ascending: false }).limit(200);   // 법률검토 저장분은 법률검토 화면 목록에만
     if (r.error) { box.innerHTML = '<div class="fsc-li note">' + esc(needTable(r.error)) + "</div>"; return; }
     if (!r.data.length) { box.innerHTML = '<div class="fsc-li note">계정에 저장된 검토가 없습니다. 입력 후 [계정에 저장]을 눌러 주세요.</div>'; return; }
     box.innerHTML = r.data.map(function (p) {

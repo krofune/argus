@@ -495,7 +495,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <a href="listings.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>매물·공고</a>
     <a href="workspace.html" class=""><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M17 13.5v7M13.5 17h7"/></svg><span style="display:block;text-align:center;line-height:1.2;white-space:nowrap;letter-spacing:-.3px">워크<br>스페이스</span><b class="wsbadge" id="wsbadge"></b></a>
     <a href="fs.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h5v11M10 21V6h5v15"/><path d="m14 12 3-3 2 2 3-3"/></svg>F/S검토</a>
-    <a href="legal.html" class=""><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>법률검토</a>
+    <a href="legal.html" class=""><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>건축 인허가</a>
   </nav>
 
   <section class="work fsw">
@@ -520,7 +520,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="fsc-toast" class="fsc-toast"></div>
   </section>
 </div>
-<script>window.ArgusFSBase="";window.ArgusFSVer="5fbb0ad821";</script>
+<script>window.ArgusFSBase="";window.ArgusFSVer="abb1bad7f4";</script>
 <style>@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 .wmenu{position:fixed;z-index:200;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,36,59,.16);padding:5px;min-width:190px;border-radius:8px}
 .wmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;font-size:12.5px;color:var(--tx);border-radius:5px}
@@ -966,7 +966,7 @@ render();
 addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const sp=h.get('space');if(sp&&sp!==S.cur&&S.spaces.some(s=>s.id===sp)){S.cur=sp;render()}const it=h.get('item');if(it&&(!$('#wdlg .task')||$('#wdlg .task').dataset.id!==it)&&S.items.some(i=>i.id===it))detail(it)});
 })();
 </script>
-<script src="fs-host.js?v=5fbb0ad821"></script><script src="fs-app.js?v=5fbb0ad821"></script><script src="fs-cloud.js?v=5fbb0ad821"></script>
+<script src="fs-host.js?v=abb1bad7f4"></script><script src="fs-app.js?v=abb1bad7f4"></script><script src="fs-cloud.js?v=abb1bad7f4"></script>
 <script>window.ArgusFMVer="a42b4eb1e2";(function(){var FMV="a42b4eb1e2";function tab(){var fm=location.hash.indexOf("#/fm")===0;document.body.classList.toggle("fs-fm",fm);
 document.getElementById("fst-su").classList.toggle("on",!fm);document.getElementById("fst-fm").classList.toggle("on",fm);
 var f=document.getElementById("fmf");if(fm&&!f.getAttribute("src"))f.setAttribute("src","fm-app.html?v="+FMV);}
