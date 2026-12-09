@@ -701,7 +701,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     <div id="view">
   <div class="bar2 tbar2">
-    <nav class="ttabs" id="ttabs"><button data-t="민관">민관<small></small></button><i>|</i><button data-t="공매" class="on">공매<small></small></button><i>|</i><button data-t="공모사업">공모사업<small></small></button><i>|</i><button data-t="PF사업장">PF사업장<small></small></button><i>|</i><button data-t="all">전체보기<small></small></button></nav>
+    <nav class="ttabs" id="ttabs"><button data-t="민관" class="on">민관<small></small></button><i>|</i><button data-t="공매">공매<small></small></button><i>|</i><button data-t="공모사업">공모사업<small></small></button><i>|</i><button data-t="PF사업장">PF사업장<small></small></button><i>|</i><button data-t="all">전체보기<small></small></button></nav>
     <span class="cnt"><b class="num" id="cnt">0</b>건</span>
     <span class="sp"></span>
     <div class="tool" id="tsearch"><button class="tb" data-p="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>검색</span></button><input id="q" placeholder="물건명 · 주소 · 기관 · 물건관리번호"></div>
@@ -1163,7 +1163,7 @@ const CPI='<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="c
 const pyeong=m=>m?Math.round(m*.3025).toLocaleString()+'평':'';
 
 // ───── filters (RedOps 방식: 상단 탭 + 검색·정렬·필터 팝오버)
-let tab='공매',q='',shown=24,sortK='dday',sortD=1;
+let tab='민관',q='',shown=24,sortK='dday',sortD=1;
 const blank=()=>({st:new Set(),sido:'',org:'',cat:'',fail:'',d0:'',d1:'',p0:'',p1:'',fav:false,hid:false});
 let F=blank();
 const NEWD=new Date(TODAY-3*864e5).toISOString().slice(0,10);
