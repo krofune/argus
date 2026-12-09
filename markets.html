@@ -342,6 +342,16 @@ table.heat td.l{font-family:'IBM Plex Sans KR',sans-serif;min-width:110px}table.
 table.heat td.cu{font-weight:600;font-size:12px;padding:0 8px}table.heat td.cu .g{font-weight:400;font-size:10px}
 .kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 14px 16px}
 .mk{padding:12px 14px}.mk .l{font-size:11.5px;color:var(--tx3)}.mk .v{font-size:15px;margin:4px 0 2px}.mk .v .num{font-size:17px;font-weight:600;margin-left:6px}
+/* 차트 — 오피스 대시보드 톤 */
+.ax{font:10.5px var(--mono);fill:#5d6678}.axu{font:10px var(--mono);fill:#8b93a3}
+.ev{font:500 11px var(--mono);fill:#fff}
+.lg i{width:14px;height:3px;border-radius:2px}.lg em{font-style:normal;font-size:10px;color:#8b93a3;border:1px solid #dfe2e8;border-radius:2px;padding:0 4px;margin-left:5px}
+.tip{border:1px solid #dfe2e8!important;border-radius:4px;box-shadow:0 8px 24px rgba(27,34,48,.12)!important}
+.tip small{color:var(--tx3)}
+.anim .ln{stroke-dasharray:1;animation:mkDraw 1.1s cubic-bezier(.33,1,.68,1) both}
+.anim .ar{animation:mkFade .8s .35s ease-out both}.anim .el{animation:mkFade .35s ease-out both}
+@keyframes mkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes mkFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anim .ln,.anim .ar,.anim .el{animation:none}}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -492,7 +502,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DB=await (window.ARGUS_DATA?window.ARGUS_DATA('market'):fetch('market.json').then(r=>r.json()));
-const C=['#1f4e8c','#c47f2c','#2e7d5b','#7b5bc4','#5b8fd0','#b23b3b'];
+const C=['#16245e','#3354c4','#0e8f7b','#9aabdc','#c26a2e','#8b93a3']; // 오피스 대시보드 팔레트
 const CHK={'글':'원문 글자 일치','이':'이미지 재판독 일치','합':'이미지 판독 · 합계 검증','계':'계산·환산값 (원문 표기와 다름)'};
 // 기간 문자열 → 숫자 시간 (분기 중앙, 월 중앙, 반기 중앙, 연도 중앙)
 function T(p){let m;if(m=p.match(/^(\d{4})\.([1-4])Q$/))return +m[1]+(+m[2]-.5)/4;if(m=p.match(/^(\d{4})\.([12])H$/))return +m[1]+(+m[2]-.5)/2;
@@ -505,30 +515,46 @@ const fname=i=>(DB.files[i]||'').split(/[\\/]/).pop();
 const defOf=s=>DB.defs[s.id]||DB.defs[(s.id||'').split('·')[0]]||null;
 $('#updated').textContent=`KOREA CRE DB · 시계열 ${S.length.toLocaleString()}개 · 보고서 ${DB.files.length}건 · 기준 ${DB.updated}`;
 
-// ── 공통 차트 (시간축 · 단일 단위)
+// ── 공통 차트 (시간축 · 좌/우 2단위) — 오피스 대시보드 톤 · 첫 렌더 라인 드로우 · 끝값 라벨
+const TXC={'#9aabdc':'#6f84c6','#8b93a3':'#6b7383'};let lastKey='';
+const nice=x=>{if(!(x>0))return 1;const e=10**Math.floor(Math.log10(x)),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
 function chart(W,H,ser,o={}){
-  const P={l:46,r:14,t:12,b:24};const all=ser.flatMap(s=>s.pts).filter(p=>p.t>=(o.t0??-1e9));
-  if(!all.length)return `<div class="empty">표시할 값이 없습니다.</div>`;
+  const dual=ser.some(s=>s.ax===1),U=o.units||[o.unit],Z=o.zeros||[o.zero];
+  const P={l:50,r:82+(dual?52:0),t:dual?24:14,b:26},PR=W-P.r;const vis=s=>s.pts.filter(p=>p.t>=(o.t0??-1e9));
+  const all=ser.flatMap(vis);if(!all.length)return `<div class="empty">표시할 값이 없습니다.</div>`;
   let t0=o.t0??Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t));if(t1-t0<.5){t0-=.25;t1+=.25}
-  let mn=Math.min(...all.map(p=>p.y)),mx=Math.max(...all.map(p=>p.y));const pad=(mx-mn)*.1||Math.abs(mx)*.1||1;mn=o.zero&&mn>=0?0:mn-pad;mx+=pad;
-  const X=t=>P.l+(t-t0)/(t1-t0)*(W-P.l-P.r),Y=v=>P.t+(1-(v-mn)/(mx-mn))*(H-P.t-P.b);
-  let g='';for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${P.l-6}" y="${y+3}" text-anchor="end" class="ax">${f1(v)}</text>`}
-  const ys=Math.ceil(t0),ye=Math.floor(t1),step=Math.max(1,Math.ceil((ye-ys+1)/10));for(let y=ys;y<=ye;y+=step)g+=`<line x1="${X(y)}" x2="${X(y)}" y1="${P.t}" y2="${H-P.b}" stroke="#f3f5f8"/><text x="${X(y)}" y="${H-7}" text-anchor="middle" class="ax">${y}</text>`;
+  const ext=ax=>{const v=ser.filter(s=>(s.ax||0)===ax).flatMap(vis).map(p=>p.y);if(!v.length)return null;let mn=Math.min(...v),mx=Math.max(...v);const pad=(mx-mn)*.06||Math.abs(mx)*.1||1;mn=Z[ax]&&mn>=0?0:mn-pad;mx+=pad;return [mn,mx]};
+  const e0=ext(0)||ext(1),e1=dual?ext(1):null;let st0=nice((e0[1]-e0[0])/10),a0=Math.floor(e0[0]/st0)*st0;const n=Math.max(2,Math.ceil((e0[1]-a0)/st0-1e-9));
+  const AX=[[a0,a0+st0*n]];if(e1){let s1=nice((e1[1]-e1[0])/n),a1=Math.floor(e1[0]/s1)*s1;for(let k=0;k<20&&a1+s1*n<e1[1]-1e-9;k++){s1=nice(s1*1.001);a1=Math.floor(e1[0]/s1)*s1}AX[1]=[a1,a1+s1*n]}
+  const X=t=>P.l+(t-t0)/(t1-t0)*(PR-P.l),Y=(v,ax=0)=>{const [a,b]=AX[ax]||AX[0];return P.t+(1-(v-a)/(b-a))*(H-P.t-P.b)};
+  const fx=v=>f1(+v.toPrecision(10));let g='';const gid='g'+Math.random().toString(36).slice(2,7);
+  for(let i=0;i<=n;i++){const y=P.t+(1-i/n)*(H-P.t-P.b);g+=`<line x1="${P.l}" x2="${PR}" y1="${y}" y2="${y}" stroke="${i?'#eef0f4':'#c9ced8'}"/><text x="${P.l-8}" y="${y+3.5}" text-anchor="end" class="ax">${fx(AX[0][0]+(AX[0][1]-AX[0][0])*i/n)}</text>`;
+    if(AX[1])g+=`<text x="${W-46}" y="${y+3.5}" class="ax">${fx(AX[1][0]+(AX[1][1]-AX[1][0])*i/n)}</text>`}
+  if(dual){g+=`<text x="${P.l-8}" y="11" text-anchor="end" class="axu">${esc(U[0]||'')} 좌</text><text x="${W-46}" y="11" class="axu">우 ${esc(U[1]||'')}</text>`}
+  const ys=Math.ceil(t0),ye=Math.floor(t1),step=Math.max(1,Math.ceil((ye-ys+1)/10));for(let y=ys;y<=ye;y+=step)g+=`<line x1="${X(y)}" x2="${X(y)}" y1="${H-P.b}" y2="${H-P.b+4}" stroke="#c9ced8"/><line x1="${X(y)}" x2="${X(y)}" y1="${P.t}" y2="${H-P.b}" stroke="#f1f3f6"/><text x="${X(y)}" y="${H-8}" text-anchor="middle" class="ax">${y}</text>`;
   if(o.band){const by={};ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const k=p.t.toFixed(3);(by[k]=by[k]||[]).push(p.y)}));
-    const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#1f4e8c" opacity=".07"/>`}}
-  ser.forEach((s,si)=>{const ps=s.pts.filter(p=>p.t>=t0);if(!ps.length)return;let d='';ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>(s.gap||.6);d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y).toFixed(1)});
-    g+=`<path d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||1.7}" ${s.dash?'stroke-dasharray="4 3"':''}/>`;
-    if(ps.length<40)ps.forEach(p=>g+=`<circle cx="${X(p.t)}" cy="${Y(p.y)}" r="2" fill="${s.col}"/>`)});
-  const id='c'+Math.random().toString(36).slice(2,7);
-  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const tip=el.parentElement.querySelector('.tip'),cur=el.querySelector('.cur');
-    el.onmousemove=e=>{const r=el.getBoundingClientRect(),mxp=(e.clientX-r.left)*W/r.width;const t=t0+(mxp-P.l)/(W-P.l-P.r)*(t1-t0);let best=null;
+    const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#3354c4" opacity=".07"/>`}}
+  const ends=[];let defs='';
+  ser.forEach((s,si)=>{const ps=vis(s),ax=s.ax||0;if(!ps.length)return;let d='';ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>(s.gap||.6);d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1)});
+    if(si===0&&!o.band&&ser.length<=3&&ps.length>1){defs+=`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.col}" stop-opacity=".16"/><stop offset="1" stop-color="${s.col}" stop-opacity="0"/></linearGradient>`;
+      g+=`<path class="ar" d="${d.replace(/M/g,(m,i)=>i?'L':'M')}L${X(ps[ps.length-1].t).toFixed(1)},${H-P.b}L${X(ps[0].t).toFixed(1)},${H-P.b}Z" fill="url(#${gid})"/>`}
+    g+=`<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||(si?1.8:2.2)}" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:${si*90}ms"/>`;
+    const L=ps[ps.length-1];ends.push({x:X(L.t),y:Y(L.y,ax),col:s.col,si,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')})});
+  ends.sort((a,b)=>a.y-b.y);const ly=ends.map(e=>e.y);for(let i=1;i<ly.length;i++)if(ly[i]<ly[i-1]+18)ly[i]=ly[i-1]+18;
+  const over=ly.length?ly[ly.length-1]-(H-P.b-2):0;if(over>0)for(let i=ly.length-1;i>=0;i--){ly[i]-=over;if(i&&ly[i-1]<=ly[i]-18)break}
+  ends.forEach((e,i)=>{g+=`<g class="el" style="animation-delay:${900+e.si*90}ms"><circle cx="${e.x}" cy="${e.y}" r="3.4" fill="${e.col}" stroke="#fff" stroke-width="1.6"/>${Math.abs(ly[i]-e.y)>2?`<path d="M${e.x+5},${e.y}L${e.x+9},${ly[i]}" stroke="${e.col}" stroke-width=".8" fill="none" opacity=".6"/>`:''}<rect x="${e.x+9}" y="${ly[i]-8}" width="${e.txt.length*6.7+10}" height="16" rx="3" fill="${TXC[e.col]||e.col}"/><text x="${e.x+14}" y="${ly[i]+4}" class="ev">${esc(e.txt)}</text></g>`});
+  const id='c'+Math.random().toString(36).slice(2,7);const anim=!!o.key&&o.key!==lastKey;if(o.key)lastKey=o.key;
+  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const tip=el.parentElement.querySelector('.tip'),cur=el.querySelector('.cur'),hd=el.querySelector('.hd');
+    el.onmousemove=e=>{const r=el.getBoundingClientRect(),mxp=(e.clientX-r.left)*W/r.width;const t=t0+(mxp-P.l)/(PR-P.l)*(t1-t0);let best=null;
       ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const d=Math.abs(p.t-t);if(!best||d<best.d-1e-6)best={d,t:p.t}}));if(!best){tip.style.display='none';return}
       const rows=ser.map(s=>[s,s.pts.find(p=>Math.abs(p.t-best.t)<.02)]).filter(r=>r[1]);cur.setAttribute('x1',X(best.t));cur.setAttribute('x2',X(best.t));cur.style.display='';
-      tip.innerHTML=`<b>${esc(rows[0][1].p)}</b>`+rows.map(([s,p])=>`<div class="tr"><i style="background:${s.col}"></i><span>${esc(s.lab)}</span><b class="num">${f1(p.y)}${o.unit?'<small> '+esc(o.unit)+'</small>':''}</b></div><div class="src">${esc(fname(p.f))}${p.pg?' · p.'+esc(p.pg):''}${p.c?' · '+esc(CHK[p.c]||''):''}</div>`).join('');
-      tip.style.display='block';const px=(X(best.t)/W)*r.width;tip.style.left=Math.min(px+14,r.width-tip.offsetWidth-4)+'px';tip.style.top='8px'};
-    el.onmouseleave=()=>{tip.style.display='none';cur.style.display='none'}},0);
-  return `<div class="cw"><svg id="${id}" viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="height:${H}px">${g}<line class="cur" y1="${P.t}" y2="${H-P.b}" stroke="#14243b" stroke-dasharray="2 2" style="display:none"/></svg><div class="tip"></div></div>`;
+      hd.innerHTML=rows.map(([s,p])=>`<circle cx="${X(p.t)}" cy="${Y(p.y,s.ax||0)}" r="3.6" fill="#fff" stroke="${s.col}" stroke-width="2"/>`).join('');
+      tip.innerHTML=`<b>${esc(rows[0][1].p)}</b>`+rows.map(([s,p])=>{const u=U[s.ax||0];return `<div class="tr"><i style="background:${s.col}"></i><span>${esc(s.lab)}${s.ax?' <small>· 우축</small>':''}</span><b class="num">${f1(p.y)}${u?'<small> '+esc(u)+'</small>':''}</b></div><div class="src">${esc(fname(p.f))}${p.pg?' · p.'+esc(p.pg):''}${p.c?' · '+esc(CHK[p.c]||''):''}</div>`}).join('');
+      tip.style.display='block';const px=(X(best.t)/W)*r.width;tip.style.left=(px+14+tip.offsetWidth>r.width-4?px-14-tip.offsetWidth:px+14)+'px';tip.style.top='8px'};
+    el.onmouseleave=()=>{tip.style.display='none';cur.style.display='none';hd.innerHTML=''}},0);
+  return `<div class="cw"><svg id="${id}" class="${anim?'anim':''}" viewBox="0 0 ${W} ${H}" width="100%" style="height:auto;display:block"><defs>${defs}</defs>${g}<line class="cur" y1="${P.t}" y2="${H-P.b}" stroke="#9aa3b2" style="display:none"/><g class="hd"></g></svg><div class="tip"></div></div>`;
 }
+const cw=side=>Math.max(560,Math.round(($('#ct')?.clientWidth||1300)-side-30));
 // 모드: 값 / 전기 대비 / 전년 대비 (y 계산)
 function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq'){const q=s.pts[i-1];y=q&&p.t-q.t<.6?p.v-q.v:null}
   if(mode==='yoy'){const q=s.pts.find(x=>Math.abs(x.t-(p.t-1))<.05);y=q?p.v-q.v:null}return {...p,y}}).filter(p=>p.y!=null);return {...s,pts}}
@@ -540,6 +566,7 @@ const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.as
 if(!st.sel.length||!st.sel.every(i=>S.find(s=>s.ix===i))){st.sel=S.filter(s=>s.a==='오피스'&&s.h==='젠스타메이트'&&s.m==='공실률(신축포함)'&&s.i==='전체'&&['CBD','GBD','YBD'].includes(s.r)).map(s=>s.ix).slice(0,3)}
 
 $('#tabs').innerHTML=[['ex','탐색기'],['cmp','발행사 비교'],['mon','공실률 모니터']].map(([k,t])=>`<button data-t="${k}">${t}</button>`).join('');
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>st.tab!=='mon'&&draw(),150)});
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.t;save();draw()};
 $('#assets').innerHTML=ASSETS.map(a=>`<button data-a="${a}">${a}</button>`).join('');
 $('#assets').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.asset=b.dataset.a;st.q='';
@@ -553,28 +580,28 @@ function draw(){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.
 
 // ── A. 탐색기
 function explorer(){
-  const pool=S.filter(s=>s.a===st.asset);const sel=st.sel.map(i=>S.find(s=>s.ix===i)).filter(Boolean);const unit=sel[0]?.u;
+  const pool=S.filter(s=>s.a===st.asset);const sel=st.sel.map(i=>S.find(s=>s.ix===i)).filter(Boolean);const unit=sel[0]?.u,units=[...new Set(sel.map(s=>s.u))];const mu=u=>st.mode==='val'?u:(u==='%'?'%p':u);
   const q=st.q.trim().toLowerCase();const hit=s=>!q||(s.h+' '+s.name+' '+s.id).toLowerCase().includes(q);
   const byH={};pool.filter(hit).forEach(s=>((byH[s.h]=byH[s.h]||{})[s.m]=(byH[s.h][s.m]||[])).push(s));
   const tree=Object.entries(byH).sort((a,b)=>Object.values(b[1]).flat().length-Object.values(a[1]).flat().length).map(([h,ms])=>{
     const n=Object.values(ms).flat().length;const op=st.open[h]??(q||Object.values(ms).flat().some(s=>st.sel.includes(s.ix)));
     return `<div class="th ${op?'op':''}" data-h="${esc(h)}"><span class="car">▸</span>${esc(h)}<span class="n">${n}</span></div>`+(op?Object.entries(ms).map(([m,ss])=>`<div class="tm">${esc(m)} <span class="u">${esc(ss[0].u)}</span></div>`+
-      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(unit&&s.u!==unit));
-        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위가 달라 같은 차트에 겹칠 수 없습니다 ('+esc(s.u)+')'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(units.length>=2&&!units.includes(s.u)));
+        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+')'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
   const span=st.span,tmax=Math.max(...(sel.length?sel:pool).flatMap(s=>s.pts.map(p=>p.t))),t0=span?tmax-span:null;
-  const ser=sel.map((s,i)=>({...withMode(s,st.mode),col:C[i],lab:s.h+' · '+s.name,gap:/\.\d{2}$/.test(s.last.p)?.2:.6}));
+  const ser=sel.map((s,i)=>({...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name,gap:/\.\d{2}$/.test(s.last.p)?.2:.6}));
   const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-8);
-  const yu=st.mode==='val'?unit:(unit==='%'?'%p':unit);
+  const yu=units.map(mu).join(' · 우 ');
   const tc=(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})();
   $('#ct').innerHTML=`<div class="ex ${tc?'tc':''}">
   <aside class="tree"><div class="tq"><button class="sbt on" data-tt="1" title="지표 목록 접기" aria-label="지표 목록 접기" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button><input id="tq" placeholder="지표 · 권역 · 발행사 검색" value="${esc(st.q)}"></div>
-    <div class="tsel"><span>선택 <b>${sel.length}</b> / 6${unit?` · 단위 <b>${esc(unit)}</b>`:''}</span>${sel.length?'<button id="clr">모두 해제</button>':''}</div><div class="tl">${tree}</div></aside>
+    <div class="tsel"><span>선택 <b>${sel.length}</b> / 6${units.length?` · 단위 <b>${esc(units.join(' / '))}</b>`:''}</span>${sel.length?'<button id="clr">모두 해제</button>':''}</div><div class="tl">${tree}</div></aside>
   <div class="exm">
     <div class="ph2">${tc?`<button class="sbt" data-tt="0" title="지표 목록 펼치기" aria-label="지표 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`:''}<b>${sel.length?esc(sel.length===1?sel[0].h+' · '+sel[0].name:[...new Set(sel.map(s=>s.m))].join(' · ')):'왼쪽에서 시계열을 고르세요'}</b><span class="s">${yu?esc(yu):''}</span><span class="sp"></span>
       <div class="seg" id="span">${[[3,'3년'],[5,'5년'],[10,'10년'],[0,'전체']].map(([v,t])=>`<button data-v="${v}" class="${st.span===v?'on':''}">${t}</button>`).join('')}</div>
       <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
-    <div class="chartbox">${sel.length?chart(980,330,ser,{t0,unit:yu,zero:st.mode==='val'&&unit==='%'}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
-      <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
+    <div class="chartbox">${sel.length?chart(cw(tc?0:280),340,ser,{t0,key:'ex'+st.sel.join()+st.span+st.mode,units:units.map(mu),zeros:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
+      <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}</span>`).join('')}</div></div>
     ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
       return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}</td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v):'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
   </div></div>`;
@@ -604,7 +631,7 @@ function compare(){
   const defs=hs.map(s=>[s,defOf(s)]);
   $('#ct').innerHTML=`<div class="cmp"><div class="cmpm">
     <div class="ph2"><b>권역</b><div class="seg" id="creg">${regs.map(r=>`<button data-v="${r}" class="${st.cmpR===r?'on':''}">${r}</button>`).join('')}</div><span style="width:14px"></span><b>지표</b><div class="seg" id="cmet">${['공실률','임대료'].map(m=>`<button data-v="${m}" class="${st.cmpM===m?'on':''}">${m}</button>`).join('')}</div><span class="sp"></span><span class="s">음영 = 같은 시점 발행사 간 최저~최고 범위${rent?' · 임대료는 원/3.3㎡·월로 환산':''}</span></div>
-    <div class="chartbox">${ser.length?chart(1000,340,ser,{band:1,t0:tmax-10,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
+    <div class="chartbox">${ser.length?chart(cw(340),340,ser,{band:1,t0:tmax-10,key:'cmp'+st.cmpR+st.cmpM,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
     <div class="ph2 bt"><b>${esc(st.cmpR)} ${esc(st.cmpM)} · 발행사 × 분기</b><span class="s">${rent?'원/3.3㎡·월':'%'} · 같은 분기 최고 ▲ 최저 ▼</span></div>
     <div class="tblw"><table class="mt"><thead><tr><th>발행사</th><th>기준</th>${keys.map(k=>`<th class="r">${k.p}</th>`).join('')}</tr></thead><tbody>${ser.map(s=>`<tr><td><i class="sw" style="background:${s.col}"></i>${esc(s.h)}</td><td class="g">${esc([s.m,s.g!=='규모'?s.g:''].filter(Boolean).join(' · '))}</td>${keys.map(k=>{const vs=ser.map(x=>x.pts.find(p=>p.p===k.p)).filter(Boolean).map(p=>p.y);const p=s.pts.find(p=>p.p===k.p);if(!p)return '<td class="r na">—</td>';
         const hi=vs.length>1&&p.y===Math.max(...vs),lo=vs.length>1&&p.y===Math.min(...vs);return `<td class="r num ${hi?'hi':lo?'lo':''}">${f1(p.y)}${hi?' ▲':lo?' ▼':''}</td>`}).join('')}</tr>`).join('')}
