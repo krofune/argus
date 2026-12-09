@@ -145,6 +145,14 @@ td.m{color:var(--tx2)}
 .nl-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .nl-date{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
 .nl-date button{width:30px;height:30px;color:var(--tx2);font-size:15px}.nl-date button:disabled{color:var(--line);cursor:default}.nl-date b{padding:0 12px;font-size:13.5px;font-weight:600;min-width:92px;text-align:center}
+.nl-date{position:relative}.nl-cal-b{cursor:pointer;line-height:30px}.nl-cal-b:hover{background:#f4f6f9}.nl-cal-b i{font-style:normal;font-size:9px;color:var(--tx3)}
+.nl-cal{position:absolute;top:34px;left:0;z-index:20;background:#fff;border:1px solid #dfe2e8;border-radius:6px;box-shadow:0 10px 28px rgba(20,36,59,.14);padding:10px;width:252px}
+.nl-cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.nl-cal .ch b{font-size:13px}.nl-cal .ch button{width:26px;height:26px;font-size:15px;color:var(--tx2)}.nl-cal .ch button:disabled{color:var(--line)}
+.nl-cal .cw,.nl-cal .cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.nl-cal .cw span{font-size:10.5px;color:var(--tx3);padding:2px 0}
+.nl-cal .cg>*{height:32px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:4px}.nl-cal .cg span.x{color:#c3c9d2}
+.nl-cal .cg button{font-weight:600;color:var(--tx)}.nl-cal .cg button i{width:4px;height:4px;border-radius:50%;background:#2463a8;margin-top:2px}.nl-cal .cg button:hover{background:#eef3fa}
+.nl-cal .cg button.on{background:#14243b;color:#fff}.nl-cal .cg button.on i{background:#fff}.nl-cal .su{color:#b23b3b!important}.nl-cal .sa{color:#2463a8!important}.nl-cal .cg span.x.su,.nl-cal .cg span.x.sa{opacity:.45}
+.nl-cal .cf{margin-top:6px;font-size:10.5px;color:var(--tx3);text-align:center}
 .nl-sum{color:var(--tx2);font-size:12.5px}.nl-sum b{color:var(--tx);font-weight:600}
 .nl-sp{flex:1}.nl-q{border:1px solid var(--line);background:#fff;height:30px;width:280px;padding:0 10px;font:inherit;font-size:12.5px;outline:0}.nl-q:focus{border-color:var(--ac)}
 .nl-seg{display:flex;border:1px solid var(--line);background:#fff}.nl-seg button{padding:0 12px;height:30px;font-size:12.5px;color:var(--tx2);border-right:1px solid var(--line2)}.nl-seg button:last-child{border-right:0}.nl-seg button.on{background:var(--ac-bg);color:var(--ac2);font-weight:500}
@@ -901,7 +909,7 @@ addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.sli
   </nav>
 
 <section class="work">
-<div class="ph"><h1>리서치 센터</h1><div class="tabs"><a href="#news" data-v="news">뉴스</a><a href="#" data-v="cat">카테고리</a><a href="#h" data-v="h">하우스별</a><a href="#f" data-v="f">발간 피드</a><a href="#cov" data-v="cov">커버리지</a><a href="#ms" data-v="ms">마켓 사운딩</a></div><span class="sp"></span><label class="srch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="리포트 제목 · 하우스 검색"></label></div>
+<div class="ph"><h1>리서치 센터</h1><div class="tabs"><a href="#news" data-v="news">뉴스</a><a href="#cat" data-v="cat">카테고리</a><a href="#h" data-v="h">하우스별</a><a href="#f" data-v="f">발간 피드</a><a href="#cov" data-v="cov">커버리지</a><a href="#ms" data-v="ms">마켓 사운딩</a></div><span class="sp"></span><label class="srch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="리포트 제목 · 하우스 검색"></label></div>
 <div id="view"></div>
 </section></div>
 <script>
@@ -942,7 +950,7 @@ function pass(x,skip){
   return true;
 }
 function detail(slug){
-  const cc=slug==='all'?'all':(CATS.find(c=>c[0]===slug)||[])[1];if(!cc){location.hash='';return}
+  const cc=slug==='all'?'all':(CATS.find(c=>c[0]===slug)||[])[1];if(!cc){location.hash='cat';return}
   if(S.cat!==cc){S.cat=cc;S.sub='';S.sel={};S.page=1;S.more={};}
   S.per=PER;
   const name=cc==='all'?'전체 리포트':cc;
@@ -951,7 +959,7 @@ function detail(slug){
   const latest=B.find(x=>x.dk==='d');
   const subs=cc==='all'?[]:(SUBORDER[cc]||[]).filter(s=>B.some(x=>x.sc===s));
   V.innerHTML=`<div class="dd"><aside class="lf" id="lf"></aside><div class="rt">
-   <div class="bc"><a href="#">리서치 센터</a> › <a href="#">카테고리</a> › <b>${name}</b></div>
+   <div class="bc"><a href="#cat">리서치 센터</a> › <a href="#cat">카테고리</a> › <b>${name}</b></div>
    <div class="dh2"><h2>${name}</h2><span class="s">리포트 ${B.length.toLocaleString()}건 · 하우스 ${houses}곳${latest?` · 최근 발간 ${fd(latest)}`:''}</span><span style="flex:1"></span>${LEG}</div>
    <div class="subs" id="subs" ${subs.length?'':'style="display:none"'}></div>
    <div class="hl" id="hl"></div>
@@ -1023,7 +1031,7 @@ function drawDetail(){
 document.addEventListener('click',e=>{const p=document.getElementById('psel');if(p&&!p.contains(e.target))p.classList.remove('open')});
 const qi=document.getElementById('q');
 qi.oninput=()=>{S.q=qi.value.trim().toLowerCase();S.page=1;const h=location.hash;if(h==='#f'){feed();return}if(h==='#h'||h.startsWith('#h-')){houses(decodeURIComponent(h.slice(3)));return}if(!h.startsWith('#c-')){if(S.q){location.hash='c-all'}}else drawDetail()};
-function route(){const h=location.hash.slice(1);const v=h==='news'?'news':h==='h'||h.startsWith('h-')?'h':h==='f'?'f':h==='cov'?'cov':h==='ms'?'ms':'cat';
+function route(){const h=location.hash.slice(1);const v=h===''||h==='news'?'news':h==='h'||h.startsWith('h-')?'h':h==='f'?'f':h==='cov'?'cov':h==='ms'?'ms':'cat';
   document.querySelectorAll('.ph .tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v==='news')news();else if(v==='h')houses(decodeURIComponent(h.slice(2)));else if(v==='f')feed();else if(v==='cov')coverage();else if(v==='ms')sounding();
   else if(h.startsWith('c-'))detail(h.slice(2));else{S.cat=null;home()}}
@@ -1082,16 +1090,22 @@ const nlDot=h=>`<i class="nl-dot" style="background:${NLC[h]||'#8b95a3'}"></i>`;
 const nlA=(it,cls='nl-hl')=>it.u?`<a class="${cls}" href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t)}</a>`:`<span class="${cls}">${esc(it.t)}</span>`;
 const WD='일월화수목금토';
 const nlDay=d=>{const x=new Date(d+'T00:00:00+09:00');return `${d.slice(5).replace('-','.')} (${WD[x.getDay()]})`};
-let NLD=null,NLP=null;const NS={d:'',v:'cat',c:'전체',sel:'',q:'',more:{}};
+let NLD=null,NLP=null;const NS={d:'',v:'cat',c:'전체',sel:'',q:'',more:{},cal:0,cm:''};
+// 달력: 뉴스레터가 있는 날만 누를 수 있음 (점 = 받은 뉴스레터 수)
+function nlCal(days){const has={};NLD.forEach(x=>has[x.d]=(has[x.d]||0)+1);const [y,m]=NS.cm.split('-').map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();
+  const lo=days[days.length-1].slice(0,7),hi=days[0].slice(0,7);let c='';for(let i=0;i<first;i++)c+='<span></span>';
+  for(let d=1;d<=n;d++){const k=`${NS.cm}-${String(d).padStart(2,'0')}`,w=(first+d-1)%7;c+=has[k]?`<button data-cd="${k}" class="${k===NS.d?'on':''} ${w===0?'su':w===6?'sa':''}" title="뉴스레터 ${has[k]}개">${d}<i></i></button>`:`<span class="x ${w===0?'su':w===6?'sa':''}">${d}</span>`}
+  return `<div class="nl-cal"><div class="ch"><button data-cm="-1" ${NS.cm<=lo?'disabled':''}>‹</button><b>${y}년 ${m}월</b><button data-cm="1" ${NS.cm>=hi?'disabled':''}>›</button></div><div class="cw">${[...WD].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${c}</div><div class="cf">${days.length}일치 · 점이 있는 날만 고를 수 있습니다</div></div>`}
+document.addEventListener('click',()=>{if(NS.cal){NS.cal=0;if(location.hash==='#news'||!location.hash)news()}});
 function news(){
   if(!NLD){V.innerHTML='<div class="empty">뉴스레터를 불러오는 중…</div>';
-    NLP=NLP||(window.ARGUS_DATA?window.ARGUS_DATA('news'):fetch('news.json').then(r=>r.ok?r.json():{items:[]})).then(d=>{NLD=(d&&d.items)||[];if(location.hash==='#news')news()}).catch(()=>{NLD=[];if(location.hash==='#news')news()});return}
+    NLP=NLP||(window.ARGUS_DATA?window.ARGUS_DATA('news'):fetch('news.json').then(r=>r.ok?r.json():{items:[]})).then(d=>{NLD=(d&&d.items)||[];if(location.hash==='#news'||!location.hash)news()}).catch(()=>{NLD=[];if(location.hash==='#news'||!location.hash)news()});return}
   if(!NLD.length){V.innerHTML=`<div class="nlx"><div class="empty">아직 수집된 뉴스레터가 없습니다. 평일 아침 7시 40분부터 자동으로 모입니다.</div></div>`;return}
   const days=[...new Set(NLD.map(x=>x.d))].sort().reverse();if(!days.includes(NS.d))NS.d=days[0];
   const today=NLD.filter(x=>x.d===NS.d).sort((a,b)=>a.tm<b.tm?1:-1);
   const G=nlFlat(today);
   const di=days.indexOf(NS.d);
-  const topbar=`<div class="nl-top"><div class="nl-date"><button data-nd="${di+1}" ${di>=days.length-1?'disabled':''} title="이전 날">‹</button><b>${nlDay(NS.d)}</b><button data-nd="${di-1}" ${di<=0?'disabled':''} title="다음 날">›</button></div>
+  const topbar=`<div class="nl-top"><div class="nl-date"><button data-nd="${di+1}" ${di>=days.length-1?'disabled':''} title="이전 날">‹</button><b class="nl-cal-b" id="nlcb" title="달력에서 날짜 고르기">${nlDay(NS.d)} <i>▾</i></b>${NS.cal?nlCal(days):''}<button data-nd="${di-1}" ${di<=0?'disabled':''} title="다음 날">›</button></div>
    <div class="nl-sum">뉴스레터 <b>${today.length}</b>개 · 헤드라인 <b>${G.length}</b>건</div><div class="nl-sp"></div>
    <div class="nl-seg"><button data-nv="cat" class="${NS.v==='cat'?'on':''}">분야별</button><button data-nv="nl" class="${NS.v==='nl'?'on':''}">뉴스레터별</button></div>
    <input class="nl-q" id="nlq" placeholder="헤드라인 · 언론사 검색 (최근 ${days.length}일)" value="${esc(NS.q)}"></div>`;
@@ -1111,7 +1125,11 @@ function news(){
       <div class="nlc-read"><div class="rh">${nlDot(sel.h)}<h2>${esc(sel.h)} · ${esc(sel.nm)}</h2><span>${nlDay(sel.d)} ${sel.tm} · ${n}건</span>${sel.gm?`<a href="${esc(sel.gm)}" target="_blank" rel="noopener noreferrer">Gmail에서 원문 열기 ↗</a>`:''}</div>
       ${sel.secs.map(s=>`<div class="rs"><h4>${esc(s.s)}</h4><ul>${s.i.map(i=>`<li><div class="t">${nlA(i)}${i.src&&i.src!==sel.h?`<span class="nl-src">${esc(i.src)}</span>`:''}</div>${(i.pts||[]).length?`<p>${i.pts.map(esc).join(' · ')}</p>`:''}</li>`).join('')}</ul></div>`).join('')}</div></div>`}
   V.innerHTML=`<div class="nlx">${topbar}${body}</div>`;
-  V.querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{const d=days[+b.dataset.nd];if(d){NS.d=d;NS.sel='';NS.more={};news()}});
+  V.querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{const d=days[+b.dataset.nd];if(d){NS.d=d;NS.sel='';NS.more={};NS.cal=0;news()}});
+  document.getElementById('nlcb').onclick=e=>{e.stopPropagation();NS.cal=!NS.cal;NS.cm=NS.d.slice(0,7);news()};
+  V.querySelectorAll('[data-cm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [y,m]=NS.cm.split('-').map(Number),t=new Date(y,m-1+(+b.dataset.cm),1);NS.cm=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');news()});
+  V.querySelectorAll('[data-cd]').forEach(b=>b.onclick=e=>{e.stopPropagation();NS.d=b.dataset.cd;NS.sel='';NS.more={};NS.cal=0;news()});
+  const pop=V.querySelector('.nl-cal');if(pop)pop.onclick=e=>e.stopPropagation();
   V.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{NS.v=b.dataset.nv;news()});
   V.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{NS.c=b.dataset.nc;news()});
   V.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{NS.more[b.dataset.nm]=1;news()});
