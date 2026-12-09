@@ -353,6 +353,7 @@ table.heat td.cu{font-weight:600;font-size:12px;padding:0 8px}table.heat td.cu .
 @keyframes mkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes mkFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.anim .ln,.anim .ar,.anim .el{animation:none}}
 table.mt td.lv b{font-weight:600}table.mt td.lv small{display:block;font-size:10px;color:var(--tx3);font-weight:400}
+table.mt .ut{margin-left:6px;font-size:10px;color:var(--tx3);border:1px solid var(--line);border-radius:2px;padding:0 4px;font-weight:400}table.mt i.uu{font-style:normal;font-size:10px;font-weight:400;color:var(--tx3);margin-left:1px}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -555,7 +556,7 @@ function chart(W,H,ser,o={}){
       ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const d=Math.abs(p.t-t);if(!best||d<best.d-1e-6)best={d,t:p.t}}));if(!best){tip.style.display='none';return}
       const rows=ser.map(s=>[s,s.pts.find(p=>Math.abs(p.t-best.t)<.02)]).filter(r=>r[1]);cur.setAttribute('x1',X(best.t));cur.setAttribute('x2',X(best.t));cur.style.display='';
       hd.innerHTML=rows.map(([s,p])=>`<circle cx="${X(p.t)}" cy="${Y(p.y,s.ax||0)}" r="3.6" fill="#fff" stroke="${s.col}" stroke-width="2"/>`).join('');
-      tip.innerHTML=`<b>${esc(rows[0][1].p)}</b>`+rows.map(([s,p])=>{const u=U[s.ax||0];return `<div class="tr"><i style="background:${s.col}"></i><span>${esc(s.lab)}${s.ax?' <small>· 우축</small>':''}</span><b class="num">${f1(p.y)}${u?'<small> '+esc(u)+'</small>':''}</b></div><div class="src">${esc(fname(p.f))}${p.pg?' · p.'+esc(p.pg):''}${p.c?' · '+esc(CHK[p.c]||''):''}</div>`}).join('');
+      tip.innerHTML=`<b>${esc(rows[0][1].p)}</b>`+rows.map(([s,p])=>{const u=U[s.ax||0];return `<div class="tr"><i style="background:${s.col}"></i><span>${esc(s.lab)}${s.ax?' <small>· 우축</small>':''}</span><b class="num">${f1(p.y)}${u?'<small> '+esc(u)+'</small>':''}${o.orig?`<small> (${f1(p.v)} ${esc(s.u)})</small>`:''}</b></div><div class="src">${esc(fname(p.f))}${p.pg?' · p.'+esc(p.pg):''}${p.c?' · '+esc(CHK[p.c]||''):''}</div>`}).join('');
       tip.style.display='block';const px=(X(best.t)/W)*r.width;tip.style.left=(px+14+tip.offsetWidth>r.width-4?px-14-tip.offsetWidth:px+14)+'px';tip.style.top='8px'};
     el.onmouseleave=()=>{tip.style.display='none';cur.style.display='none';hd.innerHTML=''}},0);
   return `<div class="cw"><svg id="${id}" class="${anim?'anim':''}" viewBox="0 0 ${W} ${H}" width="100%" style="height:auto;display:block"><defs>${defs}</defs>${g}<line class="cur" y1="${P.t}" y2="${H-P.b}" stroke="#9aa3b2" style="display:none"/><g class="hd"></g></svg><div class="tip"></div></div>`;
@@ -586,18 +587,20 @@ function draw(){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.
 
 // ── A. 탐색기
 function explorer(){
-  const pool=S.filter(s=>s.a===st.asset);const sel=st.sel.map(i=>S.find(s=>s.ix===i)).filter(Boolean);const unit=sel[0]?.u,units=[...new Set(sel.map(s=>s.u))];const mu=u=>st.mode==='val'?u:(u==='%'?'%p':u);
+  const pool=S.filter(s=>s.a===st.asset);const sel=st.sel.map(i=>S.find(s=>s.ix===i)).filter(Boolean);const unit=sel[0]?.u,units=[...new Set(sel.map(s=>s.u))];const IX=st.mode==='idx',mu=u=>st.mode==='val'?u:(u==='%'?'%p':u);
   const q=st.q.trim().toLowerCase();const hit=s=>!q||(s.h+' '+s.name+' '+s.id).toLowerCase().includes(q);
   const byH={};pool.filter(hit).forEach(s=>((byH[s.h]=byH[s.h]||{})[s.m]=(byH[s.h][s.m]||[])).push(s));
   const tree=Object.entries(byH).sort((a,b)=>Object.values(b[1]).flat().length-Object.values(a[1]).flat().length).map(([h,ms])=>{
     const n=Object.values(ms).flat().length;const op=st.open[h]??(q||Object.values(ms).flat().some(s=>st.sel.includes(s.ix)));
     return `<div class="th ${op?'op':''}" data-h="${esc(h)}"><span class="car">▸</span>${esc(h)}<span class="n">${n}</span></div>`+(op?Object.entries(ms).map(([m,ss])=>`<div class="tm">${esc(m)} <span class="u">${esc(ss[0].u)}</span></div>`+
-      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(units.length>=2&&!units.includes(s.u)));
-        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+')'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(!IX&&units.length>=2&&!units.includes(s.u)));
+        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+') — 지수(=100) 보기에서는 단위와 관계없이 고를 수 있습니다'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
   const span=st.span,tmax=Math.max(...(sel.length?sel:pool).flatMap(s=>s.pts.map(p=>p.t))),t0=span?tmax-span:null;
-  const ser=sel.map((s,i)=>({...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}));
+  const tb=IX?Math.max(...sel.map(s=>(s.pts.find(p=>p.t>=(t0??-1e9)&&p.v)||{t:-1e9}).t)):0;
+  const ser=sel.map((s,i)=>{if(IX){const b=s.pts.find(p=>p.t>=tb-.01&&p.v);return {...s,pts:b?s.pts.filter(p=>p.t>=b.t).map(p=>({...p,y:Math.round(p.v/b.v*1000)/10})):[],col:C[i],ax:0,lab:s.h+' · '+s.name,base:b}}
+    return {...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}}).filter(s=>s.ax<2);const hid=sel.length-ser.length;
   const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-8);
-  const yu=units.map(mu).join(' · 우 ');
+  const yu=IX?'지수 · 공통 기준 시점 = 100':units.map(mu).join(' · 우 ')+(hid?` · 단위 3개 이상이라 ${hid}개는 지수 보기에서만 표시`:'');
   const tc=(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})();
   $('#ct').innerHTML=`<div class="ex ${tc?'tc':''}">
   <aside class="tree"><div class="tq"><button class="sbt on" data-tt="1" title="지표 목록 접기" aria-label="지표 목록 접기" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button><input id="tq" placeholder="지표 · 권역 · 발행사 검색" value="${esc(st.q)}"></div>
@@ -605,11 +608,11 @@ function explorer(){
   <div class="exm">
     <div class="ph2">${tc?`<button class="sbt" data-tt="0" title="지표 목록 펼치기" aria-label="지표 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`:''}<b>${sel.length?esc(sel.length===1?sel[0].h+' · '+sel[0].name:[...new Set(sel.map(s=>s.m))].join(' · ')):'왼쪽에서 시계열을 고르세요'}</b><span class="s">${yu?esc(yu):''}</span><span class="sp"></span>
       <div class="seg" id="span">${[[3,'3년'],[5,'5년'],[10,'10년'],[0,'전체']].map(([v,t])=>`<button data-v="${v}" class="${st.span===v?'on':''}">${t}</button>`).join('')}</div>
-      <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
-    <div class="chartbox">${sel.length?chart(cw(tc?0:280),340,ser,{t0,key:'ex'+st.sel.join()+st.span+st.mode,units:units.map(mu),zeros:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
-      <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}</span>`).join('')}</div></div>
+      <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비'],['idx','지수(=100)']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
+    <div class="chartbox">${sel.length?chart(cw(tc?0:280),340,ser,{t0:IX?tb-.01:t0,key:'ex'+st.sel.join()+st.span+st.mode,orig:IX,units:IX?['']:units.map(mu),zeros:IX?[false]:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
+      <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}${IX&&s.base?`<em>${esc(s.base.p)} = 100</em>`:''}</span>`).join('')}</div></div>
     ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">최근값</th><th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
-      return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}</td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}</b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v):'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
+      return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}<span class="ut">${esc(s.u)}</span></td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}<i class="uu">${esc(s.u==='%'?'%':' '+s.u)}</i></b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v)+`<i class="uu">${esc(s.u==='%'?'%p':' '+s.u)}</i>`:'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
   </div></div>`;
   $('#tq').oninput=e=>{st.q=e.target.value;const pos=e.target.selectionStart;explorer();const n=$('#tq');n.focus();n.setSelectionRange(pos,pos)};
   $$('.tree .th').forEach(h=>h.onclick=()=>{const k=h.dataset.h;st.open[k]=!h.classList.contains('op');explorer()});
