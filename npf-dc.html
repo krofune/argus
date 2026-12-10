@@ -13,14 +13,14 @@
 /* Layout: 단일 컬럼 대시보드 — 요약 4칸 → 인허가 추이(전체 폭) → 인허가 목록(용량 칸 포함) → 정보통신업 전력사용량 → 전력 여건(자립도 × 수요) → 제도 · 일정 · 기사
    토큰은 apt-watch · daily-ratings · cons-ratings와 동일. 단계 색(허가 연파랑 · 착공 파랑 · 준공 남색: 진행될수록 짙게)과 권역 색만 추가 */
 :root{
-  --bg:#f5f6f8; --surface:#ffffff; --line:#dfe2e8; --fg:#1b2230; --muted:#5d6678;
-  --accent:#2747a8; --accent-soft:#e8edf9;
-  --up:#c8302f; --down:#2453c4; --flat:#6b7383;
-  --ok:#1f7a4d; --warn:#a26a00; --bad:#b3401f;
-  --st-p:#9aabdc; --st-s:#3354c4; --st-d:#16245e;
-  --hr0:#e5484d; --hr1:#3aa564; --cable:#1b88ad; --zone:#0d9488;
-  --cap:#3354c4; --reg:#0e8f7b; --warm:#d4682a; --gray:#7b8494;
-  --sf1:#f3cdb6; --sf2:#fbe9de; --sf3:#d9efe9; --sf4:#b4e0d4;
+  --bg:#f5f6f8; --surface:#ffffff; --line:#dfe2e8; --fg:#131e29; --muted:#5d6678;
+  --accent:#3e788a; --accent-soft:#e8edf9;
+  --up:#c8302f; --down:#3e788a; --flat:#6b7383;
+  --ok:#5f7175; --warn:#c64901; --bad:#b3401f;
+  --st-p:#87c1d0; --st-s:#3e788a; --st-d:#131e29;
+  --hr0:#e5484d; --hr1:#5f7175; --cable:#117ea1; --zone:#131e29;
+  --cap:#3e788a; --reg:#131e29; --warm:#c64901; --gray:#7b8494;
+  --sf1:#c8af9e; --sf2:#f2e9e2; --sf3:#e4efe7; --sf4:#99c2a3;
   --tip-shadow:rgba(27,34,48,.14);
   --land:#e8ebf0; --land2:#f2f3f6; --bd:#b9c0cc; --bd2:#d3d8e0;
   --f-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -28,26 +28,26 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11151d; --surface:#181e29; --line:#2a3242; --fg:#e6e9ef; --muted:#97a0b2;
-  --accent:#8ea8ff; --accent-soft:#1f2a45;
-  --up:#ff7a72; --down:#7aa2ff; --flat:#8b93a3;
-  --ok:#5fd19a; --warn:#f0bb4a; --bad:#ff8a63;
-  --st-p:#56649a; --st-s:#6584ea; --st-d:#b7c6ff;
-  --hr0:#ff6b78; --hr1:#5fcf8c; --cable:#56c2e4; --zone:#2dd4bf;
-  --cap:#5f7be0; --reg:#2fa88f; --warm:#dc7334; --gray:#8b93a3;
-  --sf1:#5b3423; --sf2:#3b2b23; --sf3:#1e3b34; --sf4:#256052;
-  --land:#232b38; --land2:#1c222d; --bd:#4a5468; --bd2:#343d4e;
+  --bg:#131e29; --surface:#131e29; --line:#131e29; --fg:#e6e9ef; --muted:#97a0b2;
+  --accent:#87c1d0; --accent-soft:#131e29;
+  --up:#ff7a72; --down:#87c1d0; --flat:#8b93a3;
+  --ok:#99c2a3; --warn:#c64901; --bad:#c8af9e;
+  --st-p:#3e788a; --st-s:#87c1d0; --st-d:#e1eef2;
+  --hr0:#ff6b78; --hr1:#99c2a3; --cable:#87c1d0; --zone:#117ea1;
+  --cap:#87c1d0; --reg:#117ea1; --warm:#c64901; --gray:#8b93a3;
+  --sf1:#c64901; --sf2:#c64901; --sf3:#131e29; --sf4:#131e29;
+  --land:#131e29; --land2:#131e29; --bd:#4a5468; --bd2:#343d4e;
   --tip-shadow:rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11151d; --surface:#181e29; --line:#2a3242; --fg:#e6e9ef; --muted:#97a0b2;
-  --accent:#8ea8ff; --accent-soft:#1f2a45;
-  --up:#ff7a72; --down:#7aa2ff; --flat:#8b93a3;
-  --ok:#5fd19a; --warn:#f0bb4a; --bad:#ff8a63;
-  --st-p:#56649a; --st-s:#6584ea; --st-d:#b7c6ff;
-  --hr0:#ff6b78; --hr1:#5fcf8c; --cable:#56c2e4; --zone:#2dd4bf;
-  --cap:#5f7be0; --reg:#2fa88f; --warm:#dc7334; --gray:#8b93a3;
-  --sf1:#5b3423; --sf2:#3b2b23; --sf3:#1e3b34; --sf4:#256052;
-  --land:#232b38; --land2:#1c222d; --bd:#4a5468; --bd2:#343d4e;
+  --bg:#131e29; --surface:#131e29; --line:#131e29; --fg:#e6e9ef; --muted:#97a0b2;
+  --accent:#87c1d0; --accent-soft:#131e29;
+  --up:#ff7a72; --down:#87c1d0; --flat:#8b93a3;
+  --ok:#99c2a3; --warn:#c64901; --bad:#c8af9e;
+  --st-p:#3e788a; --st-s:#87c1d0; --st-d:#e1eef2;
+  --hr0:#ff6b78; --hr1:#99c2a3; --cable:#87c1d0; --zone:#117ea1;
+  --cap:#87c1d0; --reg:#117ea1; --warm:#c64901; --gray:#8b93a3;
+  --sf1:#c64901; --sf2:#c64901; --sf3:#131e29; --sf4:#131e29;
+  --land:#131e29; --land2:#131e29; --bd:#4a5468; --bd2:#343d4e;
   --tip-shadow:rgba(0,0,0,.5); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -345,7 +345,7 @@ footer .ct{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style id="argus-skin">
-:root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#1d2733;--muted:#5b6675;--accent:#2463a8;--accent-soft:#e8f0fa;
+:root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#131e29;--muted:#5b6675;--accent:#3e788a;--accent-soft:#e8f0fa;
  --f-mono:Pretendard,system-ui,sans-serif;color-scheme:light}
 html,body{background:var(--bg)}
 body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -354,7 +354,7 @@ body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nu
 <style id="argus-common">/* Argus 공통 틀 — 대시보드 탭 안쪽 화면(데이터센터 등)에 덮어씀: 흰·회색, 검정 강조, 각진 모서리, 알약 없음 */
 :root,:root[data-theme],:root:not([data-theme="light"]){
   --bg:#f2f3f5;--surface:#ffffff;--line:#dcdfe4;--fg:#0f1216;--muted:#5b616c;--accent:#111418;--accent-soft:#f0f1f3;
-  --st-p:#c4c8cf;--st-s:#e2622b;--st-d:#111418;--cap:#111418;--reg:#7b818b;--warm:#e2622b;--gray:#9aa0aa;
+  --st-p:#87c1d0;--st-s:#c64901;--st-d:#3e788a;--cap:#3e788a;--reg:#117ea1;--warm:#c64901;--gray:#a9b6b8;
   --f-sans:Pretendard,system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 body{background:var(--bg)!important;color:var(--fg);font-size:13px}
 .wrap{max-width:none!important;padding:14px 18px 28px!important;gap:14px!important}
@@ -371,6 +371,13 @@ h2{font-size:14px!important;font-weight:600!important}h3{font-size:13px!importan
 th{background:#f7f8f9!important;font-weight:500;color:var(--muted)}
 td.num,th.num,.num{font-family:var(--f-mono)}
 .foot,.note{color:#9aa0aa}
+/* 색 알약 → 글자 (대시보드 탭 안쪽: 데이터센터 · 시공사 · 유동화 · 아파트). 상태는 검정(확정·진행) / 회색(대기·보조) */
+.st,.kd,.ol,.best,.tag,.pfc,.kind,.pf,td.rep a,td.rep .noreport,.stg{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.st,.ol,.best,.stg{color:var(--fg)!important;font-weight:500}
+.st.s-p,.st.s0,.st.s3,.kd,.tag,.pfc,.kind,td.rep .noreport{color:var(--muted)!important;font-weight:400}
+.pf{color:var(--fg)!important}
+td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:2px;margin-right:8px!important}
+.kd,.tag{margin-right:6px}
 </style><meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}

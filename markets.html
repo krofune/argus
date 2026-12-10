@@ -305,9 +305,9 @@ td.mut{color:var(--tx3)}
 table.mt{width:100%;border-collapse:collapse;font-size:12px}
 table.mt th{background:#f6f8fa;color:var(--tx3);font-weight:500;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11px}
 table.mt td{padding:6px 10px;border-bottom:1px solid var(--line2,#eef1f5);white-space:nowrap}
-table.mt .r{text-align:right}.na{color:#c0c7d1}.up{color:#b23b3b}.dn{color:#2463a8}
+table.mt .r{text-align:right}.na{color:#c0c7d1}.up{color:#b23b3b}.dn{color:#3e788a}
 table.mt td.df{white-space:normal;color:var(--tx2);font-size:11px;max-width:320px}.src{color:var(--tx3);font-size:10.5px}
-table.mt td.hi{color:#b23b3b}table.mt td.lo{color:#2463a8}table.mt tr.rg td{color:var(--tx3);background:#fafbfc}
+table.mt td.hi{color:#b23b3b}table.mt td.lo{color:#3e788a}table.mt tr.rg td{color:var(--tx3);background:#fafbfc}
 /* 탐색기 */
 .ex.tc{grid-template-columns:1fr}.ex.tc .tree{display:none}.ph2 .sbt{margin-right:4px}
 .ex{display:grid;grid-template-columns:280px 1fr;height:100%;min-height:0}
@@ -355,7 +355,7 @@ table.heat td.cu{font-weight:600;font-size:12px;padding:0 8px}table.heat td.cu .
 table.mt td.lv b{font-weight:600}table.mt td.lv small{display:block;font-size:10px;color:var(--tx3);font-weight:400}
 table.mt .ut{margin-left:6px;font-size:10px;color:var(--tx3);border:1px solid var(--line);border-radius:2px;padding:0 4px;font-weight:400}table.mt i.uu{font-style:normal;font-size:10px;font-weight:400;color:var(--tx3);margin-left:1px}
 .ph2 .vsep{width:1px;height:18px;background:var(--line);margin:0 2px}
-.zr{fill:#3354c4;fill-opacity:.08;stroke:#3354c4;stroke-opacity:.35}.zr.out{fill:#c26a2e;stroke:#c26a2e}.cw svg{cursor:crosshair;user-select:none}
+.zr{fill:#3e788a;fill-opacity:.08;stroke:#3e788a;stroke-opacity:.35}.zr.out{fill:#c64901;stroke:#c64901}.cw svg{cursor:crosshair;user-select:none}
 .zh{text-align:right;font-size:11px;color:var(--tx3);padding:0 0 4px;min-height:20px}.zh button{margin-left:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:11px;padding:1px 7px;cursor:pointer;color:var(--ac,#2463a8)}
 .ax.axy{fill:#1b2230;font-weight:600}.ax.axq{fill:#8b93a3;font-size:10px}
 /* 끝값 — 오른쪽 끝까지 안 가는 시계열은 흰 바탕 태그 + 시점 */
@@ -560,7 +560,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DB=await (window.ARGUS_DATA?window.ARGUS_DATA('market'):fetch('market.json').then(r=>r.json()));
-const C=['#16245e','#3354c4','#0e8f7b','#9aabdc','#c26a2e','#8b93a3']; // 오피스 대시보드 팔레트
+const C=['#3e788a','#c64901','#131e29','#87c1d0','#c8af9e','#8e5e96','#117ea1','#99c2a3','#a9b6b8']; // JLL 리서치 보고서 차트 팔레트
 const CHK={'글':'원문 글자 일치','이':'이미지 재판독 일치','합':'이미지 판독 · 합계 검증','계':'계산·환산값 (원문 표기와 다름)'};
 // 기간 문자열 → 숫자 시간 (분기 중앙, 월 중앙, 반기 중앙, 연도 중앙)
 function T(p){let m;if(m=p.match(/^(\d{4})\.([1-4])Q$/))return +m[1]+(+m[2]-.5)/4;if(m=p.match(/^(\d{4})\.([12])H$/))return +m[1]+(+m[2]-.5)/2;
@@ -574,7 +574,7 @@ const defOf=s=>DB.defs[s.id]||DB.defs[(s.id||'').split('·')[0]]||null;
 $('#updated').textContent=`KOREA CRE DB · 시계열 ${S.length.toLocaleString()}개 · 보고서 ${DB.files.length}건 · 기준 ${DB.updated}`;
 
 // ── 공통 차트 (시간축 · 좌/우 2단위) — 오피스 대시보드 톤 · 첫 렌더 라인 드로우 · 끝값 라벨
-const TXC={'#9aabdc':'#6f84c6','#8b93a3':'#6b7383'};let lastKey='';
+const TXC={'#87c1d0':'#2f6c7c','#c8af9e':'#8a7260','#99c2a3':'#4f7d5a','#a9b6b8':'#6b7383'};let lastKey='';
 // 시계열 간격(중앙값)의 1.6배를 넘으면 끊긴 구간으로 본다 — 연간·반기·분기·월간 모두
 const gapOf=pts=>{if(pts._g)return pts._g;const d=pts.slice(1).map((p,i)=>p.t-pts[i].t).sort((a,b)=>a-b);const m=d.length?d[d.length>>1]:1;return Object.defineProperty(pts,'_g',{value:m*1.6+.01})._g};
 const nice=x=>{if(!(x>0))return 1;const e=10**Math.floor(Math.log10(x)),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
@@ -601,7 +601,7 @@ function chart(W,H,ser,o={}){
       g+=k===1?xt(x,y).replace('class="ax"','class="ax axy"'):`<line x1="${x}" x2="${x}" y1="${H-P.b}" y2="${H-P.b+3}" stroke="#c9ced8"/><line x1="${x}" x2="${x}" y1="${P.t}" y2="${H-P.b}" stroke="#f6f7f9"/><text x="${x}" y="${H-8}" text-anchor="middle" class="ax axq">${k}Q</text>`}}
   else{const ys=Math.ceil(t0),ye=Math.floor(t1),step=Math.max(1,Math.ceil((ye-ys+1)/10));for(let y=ys;y<=ye;y+=step)g+=xt(X(y),y)}
   if(o.band){const by={};ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const k=p.t.toFixed(3);(by[k]=by[k]||[]).push(p.y)}));
-    const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#3354c4" opacity=".07"/>`}}
+    const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#3e788a" opacity=".07"/>`}}
   const ends=[];let defs='';
   ser.forEach((s,si)=>{const ps=visW(s),pin=vis(s),ax=s.ax||0;if(!pin.length)return;let d='';const gt=s.gap||gapOf(s.pts);ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>gt;d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1);
       const nx=ps[i+1],solo=(!i||gap)&&(!nx||nx.t-p.t>gt);if(solo)g+=`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.y,ax).toFixed(1)}" r="2.6" fill="${s.col}" clip-path="url(#${gid}c)"/>`});
@@ -759,10 +759,10 @@ function monitor(){
     .filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
   const qs=[...new Set(rows.flatMap(([,s])=>s.pts.filter(p=>/Q$/.test(p.p)).map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-28);
   const yrs=[...new Set(qs.map(k=>k.p.slice(0,4)))];
-  const col=v=>{const a=Math.min(1,v/14);return `background:rgba(31,78,140,${(.05+a*.8).toFixed(2)});color:${a>.5?'#fff':'#1d2733'}`};
+  const col=v=>{const a=Math.min(1,v/14);return `background:rgba(62,120,138,${(.05+a*.8).toFixed(2)});color:${a>.5?'#fff':'#1d2733'}`};
   const lastQ=qs[qs.length-1]?.p;const cur=rows.map(([r,s])=>{const L=s.pts[s.pts.length-1],P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);return {r,s,L,P}});
   const core=cur.filter(c=>['CBD','GBD','YBD','BBD'].includes(c.r));const hi=core.slice().sort((a,b)=>b.L.v-a.L.v)[0],lo=core.slice().sort((a,b)=>a.L.v-b.L.v)[0];
-  const spark=s=>{const ps=s.pts.filter(p=>p.t>=s.last.t-10);if(ps.length<2)return '';const W=150,H=30,t0=ps[0].t,t1=ps[ps.length-1].t,mx=Math.max(...ps.map(p=>p.v))||1;const X=t=>2+(t-t0)/(t1-t0||1)*(W-4),Y=v=>H-3-(v/mx)*(H-6);return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${ps.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join('')}" fill="none" stroke="#1f4e8c" stroke-width="1.2"/><circle cx="${X(t1)}" cy="${Y(ps[ps.length-1].v)}" r="2" fill="#1f4e8c"/></svg>`};
+  const spark=s=>{const ps=s.pts.filter(p=>p.t>=s.last.t-10);if(ps.length<2)return '';const W=150,H=30,t0=ps[0].t,t1=ps[ps.length-1].t,mx=Math.max(...ps.map(p=>p.v))||1;const X=t=>2+(t-t0)/(t1-t0||1)*(W-4),Y=v=>H-3-(v/mx)*(H-6);return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${ps.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join('')}" fill="none" stroke="#3e788a" stroke-width="1.2"/><circle cx="${X(t1)}" cy="${Y(ps[ps.length-1].v)}" r="2" fill="#3e788a"/></svg>`};
   $('#ct').innerHTML=`<div class="mon"><div class="ph2"><b>오피스 공실률 모니터</b><span class="s">분기 · % · 진할수록 공실률 높음 · 최근 7년</span><span class="sp"></span><span class="s">발행사</span><div class="seg" id="msrc">${srcs.map(s=>`<button data-v="${s}" class="${st.monSrc===s?'on':''}">${s}</button>`).join('')}</div></div>
    <div class="panel hw"><table class="heat"><thead><tr><th class="l">권역</th><th class="l">10년 추이</th>${yrs.map(y=>`<th colspan="${qs.filter(k=>k.p.startsWith(y)).length}" class="yr">${y}</th>`).join('')}<th>현재</th><th>전년비</th></tr>
      <tr><th></th><th></th>${qs.map(k=>`<th class="q">${k.p.slice(5,6)}Q</th>`).join('')}<th></th><th></th></tr></thead>
