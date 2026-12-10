@@ -358,6 +358,11 @@ table.mt .ut{margin-left:6px;font-size:10px;color:var(--tx3);border:1px solid va
 .zr{fill:#3354c4;fill-opacity:.08;stroke:#3354c4;stroke-opacity:.35}.zr.out{fill:#c26a2e;stroke:#c26a2e}.cw svg{cursor:crosshair;user-select:none}
 .zh{text-align:right;font-size:11px;color:var(--tx3);padding:0 0 4px;min-height:20px}.zh button{margin-left:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:11px;padding:1px 7px;cursor:pointer;color:var(--ac,#2463a8)}
 .ax.axy{fill:#1b2230;font-weight:600}.ax.axq{fill:#8b93a3;font-size:10px}
+/* 끝값 — 오른쪽 끝까지 안 가는 시계열은 흰 바탕 태그 + 시점 */
+.el.early .ev{font-weight:500}
+/* 좁은 화면: 머리줄 버튼을 촘촘하게 */
+@media (max-width:1560px){.ph2 .seg button{padding:0 7px;font-size:11.5px}.ph2{gap:6px}.zh{font-size:10.5px}}
+@media (max-width:1280px){.ph2 .vsep{display:none}.zh{display:none}.ex{grid-template-columns:240px 1fr}}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -556,10 +561,10 @@ function chart(W,H,ser,o={}){
     if(si===0&&!o.band&&ser.length<=3&&ps.length>1){defs+=`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.col}" stop-opacity=".16"/><stop offset="1" stop-color="${s.col}" stop-opacity="0"/></linearGradient>`;
       const ad=d.split('M').filter(x=>x.includes('L')).map(x=>{const q=x.split(/[ML]/).filter(Boolean),f=q[0].split(',')[0],l=q[q.length-1].split(',')[0];return `M${f},${H-P.b}L${q.join('L')}L${l},${H-P.b}Z`}).join('');if(ad)g+=`<path class="ar" clip-path="url(#${gid}c)" d="${ad}" fill="url(#${gid})"/>`}
     g+=`<path class="ln" clip-path="url(#${gid}c)" pathLength="1" d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||(si?1.8:2.2)}" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:${si*90}ms"/>`;
-    const L=pin[pin.length-1];ends.push({x:X(L.t),y:Y(L.y,ax),col:s.col,si,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')})});
+    const L=pin[pin.length-1],early=L.t<t1-gapOf(s.pts)*.9;ends.push({x:X(L.t),y:Y(L.y,ax),col:s.col,si,early,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')+(early?' · '+L.p:'')})});
   ends.sort((a,b)=>a.y-b.y);const ly=ends.map(e=>e.y);for(let i=1;i<ly.length;i++)if(ly[i]<ly[i-1]+18)ly[i]=ly[i-1]+18;
   const over=ly.length?ly[ly.length-1]-(H-P.b-2):0;if(over>0)for(let i=ly.length-1;i>=0;i--){ly[i]-=over;if(i&&ly[i-1]<=ly[i]-18)break}
-  ends.forEach((e,i)=>{g+=`<g class="el" style="animation-delay:${900+e.si*90}ms"><circle cx="${e.x}" cy="${e.y}" r="3.4" fill="${e.col}" stroke="#fff" stroke-width="1.6"/>${Math.abs(ly[i]-e.y)>2?`<path d="M${e.x+5},${e.y}L${e.x+9},${ly[i]}" stroke="${e.col}" stroke-width=".8" fill="none" opacity=".6"/>`:''}<rect x="${e.x+9}" y="${ly[i]-8}" width="${e.txt.length*6.7+10}" height="16" rx="3" fill="${TXC[e.col]||e.col}"/><text x="${e.x+14}" y="${ly[i]+4}" class="ev">${esc(e.txt)}</text></g>`});
+  ends.forEach((e,i)=>{g+=`<g class="el${e.early?' early':''}" style="animation-delay:${900+e.si*90}ms"><circle cx="${e.x}" cy="${e.y}" r="3.4" fill="${e.col}" stroke="#fff" stroke-width="1.6"/>${Math.abs(ly[i]-e.y)>2?`<path d="M${e.x+5},${e.y}L${e.x+9},${ly[i]}" stroke="${e.col}" stroke-width=".8" fill="none" opacity=".6"/>`:''}<rect x="${e.x+9}" y="${ly[i]-8}" width="${e.txt.length*6.7+10}" height="16" rx="3" fill="${e.early?'#fff':TXC[e.col]||e.col}" stroke="${e.early?TXC[e.col]||e.col:'none'}"/><text x="${e.x+14}" y="${ly[i]+4}" class="ev" ${e.early?`style="fill:${TXC[e.col]||e.col}"`:''}>${esc(e.txt)}</text></g>`});
   const id='c'+Math.random().toString(36).slice(2,7);const anim=!!o.key&&o.key!==lastKey;if(o.key)lastKey=o.key;
   setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const tip=el.parentElement.querySelector('.tip'),cur=el.querySelector('.cur'),hd=el.querySelector('.hd');let dr=null;
     el.onmousemove=e=>{if(dr){tip.style.display='none';hd.innerHTML='';return}const r=el.getBoundingClientRect(),mxp=(e.clientX-r.left)*W/r.width;const t=t0+(mxp-P.l)/(PR-P.l)*(t1-t0);let best=null;
@@ -579,6 +584,21 @@ function chart(W,H,ser,o={}){
   return `<div class="cw"><svg id="${id}" class="${anim?'anim':''}" viewBox="0 0 ${W} ${H}" width="100%" style="height:auto;display:block"><defs>${defs}<clipPath id="${gid}c"><rect x="${P.l}" y="0" width="${PR-P.l+4}" height="${H}"/></clipPath></defs>${g}<line class="cur" y1="${P.t}" y2="${H-P.b}" stroke="#9aa3b2" style="display:none"/><g class="hd"></g><rect class="zr" y="${P.t}" height="${H-P.t-P.b}" style="display:none"/></svg><div class="tip"></div></div>`;
 }
 const cw=side=>Math.max(560,Math.round(($('#ct')?.clientWidth||1300)-side-30));
+// 확대 상태 (화면별) — 같은 선택이면 유지, 선택이 바뀌면 초기화
+const ZS={};function zoomer(k,key,d0,d1,re){let o=ZS[k];if(!o||o.key!==key)o=ZS[k]={key,z:null,s:[]};
+  return {z:o.z,to:(z,wheel)=>{if(z==='out')o.z=o.s.pop()||null;else if(!z){o.z=null;o.s=[]}else{let A=Math.max(d0,z[0]),B=Math.min(d1,z[1]);if(B-A<.3)return;
+    if(A<=d0+1e-6&&B>=d1-1e-6){o.z=null;o.s=[]}else{if(!wheel)o.s.push(o.z);o.z=[A,B]}}re()}}}
+const ZH=(on,id)=>`<div class="zh">→ 왼쪽에서 오른쪽으로 끌면 확대 · ← 오른쪽에서 왼쪽으로 끌면 축소 · 휠로 확대·축소 · 더블클릭하면 전체${on?` <button id="${id}">전체 보기</button>`:''}</div>`;
+// 내려받기 도우미
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function chartPng(svg,title,leg,name){if(!svg)return;const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,k=2,c=svg.cloneNode(true);
+  c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('class');c.querySelectorAll('.cur,.hd,.zr').forEach(x=>x.remove());
+  const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent=".ax{font:10.5px 'IBM Plex Sans KR',sans-serif;fill:#5d6678}.ax.axy{fill:#1b2230;font-weight:600}.ax.axq{fill:#8b93a3;font-size:10px}.axu{font:10px 'IBM Plex Sans KR',sans-serif;fill:#8b93a3}.ev{font:500 11px 'IBM Plex Sans KR',sans-serif;fill:#fff}";c.prepend(st);
+  const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),top=34,bot=Math.ceil(leg.length/3)*20+16;cv.width=W*k;cv.height=(H+top+bot)*k;const x=cv.getContext('2d');x.scale(k,k);
+    x.fillStyle='#fff';x.fillRect(0,0,W,H+top+bot);x.fillStyle='#1b2230';x.font="600 14px 'IBM Plex Sans KR',sans-serif";x.fillText(title,4,20);x.drawImage(img,0,top,W,H);
+    x.font="12px 'IBM Plex Sans KR',sans-serif";leg.forEach(([col,t],i)=>{const cx=4+(i%3)*(W/3),cy=H+top+14+Math.floor(i/3)*20;x.fillStyle=col;x.fillRect(cx,cy-5,14,3);x.fillStyle='#3b4556';x.fillText(t,cx+20,cy)});
+    x.fillStyle='#8b93a3';x.font="10.5px 'IBM Plex Sans KR',sans-serif";x.fillText('Argus Research · KOREA CRE DB',W-170,H+top+bot-4);cv.toBlob(b=>dl(name,b),'image/png')};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}
 // 모드: 값 / 전기 대비 / 전년 대비 (y 계산)
 function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq'){const q=s.pts[i-1];y=q&&p.t-q.t<=gapOf(s.pts)?p.v-q.v:null}
   if(mode==='yoy'){const q=s.pts.find(x=>Math.abs(x.t-(p.t-1))<.05);y=q?p.v-q.v:null}return {...p,y}}).filter(p=>p.y!=null);return {...s,pts}}
@@ -586,7 +606,12 @@ function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq')
 // ── 상태
 const st={tab:'ex',asset:'오피스',sel:[],q:'',span:5,mode:'val',open:{},cmpR:'CBD',cmpM:'공실률',monSrc:'교보리얼코'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('argus.mkt')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.asset,sel:st.sel,span:st.span,mode:st.mode,tab:st.tab,cmpR:st.cmpR,cmpM:st.cmpM,monSrc:st.monSrc}))}catch(e){}};
+const linkOf=()=>{const q=new URLSearchParams({t:st.tab,a:st.asset,s:st.sel.join('.'),sp:st.span,m:st.mode,cr:st.cmpR,cm:st.cmpM,ms:st.monSrc});return location.pathname+location.search+'#'+q};
+const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.asset,sel:st.sel,span:st.span,mode:st.mode,tab:st.tab,cmpR:st.cmpR,cmpM:st.cmpM,monSrc:st.monSrc}))}catch(e){}
+  try{history.replaceState(null,'',linkOf())}catch(e){}};
+// 받은 링크(#t=ex&a=…&s=…)가 있으면 그 상태로 연다
+try{const q=new URLSearchParams(location.hash.slice(1));if(q.get('t')){st.tab=q.get('t');st.asset=q.get('a')||st.asset;st.sel=(q.get('s')||'').split('.').filter(Boolean).map(Number);
+  st.span=+(q.get('sp')??st.span);st.mode=q.get('m')||st.mode;st.cmpR=q.get('cr')||st.cmpR;st.cmpM=q.get('cm')||st.cmpM;st.monSrc=q.get('ms')||st.monSrc}}catch(e){}
 if(!st.sel.length||!st.sel.every(i=>S.find(s=>s.ix===i))){st.sel=S.filter(s=>s.a==='오피스'&&s.h==='젠스타메이트'&&s.m==='공실률(신축포함)'&&s.i==='전체'&&['CBD','GBD','YBD'].includes(s.r)).map(s=>s.ix).slice(0,3)}
 
 $('#tabs').innerHTML=[['ex','탐색기'],['cmp','발행사 비교'],['mon','공실률 모니터']].map(([k,t])=>`<button data-t="${k}">${t}</button>`).join('');
@@ -617,9 +642,7 @@ function explorer(){
   const ser=sel.map((s,i)=>{if(IX){const b=s.pts.find(p=>p.t>=tb-.01&&p.v);return {...s,pts:b?s.pts.filter(p=>p.t>=b.t).map(p=>({...p,y:Math.round(p.v/b.v*1000)/10})):[],col:C[i],ax:0,lab:s.h+' · '+s.name,base:b}}
     return {...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}}).filter(s=>s.ax<2);const hid=sel.length-ser.length;
   const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-8);
-  const XK='ex'+st.sel.join()+st.span+st.mode;if(st.zk!==XK){st.zk=XK;st.zoom=null;st.zs=[]}
-  const zoomTo=(z,wheel)=>{if(z==='out')st.zoom=st.zs.pop()||null;else if(!z){st.zoom=null;st.zs=[]}else{const d0=IX?tb:(t0??Math.min(...ser.flatMap(s=>s.pts.map(p=>p.t)))),d1=tmax;
-    let A=Math.max(d0,z[0]),B=Math.min(d1,z[1]);if(B-A<.3)return;if(A<=d0+1e-6&&B>=d1-1e-6){st.zoom=null;st.zs=[]}else{if(!wheel)st.zs.push(st.zoom);st.zoom=[A,B]}}explorer()};
+  const XK='ex'+st.sel.join()+st.span+st.mode;const ZX=zoomer('ex',XK,IX?tb:(t0??Math.min(...ser.flatMap(s=>s.pts.map(p=>p.t)))),tmax,explorer);st.zoom=ZX.z;const zoomTo=ZX.to;
   const yu=IX?'지수 · 공통 기준 시점 = 100':units.map(mu).join(' · 우 ')+(hid?` · 단위 3개 이상이라 ${hid}개는 지수 보기에서만 표시`:'');
   const tc=(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})();
   $('#ct').innerHTML=`<div class="ex ${tc?'tc':''}">
@@ -629,8 +652,8 @@ function explorer(){
     <div class="ph2">${tc?`<button class="sbt" data-tt="0" title="지표 목록 펼치기" aria-label="지표 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`:''}<b>${sel.length?esc(sel.length===1?sel[0].h+' · '+sel[0].name:[...new Set(sel.map(s=>s.m))].join(' · ')):'왼쪽에서 시계열을 고르세요'}</b><span class="s">${yu?esc(yu):''}</span><span class="sp"></span>
       <div class="seg xa" id="xa">${ASSETS.map(a=>`<button data-a="${a}" class="${st.asset===a?'on':''}">${a}</button>`).join('')}</div><span class="vsep"></span>
       <div class="seg" id="span">${[[3,'3년'],[5,'5년'],[10,'10년'],[0,'전체']].map(([v,t])=>`<button data-v="${v}" class="${st.span===v?'on':''}">${t}</button>`).join('')}</div>
-      <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비'],['idx','지수(=100)']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div></div>
-    <div class="chartbox">${sel.length?`<div class="zh">→ 왼쪽에서 오른쪽으로 끌면 확대 · ← 오른쪽에서 왼쪽으로 끌면 축소 · 휠로 확대·축소 · 더블클릭하면 전체${st.zoom?` <button id="zreset">전체 보기</button>`:''}</div>`:''}${sel.length?chart(cw(tc?0:280),340,ser,{t0:IX?tb-.01:t0,zoom:st.zoom,onZoom:zoomTo,key:XK,orig:IX,units:IX?['']:units.map(mu),zeros:IX?[false]:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
+      <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비'],['idx','지수(=100)']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div>${sel.length?`<span class="vsep"></span><div class="seg acts"><button id="xpng" title="차트를 PNG 그림으로">이미지 ↓</button><button id="xcsv" title="보이는 구간 값 (출처 · 쪽 포함)">CSV ↓</button><button id="xlnk" title="지금 화면을 그대로 여는 링크">링크 복사</button></div>`:''}</div>
+    <div class="chartbox">${sel.length?ZH(st.zoom,'zreset'):''}${sel.length?chart(cw(tc?0:280),340,ser,{t0:IX?tb-.01:t0,zoom:st.zoom,onZoom:zoomTo,key:XK,orig:IX,units:IX?['']:units.map(mu),zeros:IX?[false]:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
       <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}${IX&&s.base?`<em>${esc(s.base.p)} = 100</em>`:''}</span>`).join('')}</div></div>
     ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">최근값</th><th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
       return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}<span class="ut">${esc(s.u)}</span></td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}<i class="uu">${esc(s.u==='%'?'%':' '+s.u)}</i></b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v)+`<i class="uu">${esc(s.u==='%'?'%p':' '+s.u)}</i>`:'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
@@ -644,6 +667,13 @@ function explorer(){
   $('#zreset')&&($('#zreset').onclick=()=>zoomTo(null));
   $$('#span button').forEach(b=>b.onclick=()=>{st.span=+b.dataset.v;save();explorer()});
   $$('#mode button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.v;save();explorer()});
+  const vlo=st.zoom?st.zoom[0]:(IX?tb:(t0??-1e9)),vhi=st.zoom?st.zoom[1]:1e9,ttl=$('.exm .ph2 b').textContent,fn=(ttl+'_'+new Date().toISOString().slice(0,10)).replace(/[\\/:*?"<>|· ]+/g,'_');
+  $('#xcsv')&&($('#xcsv').onclick=()=>{const rows=[['시계열','단위','기간','값',...(IX?['원래 값']:[]),'출처 파일','쪽','검증']];
+    ser.forEach(s=>s.pts.filter(p=>p.t>=vlo-1e-6&&p.t<=vhi+1e-6).forEach(p=>rows.push([s.lab,IX?'지수':mu(s.u),p.p,p.y,...(IX?[p.v]:[]),fname(p.f),p.pg||'',CHK[p.c]||''])));
+    dl(fn+'.csv',new Blob(['\ufeff'+rows.map(r=>r.map(c=>/[",\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\r\n')],{type:'text/csv'}))});
+  $('#xpng')&&($('#xpng').onclick=()=>chartPng($('.exm .chartbox svg'),ttl+(yu?'  ('+yu+')':''),ser.map(s=>[s.col,s.lab+(s.ax?' (우축)':'')]),fn+'.png'));
+  $('#xlnk')&&($('#xlnk').onclick=e=>{const u=location.origin+linkOf(),b=e.target;const ok=()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='링크 복사',1500)};
+    (navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>prompt('링크',u)):prompt('링크',u))});
 }
 
 // ── C. 발행사 비교 (권역 × 지표, 발행사별 대표 시계열 1개)
@@ -660,16 +690,17 @@ function compare(){
   const regs=['CBD','GBD','YBD','BBD'];const hs=headline(st.cmpR,st.cmpM).slice(0,6);const rent=st.cmpM==='임대료';
   const ser=hs.map((s,i)=>({...s,col:C[i],lab:s.h+' · '+[s.m,s.g&&s.g!=='규모'?s.g:''].filter(Boolean).join(' · '),pts:s.pts.map(p=>({...p,y:rent?p.v*toWon(s):p.v}))}));
   const tmax=Math.max(...ser.flatMap(s=>s.pts.map(p=>p.t)),0);const keys=[...new Set(ser.flatMap(s=>s.pts.filter(p=>/Q$/.test(p.p)).map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-9);
-  const defs=hs.map(s=>[s,defOf(s)]);
+  const defs=hs.map(s=>[s,defOf(s)]);const ZC=zoomer('cmp','cmp'+st.cmpR+st.cmpM,tmax-10,tmax,compare);
   $('#ct').innerHTML=`<div class="cmp"><div class="cmpm">
     <div class="ph2"><b>권역</b><div class="seg" id="creg">${regs.map(r=>`<button data-v="${r}" class="${st.cmpR===r?'on':''}">${r}</button>`).join('')}</div><span style="width:14px"></span><b>지표</b><div class="seg" id="cmet">${['공실률','임대료'].map(m=>`<button data-v="${m}" class="${st.cmpM===m?'on':''}">${m}</button>`).join('')}</div><span class="sp"></span><span class="s">음영 = 같은 시점 발행사 간 최저~최고 범위${rent?' · 임대료는 원/3.3㎡·월로 환산':''}</span></div>
-    <div class="chartbox">${ser.length?chart(cw(340),340,ser,{band:1,t0:tmax-10,key:'cmp'+st.cmpR+st.cmpM,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
+    <div class="chartbox">${ser.length?ZH(ZC.z,'zresetc'):''}${ser.length?chart(cw(340),340,ser,{band:1,t0:tmax-10,zoom:ZC.z,onZoom:ZC.to,key:'cmp'+st.cmpR+st.cmpM,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
     <div class="ph2 bt"><b>${esc(st.cmpR)} ${esc(st.cmpM)} · 발행사 × 분기</b><span class="s">${rent?'원/3.3㎡·월':'%'} · 같은 분기 최고 ▲ 최저 ▼</span></div>
     <div class="tblw"><table class="mt"><thead><tr><th>발행사</th><th>기준</th>${keys.map(k=>`<th class="r">${k.p}</th>`).join('')}</tr></thead><tbody>${ser.map(s=>`<tr><td><i class="sw" style="background:${s.col}"></i>${esc(s.h)}</td><td class="g">${esc([s.m,s.g!=='규모'?s.g:''].filter(Boolean).join(' · '))}</td>${keys.map(k=>{const vs=ser.map(x=>x.pts.find(p=>p.p===k.p)).filter(Boolean).map(p=>p.y);const p=s.pts.find(p=>p.p===k.p);if(!p)return '<td class="r na">—</td>';
         const hi=vs.length>1&&p.y===Math.max(...vs),lo=vs.length>1&&p.y===Math.min(...vs);return `<td class="r num ${hi?'hi':lo?'lo':''}">${f1(p.y)}${hi?' ▲':lo?' ▼':''}</td>`}).join('')}</tr>`).join('')}
       <tr class="rg"><td colspan="2">범위 (최고 − 최저)</td>${keys.map(k=>{const vs=ser.map(x=>x.pts.find(p=>p.p===k.p)).filter(Boolean).map(p=>p.y);return `<td class="r num">${vs.length>1?f1(Math.max(...vs)-Math.min(...vs))+(rent?'':'%p'):'—'}</td>`}).join('')}</tr></tbody></table></div>
   </div><aside class="defs"><h4>조사 기준 차이 · ${esc(st.cmpR)} ${esc(st.cmpM)}</h4>${defs.map(([s,d],i)=>`<div class="mdc"><div class="mdt"><i class="sw" style="background:${C[i]}"></i><b>${esc(s.h)}</b><span class="num">${esc(s.id.split('·')[0])}</span></div>${d?`<div>${esc(d.def&&d.def!=='—'?d.def:'')}</div><div class="g">${esc(d.tgt||'')}</div>${d.note&&d.note!=='—'?`<div class="warn">⚠ ${esc(d.note.replace(/^⚠\s*/,''))}</div>`:''}<div class="g num">보유 ${esc(d.per||s.pts[0].p+'~'+s.last.p)}</div>`:`<div class="g num">보유 ${esc(s.pts[0].p)}~${esc(s.last.p)}</div>`}</div>`).join('')}
    <p class="g">발행사마다 표본·면적 기준·신축 반영 시점이 달라 수준 차이가 납니다. IM에는 한 발행사 시계열을 기준으로 쓰고, 다른 발행사는 범위로 참고하세요.</p></aside></div>`;
+  $('#zresetc')&&($('#zresetc').onclick=()=>ZC.to(null));
   $$('#creg button').forEach(b=>b.onclick=()=>{st.cmpR=b.dataset.v;save();compare()});$$('#cmet button').forEach(b=>b.onclick=()=>{st.cmpM=b.dataset.v;save();compare()});
 }
 
