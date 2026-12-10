@@ -390,7 +390,27 @@ html,body{background:var(--bg)}
 body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .sisters{display:none!important}
 </style>
-<meta name="ag-base" content="">
+<style id="argus-common">/* Argus 공통 틀 — 대시보드 탭 안쪽 화면(데이터센터 등)에 덮어씀: 흰·회색, 검정 강조, 각진 모서리, 알약 없음 */
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --bg:#f2f3f5;--surface:#ffffff;--line:#dcdfe4;--fg:#0f1216;--muted:#5b616c;--accent:#111418;--accent-soft:#f0f1f3;
+  --st-p:#c4c8cf;--st-s:#e2622b;--st-d:#111418;--cap:#111418;--reg:#7b818b;--warm:#e2622b;--gray:#9aa0aa;
+  --f-sans:Pretendard,system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+body{background:var(--bg)!important;color:var(--fg);font-size:13px}
+.wrap{max-width:none!important;padding:14px 18px 28px!important;gap:14px!important}
+h1{font-size:20px!important;font-weight:600!important;letter-spacing:-.3px}
+h2{font-size:14px!important;font-weight:600!important}h3{font-size:13px!important;font-weight:600!important}
+.card,.kpi,.kpis>div,.table-box,.map,.chart-box,section .card{border-radius:3px!important;box-shadow:none!important}
+.card,.table-box{border:1px solid var(--line)!important;background:#fff}
+.card-head,.sec-head{border-bottom:1px solid #eceef1;padding-bottom:6px;margin-bottom:8px}
+.seg,.seg button,select,input,.dl,button.ly,.sister{border-radius:3px!important}
+.seg button[aria-pressed="true"]{background:#eef0f2!important;color:var(--fg)!important;font-weight:500;box-shadow:none!important}
+.pill{border:0!important;border-radius:0!important;padding:0!important;margin-left:6px;font-weight:500;color:var(--muted)!important}
+.pill.live,.pill.done{color:var(--fg)!important}
+.tag{border:0!important;padding:0!important;color:var(--muted)}
+th{background:#f7f8f9!important;font-weight:500;color:var(--muted)}
+td.num,th.num,.num{font-family:var(--f-mono)}
+.foot,.note{color:#9aa0aa}
+</style><meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 #ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}

@@ -351,7 +351,27 @@ html,body{background:var(--bg)}
 body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .sisters{display:none!important}
 </style>
-<meta name="ag-base" content="">
+<style id="argus-common">/* Argus 공통 틀 — 대시보드 탭 안쪽 화면(데이터센터 등)에 덮어씀: 흰·회색, 검정 강조, 각진 모서리, 알약 없음 */
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --bg:#f2f3f5;--surface:#ffffff;--line:#dcdfe4;--fg:#0f1216;--muted:#5b616c;--accent:#111418;--accent-soft:#f0f1f3;
+  --st-p:#c4c8cf;--st-s:#e2622b;--st-d:#111418;--cap:#111418;--reg:#7b818b;--warm:#e2622b;--gray:#9aa0aa;
+  --f-sans:Pretendard,system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+body{background:var(--bg)!important;color:var(--fg);font-size:13px}
+.wrap{max-width:none!important;padding:14px 18px 28px!important;gap:14px!important}
+h1{font-size:20px!important;font-weight:600!important;letter-spacing:-.3px}
+h2{font-size:14px!important;font-weight:600!important}h3{font-size:13px!important;font-weight:600!important}
+.card,.kpi,.kpis>div,.table-box,.map,.chart-box,section .card{border-radius:3px!important;box-shadow:none!important}
+.card,.table-box{border:1px solid var(--line)!important;background:#fff}
+.card-head,.sec-head{border-bottom:1px solid #eceef1;padding-bottom:6px;margin-bottom:8px}
+.seg,.seg button,select,input,.dl,button.ly,.sister{border-radius:3px!important}
+.seg button[aria-pressed="true"]{background:#eef0f2!important;color:var(--fg)!important;font-weight:500;box-shadow:none!important}
+.pill{border:0!important;border-radius:0!important;padding:0!important;margin-left:6px;font-weight:500;color:var(--muted)!important}
+.pill.live,.pill.done{color:var(--fg)!important}
+.tag{border:0!important;padding:0!important;color:var(--muted)}
+th{background:#f7f8f9!important;font-weight:500;color:var(--muted)}
+td.num,th.num,.num{font-family:var(--f-mono)}
+.foot,.note{color:#9aa0aa}
+</style><meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 #ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
@@ -630,6 +650,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </details>
 
+  <section aria-labelledby="h-dc2" id="sec-dc2">
+    <div class="sec-head"><h2 id="h-dc2">허가 분석 · 시장 개요 · 지도 · 목록</h2><span class="note">허가 연도별 추이 · 단계별 현황 · 사업지 분포 · 지역별 연면적 · 연면적 상위 · 허가 구분 비중 · 전체 목록 (구 '데이터센터2')</span></div>
+    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
+  </section>
+<script>(function(){var f=document.getElementById('dc2f');function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;
+if(!d.getElementById('argus-in')){var st=d.createElement('style');st.id='argus-in';st.textContent='html,body{background:transparent!important;overflow:hidden}.wrap{padding:0!important;max-width:none!important}.wrap>header,.wrap>.foot{display:none!important}';(d.head||d.body).appendChild(st)}
+if(!d.getElementById('argus-re')&&d.getElementById('kdL')&&d.getElementById('kdL').children.length){var mk=d.createElement('i');mk.id='argus-re';mk.hidden=true;d.body.appendChild(mk);var C=function(id){var e=d.getElementById(id);return e&&e.closest('.card')},yr=C('yrC'),st=C('stC'),kd=C('kdL'),mp=C('smM'),tp=C('topL');if(yr&&st&&kd&&tp){var col=d.createElement('div');col.style.cssText='display:flex;flex-direction:column;gap:12px;min-width:0';st.parentNode.replaceChild(col,st);col.appendChild(st);col.appendChild(kd);st.style.margin=kd.style.margin='0';kd.style.flex='1';kd.style.display='flex';kd.style.flexDirection='column';var kl=d.getElementById('kdL');kl.style.flex='1';kl.style.justifyContent='space-around';col.parentNode.style.alignItems='stretch';yr.style.height='auto';yr.style.alignSelf='stretch';yr.style.margin='0';col.style.alignSelf='stretch';var r3=tp.parentNode;if(r3.children.length===1)r3.style.gridTemplateColumns='1fr';var tr=d.querySelector('#topL .r');var tw=tr?tr.parentNode:d.getElementById('topL');tw.style.cssText+=';display:grid;grid-template-columns:1fr 1fr;column-gap:28px';st.style.display='flex';st.style.flexDirection='column';var sb=st.querySelector('.dcst');if(sb){sb.style.flex='1'}var sc=d.getElementById('stC');if(sc){sc.style.height='100%';sc.style.minHeight='240px'}[yr,mp].forEach(function(c){if(!c)return;c.style.display='flex';c.style.flexDirection='column'});d.getElementById('yrC').style.flex='1';d.getElementById('yrC').style.minHeight='300px';if(mp){d.getElementById('smM').style.flex='1'}setTimeout(function(){f.contentWindow.dispatchEvent(new Event('resize'))},60)}}var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'}catch(e){}}
+f.addEventListener('load',function(){fit();setInterval(fit,700)});})();</script>
   <footer>
     <p>출처: 국토교통부 건축HUB 건축인허가정보(공공데이터포털), 행정안전부 법정동코드, 한국전력 전력데이터 개방포털(산업분류별 · 계약종별 전력사용량), 한국전력거래소(EPSIS 지역별 발전량), 한국전력 사이버지점(전력공급 여유지도), 정부 · 국회 발표와 언론 보도 · 공개 시장 보고서(제도 · 일정, 용량 — 매주 확인), Google 뉴스. 지도: 통계청 SGIS 행정구역 경계(공공누리 제1유형, <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a> 가공), 도로명주소 행정구역도(GIS Developer 배포), Natural Earth. 이 화면은 공개된 자료를 자동으로 모아 정리한 개인 참고용 자료이며, 정리 과정에서 누락 · 오기가 생길 수 있고 원문과 다를 수 있습니다.</p>
     <p>이 화면의 어떤 내용도 투자 권유나 여신 · 의사결정의 근거가 아니며, 이를 이용해 생긴 결과에 대해 작성자는 책임지지 않습니다. 정확한 내용은 세움터 건축물대장과 각 기관 원문에서 확인하시기 바랍니다.</p>
