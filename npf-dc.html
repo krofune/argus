@@ -7,7 +7,7 @@
 <title>Argus Research · 대시보드 · 데이터센터</title>
 <meta name="description" content="전국 건축 인허가에서 층별 용도가 데이터센터인 건의 허가 · 착공 · 준공과 용량, 데이터센터 신규 가동(추가 실사용량 추정), 345kV 변전소 공급 여유, 국제 해저케이블, 제도 · 일정. 매일 자동 갱신">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <!--HEAD-END-->
 <style>
 /* Layout: 단일 컬럼 대시보드 — 요약 4칸 → 인허가 추이(전체 폭) → 인허가 목록(용량 칸 포함) → 정보통신업 전력사용량 → 전력 여건(자립도 × 수요) → 제도 · 일정 · 기사
@@ -23,7 +23,7 @@
   --sf1:#f3cdb6; --sf2:#fbe9de; --sf3:#d9efe9; --sf4:#b4e0d4;
   --tip-shadow:rgba(27,34,48,.14);
   --land:#e8ebf0; --land2:#f2f3f6; --bd:#b9c0cc; --bd2:#d3d8e0;
-  --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   color-scheme:light;
 }
@@ -346,15 +346,15 @@ footer .ct{white-space:nowrap}
 </style>
 <style id="argus-skin">
 :root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#1d2733;--muted:#5b6675;--accent:#2463a8;--accent-soft:#e8f0fa;
- --f-mono:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:light}
+ --f-mono:Pretendard,system-ui,sans-serif;color-scheme:light}
 html,body{background:var(--bg)}
-body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .sisters{display:none!important}
 </style>
 <meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
-#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
+#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
 #ag-gate .box{width:380px;background:#fff;border:1px solid #dfe3e9;border-top:3px solid #14243b;padding:34px 34px 26px;box-shadow:0 18px 50px rgba(20,36,59,.08)}
 #ag-gate .br{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:.2px}
 #ag-gate .br small{font-weight:400;color:#5b6675;font-size:13px}

@@ -7,7 +7,7 @@
 <title>Argus Research · 대시보드 · 유동화 · 금리</title>
 <meta name="description" content="단기 유동화증권(ABSTB · ABCP) 본평가 회차별 발행 현황과 CP · CD 등 단기 시장금리를 모은 대시보드. 영업일 하루 2회 자동 갱신">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: 단일 컬럼 대시보드 — 상단 시장금리 3칸 패널, 수집 상태, 필터 바 + 등급공시 표 */
 :root{
@@ -17,7 +17,7 @@
   --spark:#2747a8; --spark-fill:rgba(39,71,168,.10);
   --g-a1:#1f7a4d; --g-a2:#4c7a1f; --g-a3:#a26a00; --g-b:#b3401f;
   --ok:#1f7a4d; --bad:#b3401f; --pf:#7a3fa8; --pf-bg:#f3ebfa;
-  --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   color-scheme:light;
 }
@@ -199,15 +199,15 @@ footer .ct{white-space:nowrap}
 </style>
 <style id="argus-skin">
 :root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#1d2733;--muted:#5b6675;--accent:#2463a8;--accent-soft:#e8f0fa;
- --f-mono:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:light}
+ --f-mono:Pretendard,system-ui,sans-serif;color-scheme:light}
 html,body{background:var(--bg)}
-body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .sisters{display:none!important}
 </style>
 <meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
-#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
+#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
 #ag-gate .box{width:380px;background:#fff;border:1px solid #dfe3e9;border-top:3px solid #14243b;padding:34px 34px 26px;box-shadow:0 18px 50px rgba(20,36,59,.08)}
 #ag-gate .br{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:.2px}
 #ag-gate .br small{font-weight:400;color:#5b6675;font-size:13px}

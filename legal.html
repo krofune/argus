@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=1280"><title>Argus Research · 건축 인허가</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -9,11 +9,11 @@
   --ac:#2463a8; --ac-bg:#e8f0fa; --ac2:#1a4f8a;
   --b-done:#2e7d5b; --b-pref:#2a7f8f; --b-mkt:#a86a14; --b-bid:#8a5bb0; --b-wd:#b23b3b;
   --b-pf:#2463a8; --b-br:#4f6a8f; --b-ln:#5c6b7a;
-  --mono:'IBM Plex Sans KR',system-ui,sans-serif;
+  --mono:Pretendard,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font:13px/1.45 'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx);background:var(--bg);display:grid;grid-template-rows:40px 1fr;overflow:hidden}
+body{font:13px/1.45 Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx);background:var(--bg);display:grid;grid-template-rows:40px 1fr;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* scrollbar: thin, low-contrast */
 *{scrollbar-width:thin;scrollbar-color:#cfd5dd transparent}
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kpi:last-child{border-right:0}
 .kpi .l{font-size:11px;color:var(--tx3);text-transform:none;letter-spacing:.2px}
 .kpi .v{font:500 18px var(--mono);color:var(--tx)}
-.kpi .v small{font-size:11px;color:var(--tx3);margin-left:3px;font-family:'IBM Plex Sans KR'}
+.kpi .v small{font-size:11px;color:var(--tx3);margin-left:3px;font-family:Pretendard}
 .hist{height:48px;position:relative}
 .hist svg{width:100%;height:100%;display:block}
 .legend{display:flex;gap:12px;font-size:11px;color:var(--tx3);justify-content:flex-end;margin-bottom:2px}
@@ -187,7 +187,7 @@ td.mut{color:var(--tx3)}
 .terms>div:last-child{border-right:0}
 .terms .l{font-size:10px;letter-spacing:.6px;color:var(--tx3)}
 .terms .v{font:500 16px var(--mono);margin-top:1px}
-.terms .v.na{color:#b4bcc7;font-size:13px;font-family:'IBM Plex Sans KR'}
+.terms .v.na{color:#b4bcc7;font-size:13px;font-family:Pretendard}
 .terms .s{font-size:10px;color:var(--tx3)}
 .sec{margin-bottom:16px}
 .sec h5{font-size:11px;letter-spacing:.6px;color:var(--tx3);font-weight:500;padding-bottom:4px;border-bottom:1px solid var(--line2);margin-bottom:6px}
@@ -312,11 +312,55 @@ td.mut{color:var(--tx3)}
 body{min-width:1200px}
 .rail a{text-decoration:none}
 .ag-user{margin-left:12px}
+/* ── 공통 틀 (화이트·그레이 · 넓은 사이드바 · 각진 모서리 · 밑줄 탭) ── */
+:root{--top:#ffffff;--top2:#f4f5f7;--rail:#f4f5f7;--bg:#f2f3f5;--panel:#ffffff;--line:#dcdfe4;--line2:#eceef1;
+  --tx:#0f1216;--tx2:#5b616c;--tx3:#9aa0aa;--ac:#111418;--ac-bg:#f0f1f3;--ac2:#111418;--mono:'IBM Plex Mono',ui-monospace,monospace;--sbw:208px}
+body{background:var(--bg)}
+/* 상단 바: 흰색, 왼쪽 로고 칸은 사이드바와 같은 폭·색 */
+.top{background:#fff;color:var(--tx2);border-bottom:1px solid var(--line);padding:0 16px 0 0;gap:12px}
+.top .brand{color:var(--tx);width:var(--sbw);align-self:stretch;padding:0 16px;background:var(--rail);border-right:1px solid var(--line);font-size:14px;letter-spacing:-.1px;gap:9px}
+.top .brand small{color:var(--tx3)}
+.top .brand svg,.top .brand .logo,.top .brand img{display:none}
+.top .brand:before{content:"";width:18px;height:18px;background:#111;flex:none;box-shadow:inset 0 0 0 5px #111,inset 0 0 0 7px #fff}
+.top .sep{display:none}
+.top .crumb{color:var(--tx3);margin-left:4px}.top .crumb b{color:var(--tx);font-weight:500}
+.top .meta{color:var(--tx3)}
+.gsearch{background:#fff;border:1px solid var(--line);color:var(--tx3)}.gsearch input{color:var(--tx)}
+/* 사이드바 */
+.main{grid-template-columns:var(--sbw) 1fr!important}
+.rail{width:var(--sbw);background:var(--rail);border-right:1px solid var(--line);align-items:stretch;padding:8px 0 12px;gap:0;overflow:auto}
+.rail .rs{font-size:11px;color:var(--tx3);padding:12px 18px 4px;letter-spacing:.2px}
+.rail .rs:first-child{padding-top:6px}
+.rail a{width:auto;flex-direction:row;align-items:center;gap:11px;padding:7px 16px 7px 16px;font-size:13px;line-height:1.3;color:#3c424c;text-align:left;border-left:3px solid transparent}
+.rail a span{display:inline!important;text-align:left!important;letter-spacing:0!important}
+.rail a br{display:none}
+.rail a svg{width:17px;height:17px;stroke-width:1.5;color:#7b818b;flex:none}
+.rail a:hover{color:var(--tx);background:#eceef1}
+.rail a.on{color:var(--tx);background:#e9ebee;border-left-color:#111;font-weight:600}
+.rail a.on svg{color:var(--tx)}
+.rail a.dis{opacity:.45}
+.wsbadge{position:static!important;margin-left:auto}
+/* 페이지 머리·탭·버튼 */
+.ph{border-bottom:1px solid var(--line)}
+.ph h1{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.tabs button.on,.dtabs button.on{border-bottom-color:#111!important;color:var(--tx)}
+.seg button.on{background:#eef0f2;color:var(--tx)}
+.btn,.dpop,.psel>button,.tsearch,.fsearch{border-radius:3px}
+.btn:hover,.psel>button:hover,.psel.open>button{border-color:#aeb3bb}
+.tsearch:focus-within,.fsearch:focus-within{border-color:#8d939c}
+.chip{border-color:var(--line);background:#f2f3f5;color:var(--tx)}.chip button{color:var(--tx2)}
+.fg li.on .cb{background:#111;border-color:#111}
+.fhead button,.fg .more,.psel li.on,.dh .r2 a,thead th .ar{color:var(--tx)}
+thead th{background:#f7f8f9}
+tbody tr:hover td{background:#f6f7f8}
+tbody tr.sel td{background:#f0f1f3}tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #111}
+.dh{border-top-color:#111}
+.dframe iframe{background:var(--bg)}
 </style>
 <meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
-#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
+#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
 #ag-gate .box{width:380px;background:#fff;border:1px solid #dfe3e9;border-top:3px solid #14243b;padding:34px 34px 26px;box-shadow:0 18px 50px rgba(20,36,59,.08)}
 #ag-gate .br{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:.2px}
 #ag-gate .br small{font-weight:400;color:#5b6675;font-size:13px}
@@ -347,7 +391,7 @@ body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>// 마우스를 올리면 바로 뜨는 작은 설명 상자: data-tip="HTML" 을 가진 요소(SVG 포함) 공용
 (function(){if(window.__agtip)return;window.__agtip=1;
-const st=document.createElement('style');st.textContent='.agtip{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #c3cbd6;box-shadow:0 6px 18px rgba(20,36,59,.14);padding:7px 10px;font:12px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;color:#1d2733;max-width:320px;display:none}.agtip b{font-weight:600}.agtip .g{color:#8b95a3;font-size:11px}.agtip .n{font-family:"IBM Plex Sans KR",monospace}.agtip .row{display:flex;gap:10px;justify-content:space-between}.agtip i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:middle}';
+const st=document.createElement('style');st.textContent='.agtip{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #c3cbd6;box-shadow:0 6px 18px rgba(20,36,59,.14);padding:7px 10px;font:12px/1.55 Pretendard,system-ui,sans-serif;color:#1d2733;max-width:320px;display:none}.agtip b{font-weight:600}.agtip .g{color:#8b95a3;font-size:11px}.agtip .n{font-family:Pretendard,monospace}.agtip .row{display:flex;gap:10px;justify-content:space-between}.agtip i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:middle}';
 document.head.appendChild(st);const t=document.createElement('div');t.className='agtip';
 const add=()=>document.body.appendChild(t);document.body?add():document.addEventListener('DOMContentLoaded',add);
 let cur=null;
@@ -438,14 +482,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <header class="top"><div class="brand"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><g fill="none" stroke="#8fa3bd" stroke-width="1.2"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="4" cy="10" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></g><circle cx="10" cy="10" r="2.6" fill="#6ea6dd"/></svg>Argus <small>Research</small></div><span class="sep"></span><span class="crumb">분석 · <b>건축 인허가</b></span><span class="sp"></span><span data-ag-user style="display:flex;margin-left:12px"></span></header>
 <div class="main">
   <script>try{var _n=Date.now(),_t=+localStorage.getItem("argusSeen")||0;localStorage.setItem("argusSeen",_n);if(self===top&&_n-_t>18e5&&!(/dashboard\.html$/.test(location.pathname)&&location.hash==="#office"))location.replace("dashboard.html#office")}catch(e){}</script><nav class="rail">
+    <div class="rs">데이터</div>
     <a href="dashboard.html" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>대시보드</a>
     <a href="index.html" class=""><svg viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></svg>딜 DB</a>
-    <a href="research.html" class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span style="display:block;text-align:center;line-height:1.2;white-space:nowrap;letter-spacing:-.3px">뉴스<br>리서치</span></a>
     <a href="markets.html" class=""><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/></svg>시장지표</a>
     <a href="listings.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>매물·공고</a>
-    <a href="workspace.html" class=""><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M17 13.5v7M13.5 17h7"/></svg><span style="display:block;text-align:center;line-height:1.2;white-space:nowrap;letter-spacing:-.3px">워크<br>스페이스</span><b class="wsbadge" id="wsbadge"></b></a>
-    <a href="fs.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h5v11M10 21V6h5v15"/><path d="m14 12 3-3 2 2 3-3"/></svg>F/S검토</a>
-    <a href="legal.html" class="on"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>건축<br>인허가</a>
+    <div class="rs">리서치</div>
+    <a href="research.html" class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>뉴스·리서치</a>
+    <div class="rs">분석 도구</div>
+    <a href="workspace.html" class=""><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M17 13.5v7M13.5 17h7"/></svg>워크스페이스<b class="wsbadge" id="wsbadge"></b></a>
+    <a href="fs.html" class=""><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h5v11M10 21V6h5v15"/><path d="m14 12 3-3 2 2 3-3"/></svg>F/S 검토</a>
+    <a href="legal.html" class="on"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/><circle cx="12" cy="4" r="1"/></svg>건축 인허가</a>
   </nav>
 
   <section class="work lgw">

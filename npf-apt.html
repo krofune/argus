@@ -7,7 +7,7 @@
 <title>Argus Research · 대시보드 · 아파트 수급 · 분양</title>
 <meta name="description" content="시·도 · 시·군·구별 아파트 입주 · 수요 추이와 착공 · 인허가, 청약홈 분양 단지 공급금액 · 청약 경쟁률, 국토교통부 미분양 · 준공 후 미분양을 한 화면에 모은 대시보드">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: 단일 컬럼 대시보드 — 상단 요약 3칸(미분양 · 준공 후 미분양 · 최근 청약), 최근 분양 단지 표(행 펼침: 주택형별), 시·군·구별 미분양 표
    토큰은 daily-ratings · cons-ratings와 동일하게 유지 */
@@ -23,7 +23,7 @@
   --land:#e8ebf0; --land2:#f2f3f6; --bd:#b9c0cc; --bd2:#d3d8e0;
   --mb0:#1e3a94; --mb1:#4a6cd0; --mb2:#9fb3e9; --mb3:#d6dff7;
   --hg:#3aa564; --ha:#e0a12e; --tk:1; --edge:#ffffff; --spark2:#c98a1c;
-  --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   color-scheme:light;
 }
@@ -569,15 +569,15 @@ footer .ct{white-space:nowrap}
 </style>
 <style id="argus-skin">
 :root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#1d2733;--muted:#5b6675;--accent:#2463a8;--accent-soft:#e8f0fa;
- --f-mono:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:light}
+ --f-mono:Pretendard,system-ui,sans-serif;color-scheme:light}
 html,body{background:var(--bg)}
-body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .sisters{display:none!important}
 </style>
 <meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
-#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:'IBM Plex Sans KR','Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
+#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
 #ag-gate .box{width:380px;background:#fff;border:1px solid #dfe3e9;border-top:3px solid #14243b;padding:34px 34px 26px;box-shadow:0 18px 50px rgba(20,36,59,.08)}
 #ag-gate .br{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:.2px}
 #ag-gate .br small{font-weight:400;color:#5b6675;font-size:13px}
