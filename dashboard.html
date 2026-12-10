@@ -478,12 +478,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </nav>
 
   <section class="work dash">
-    <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="office">오피스</button><button data-k="logi">물류센터</button><button data-k="hotel">호텔</button><button data-k="hotel2">호텔2</button><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
-    <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-hotel2" title="호텔2" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
+    <div class="ph"><h1>대시보드</h1><div class="tabs dtabs"><button data-k="office">오피스</button><button data-k="logi">물류센터</button><button data-k="hotel">호텔</button><button data-k="dc">데이터센터</button><button data-k="cons">시공사 · 신용등급</button><button data-k="abs">유동화 · 금리</button><button data-k="apt">아파트 수급 · 분양</button></div><span class="sp"></span><div class="tools"><a class="dpop" id="dpop" target="_blank" title="이 대시보드를 새 창에서 크게 보기">새 창으로 보기 ↗</a></div></div>
+    <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="d7a757d5",K=["office","logi","hotel","hotel2","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
-function go(k){if(k==="dc2")k="dc";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+<script>(function(){var V="8a0d3346",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+function go(k){if(k==="dc2")k="dc";if(k==="hotel2")k="hotel";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;
  var d=document.getElementById("dpop");d.style.visibility=P.indexOf(k)<0?"visible":"hidden";d.href="npf-"+k+".html?v="+V;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k)}
