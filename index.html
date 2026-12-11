@@ -490,11 +490,20 @@ html.ag-emb body{min-width:0!important}
 .ag-sub a.on{color:#14243b!important;font-weight:600!important;background:#e9ecf0!important}
 .ag-hide{display:none!important}
 .ag-sp{flex:1;min-height:12px}
-.ag-me{display:flex;flex-direction:column;gap:6px;padding:9px 10px;background:#fff;border:1px solid #e1e4e9;border-radius:9px;margin-top:8px;flex:none}
+.ag-me{position:relative;margin-top:8px;flex:none}
 .ag-me:empty{display:none}
-.ag-me .ag-user{margin:0!important;flex-wrap:wrap;gap:4px 10px;white-space:normal;font-size:12px;color:#3b4654}
-.ag-me .ag-user>span{font-weight:600;color:#14243b;margin-right:auto}
-.ag-me .ag-user a,.ag-me .ag-user button{font-size:11.5px;color:#6b7684}
+.ag-mb{width:100%;display:flex;align-items:center;gap:9px;padding:8px 9px;background:#fff;border:1px solid #e1e4e9;border-radius:9px;cursor:pointer;text-align:left;font:inherit}
+.ag-mb:hover,.ag-me.open .ag-mb{border-color:#cfd5dd}
+.ag-av>*{width:28px!important;height:28px!important;border-radius:50%;background:#e8edf3!important;color:#14243b!important;display:grid!important;place-items:center;font-style:normal;font-weight:600;font-size:11px}
+.ag-nm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ag-nm b{font-size:12.5px;font-weight:600;color:#14243b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-nm small{font-size:11px;color:#8b95a3}
+.ag-mb svg{width:13px;height:13px;fill:none;stroke:#8b95a3;stroke-width:1.8;flex:none}
+.ag-mm{display:none;position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:#fff;border:1px solid #e1e4e9;border-radius:8px;box-shadow:0 8px 24px rgba(20,36,59,.12);padding:5px;z-index:20}
+.ag-me.open .ag-mm{display:block}
+.ag-mm a,.ag-mm button{display:block;width:100%;text-align:left;padding:7px 9px;border:0;background:none;border-radius:5px;font:inherit;font-size:12.5px;color:#3b4654;text-decoration:none;cursor:pointer;opacity:1}
+.ag-mm a:hover,.ag-mm button:hover{background:#f0f2f5;text-decoration:none}
+.ag-mm button:last-child{color:#b23b3b;border-top:1px solid #eef0f3;border-radius:0 0 5px 5px;margin-top:3px}
 /* 접힌 메뉴 */
 html.ag-col .rail .rs,html.ag-col .ag-sub,html.ag-col .ag-srch,html.ag-col .ag-me,html.ag-col .rail a .ch,html.ag-col .wsbadge{display:none!important}
 html.ag-col .rail a{font-size:0!important;justify-content:center;padding:8px 0!important}
@@ -533,7 +542,14 @@ if(dash&&SEC.length){dash.insertAdjacentHTML("beforeend",'<svg class="ch" viewBo
  dash.querySelector(".ch").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var c=sub.classList.toggle("cl");dash.classList.toggle("cl",c);try{localStorage.setItem("argusSub",c?"0":"1")}catch(_){}})}
 var sp=document.createElement("div");sp.className="ag-sp";rail.appendChild(sp);
 var me=document.createElement("div");me.className="ag-me";rail.appendChild(me);
-function grab(){var u=document.querySelector(".top .ag-user");if(u&&!me.contains(u))me.appendChild(u)}
+function grab(){var u=document.querySelector(".top .ag-user");if(!u||me.contains(u))return;
+ var av=u.querySelector("img,i"),nm=u.querySelector("span"),acts=[].slice.call(u.querySelectorAll("a,button"));
+ me.innerHTML='<button class="ag-mb" type="button"><span class="ag-av"><\/span><span class="ag-nm"><b><\/b><small><\/small><\/span><svg viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/><\/svg><\/button><div class="ag-mm"><\/div>';
+ if(av)me.querySelector(".ag-av").appendChild(av);me.querySelector("b").textContent=nm?nm.textContent:"";
+ me.querySelector("small").textContent=u.querySelector('a[href*="admin"]')?"관리자 계정":"회원";
+ var mm=me.querySelector(".ag-mm");acts.forEach(function(x){mm.appendChild(x)});u.style.display="none";me.appendChild(u);
+ me.querySelector(".ag-mb").onclick=function(e){e.stopPropagation();me.classList.toggle("open")};
+ document.addEventListener("click",function(e){if(!me.contains(e.target))me.classList.remove("open")})}
 grab();new MutationObserver(grab).observe(topb,{childList:true,subtree:true});
 var inp=srch.querySelector("input");
 function filt(){var q=inp.value.trim().toLowerCase(),all=[].slice.call(rail.querySelectorAll("a[href]"));
