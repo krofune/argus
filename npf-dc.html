@@ -483,6 +483,17 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .sec-head>h2{display:inline-flex;align-items:center;gap:6px}
 .sec-head .ak-si{margin:0!important}
 .sec-head .ak-prog{margin-left:auto;font-size:11.5px;color:#3e788a;white-space:nowrap;font-family:ArgusNum,Pretendard,sans-serif}
+/* 페이지 머리말 한 줄 + 시장 코멘트 (A안) */
+header.ak-hd{display:flex!important;align-items:baseline!important;justify-content:space-between;gap:12px;padding-bottom:10px!important;margin-bottom:6px!important;border-bottom:1px solid #dcdfe4}
+header.ak-hd>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+header.ak-hd h1{font-size:17px!important;font-weight:700!important;margin:0!important;letter-spacing:-.01em;color:#0f1216}
+header.ak-hd .ak-hm{font-size:12px;color:#9aa0aa;white-space:nowrap}
+header.ak-hd .ak-i{margin:0!important}
+header.ak-hd .p.sub.ak-hid,header.ak-hd p.sub.ak-hid,p.explain.ak-hid{display:none!important}
+header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616c!important;margin:0!important;white-space:nowrap}
+.ak-cm{margin-top:10px;background:#fff;border:1px solid #dcdfe4;border-left:3px solid #0f1216;border-radius:0 3px 3px 0;padding:10px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;font-size:12.5px;color:#3a4049;line-height:1.65}
+.ak-cm .k{color:#5b616c;font-size:11.5px;font-weight:600;padding-top:1px}
+.ak-cm ul{margin:0;padding-left:16px}.ak-cm li{margin:1px 0}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -524,13 +535,28 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
     if(pr){ if(!pg){ pg=document.createElement("span"); pg.className="ak-prog"; n.parentNode.insertBefore(pg,n.nextSibling); } if(pg.textContent!==pr) pg.textContent=pr; }
     else if(pg) pg.remove();
     if(!t) t2.querySelector(".ak-si").style.visibility="hidden"; else t2.querySelector(".ak-si").style.visibility=""; }
-  function run(){ document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
+  /* 페이지 머리말 한 줄: 제목 (i) 범위 · 출처 …… 최신 · 갱신 — 소개문은 (i) 안으로 */
+  var META=[[/오피스/,"서울 · 분당 · 젠스타메이트 · RSquare"],[/물류/,"수도권 · JLL · RSquare · 젠스타메이트"],[/호텔/,"서울 · C&W · 젠스타메이트 · 한국관광공사"],
+    [/데이터센터/,"전국 · 국토교통부 건축HUB · 한국전력"],[/시공사/,"상위 100개사 · 대한건설협회 · 신용평가 3사"],[/유동화/,"ABSTB · ABCP · 한국은행 ECOS"],[/아파트/,"전국 · 국토교통부 · 청약홈 · K-apt"]];
+  function hdr(){ var hd=document.querySelector("body header, .wrap>header"); if(!hd||hd.dataset.ak) return; var h1=hd.querySelector("h1"), sb=hd.querySelector("p.sub"); if(!h1) return;
+    hd.dataset.ak="1"; hd.classList.add("ak-hd"); var t=h1.textContent.replace(/\s*대시보드\s*$/,"").trim(); h1.textContent=t;
+    var m=""; META.some(function(x){ if(x[0].test(t)){ m=x[1]; return true; } });
+    if(sb){ sb.classList.add("ak-hid"); h1.insertAdjacentHTML("afterend",'<button type="button" class="ak-i ak-hi" aria-label="이 화면 소개 보기" title="이 화면 소개">i</button>'+(m?'<span class="ak-hm">'+esc(m)+'</span>':"")); } }
+  /* 요약 문단 → '시장 코멘트': 문장은 그대로, 한 문장씩 줄을 나눔 */
+  function cmt(){ document.querySelectorAll("p.explain").forEach(function(pe){ if(pe.dataset.ak) return; var b0=pe.querySelector("b"); if(!b0||b0.textContent.trim()!=="요약") return;
+    pe.dataset.ak="1"; var t=pe.textContent.replace(/^\s*요약\s*/,"").replace(/\s+/g," ").trim(), ss=t.split(/(?<=[다요]\.)\s+/).filter(Boolean);
+    var d=document.createElement("div"); d.className="ak-cm"; d.innerHTML='<span class="k">시장 코멘트</span><ul>'+ss.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>";
+    pe.parentNode.insertBefore(d,pe); pe.classList.add("ak-hid"); }); }
+  function run(){ hdr(); cmt(); document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
   function openFor(b){
     if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop);
       pop.addEventListener("mouseleave",function(ev){ if(pop._hv&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest(".ak-i"))) later(); });
       pop.addEventListener("mouseenter",function(){ clearTimeout(tmr); }); }
+    if(b.classList.contains("ak-hi")){ var sb2=document.querySelector("header p.sub");
+      pop.innerHTML='<div class="ak-h">'+esc((document.querySelector("header h1")||{}).textContent||"")+' <span>이 화면 소개</span></div><div class="ak-l">'+esc(sb2?sb2.textContent.replace(/\s+/g," ").trim():"")+'</div>';
+      pop.hidden=false; pop._b=b; var r1=b.getBoundingClientRect(), w1=pop.offsetWidth; pop.style.left=(Math.max(8,Math.min(r1.left-8,innerWidth-w1-8))+scrollX)+"px"; pop.style.top=(r1.bottom+6+scrollY)+"px"; return; }
     if(b.classList.contains("ak-si")){ var hd=b.closest(".sec-head"), h2=hd&&hd.querySelector(":scope>h2");
       pop.innerHTML='<div class="ak-h">'+esc(h2?h2.textContent.replace(/\s*i\s*$/,""):"")+' <span>설명 · 출처</span></div>'+[].slice.call(hd.querySelectorAll(":scope>.note,:scope>.status")).map(function(e){var x=e.textContent.replace(/\s+/g," ").trim();return x?'<div class="ak-l">'+esc(x)+'</div>':""}).join("");
       pop.hidden=false; pop._b=b; var r0=b.getBoundingClientRect(), w0=pop.offsetWidth, x0=Math.max(8,Math.min(r0.left-8,innerWidth-w0-8)), y0=r0.bottom+6;
@@ -897,6 +923,9 @@ const today=()=>new Date(new Date().getTime()+9*3600e3).toISOString().slice(0,10
 const minus=(d,days)=>new Date(new Date(d).getTime()-days*86400e3).toISOString().slice(0,10);
 
 /* ── 요약 ── */
+function akCm(id,after,lines){ if(!after) return; let d=document.getElementById(id); if(!d){ d=document.createElement("div"); d.id=id; d.className="ak-cm"; after.insertAdjacentElement("afterend",d); }
+  d.innerHTML='<span class="k">시장 코멘트</span><ul>'+lines.filter(Boolean).map(l=>"<li>"+l+"</li>").join("")+"</ul>"; }
+const akUD=(v,u,dn)=>v>0?u:v<0?dn:"같습니다";   /* 방향에 따라 표현 */
 function renderKPI(){
   const R=D.permits.rows, t=today(), a=minus(t,365), b=minus(t,730);
   const inR=(k,lo,hi)=>R.filter(r=>r[k]&&r[k]>lo&&r[k]<=hi);
@@ -922,6 +951,11 @@ function renderKPI(){
     card("공사 중","현재",fmt(live.length),"건",(()=>{ const y=liveAt(minus(t,365)); return `<span class="chg ${live.length>y?"up":live.length<y?"down":"flat"}">${live.length>y?"▲":live.length<y?"▼":"–"} ${fmt(Math.abs(live.length-y))}건</span><span class="cmp">1년 전 대비</span>`; })(),`<div class="split"><span>연면적 <b>${fmt(sum(live)/1e4,1)}만㎡</b></span><span>수도권 <b>${fmt(live.filter(r=>CAP.has(r.sd)).length)}건</b></span><span>비수도권 <b>${fmt(live.filter(r=>!CAP.has(r.sd)).length)}건</b></span></div>`,"건축HUB 건축인허가 · 착공일이 있고 사용승인일이 없는 건 · 선은 월말 건수",liveSp,"착공 후 사용승인 전 · 전국 데이터센터")+
     card("데이터센터 신규 가동",`최근 1년 · 수도권`,sgn(cNow),"MW",`<span class="chg ${cNow>cYr?"up":cNow<cYr?"down":"flat"}">${cNow>cYr?"▲":cNow<cYr?"▼":"–"} ${fmt(Math.abs(cNow-cYr))}MW</span><span class="cmp">1년 전 같은 기간 대비</span>`,`<div class="split"><span>1년 전 <b>${sgn(cYr)}MW</b></span><span>비수도권 <b>${sgn(rNow)}MW</b></span>${dcp!=null?`<span>DC 가동 지역 <b>${fmt(dcp,0)}%</b></span>`:""}</div>`,`한국전력 정보통신업 전기 사용량 증가분 · 선은 연간 증가분`,bars,"추가 실사용량 추정 · 데이터센터 가동 지역");
 
+  { const pa=sum(p0)?(sum(p1)/sum(p0)-1)*100:null, sa=sum(s0)?(sum(s1)/sum(s0)-1)*100:null, ly=liveAt(minus(t,365)), dmw=cNow-cYr;
+    akCm("ak-cm-dc",$("#kpis"),[
+      `최근 12개월 데이터센터 건축허가는 ${fmt(p1.length)}건(연면적 ${fmt(sum(p1)/1e4,1)}만㎡)으로, ${pa==null?"":`직전 12개월보다 연면적이 ${fmt(Math.abs(pa),1)}% ${akUD(pa,"늘었습니다","줄었습니다")}.`}`,
+      `착공은 ${fmt(s1.length)}건${sa==null?"":`으로 연면적이 ${fmt(Math.abs(sa),1)}% ${akUD(sa,"늘었","줄었")}고`}, 공사 중인 사업은 ${fmt(live.length)}건으로 1년 전보다 ${fmt(Math.abs(live.length-ly))}건 ${akUD(live.length-ly,"많습니다","적습니다")}.`,
+      `최근 1년 수도권 정보통신업 전기 사용 증가분은 ${sgn(cNow)}MW로, 1년 전 같은 기간보다 ${fmt(Math.abs(dmw))}MW ${akUD(dmw,"많습니다","적습니다")}.`]); }
   const cov=D.permits.coverage, done=Object.values(cov).reduce((s,v)=>s+v[0],0), tot=Object.values(cov).reduce((s,v)=>s+v[1],0);
   $("#sum-note").textContent=D.permits.complete?`인허가 전국 수집 완료 (${String(D.permits.updated||"").replace(/^\d{2}(\d{2})(\d{2})(\d{2})$/,"'$1.$2.$3")} 기준 집계 완료)`:`인허가는 전국 수집 진행 중(${fmt(done/tot*100,0)}%) — 아래 숫자는 수집된 지역 기준`;
 }

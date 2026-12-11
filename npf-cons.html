@@ -522,6 +522,17 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .sec-head>h2{display:inline-flex;align-items:center;gap:6px}
 .sec-head .ak-si{margin:0!important}
 .sec-head .ak-prog{margin-left:auto;font-size:11.5px;color:#3e788a;white-space:nowrap;font-family:ArgusNum,Pretendard,sans-serif}
+/* 페이지 머리말 한 줄 + 시장 코멘트 (A안) */
+header.ak-hd{display:flex!important;align-items:baseline!important;justify-content:space-between;gap:12px;padding-bottom:10px!important;margin-bottom:6px!important;border-bottom:1px solid #dcdfe4}
+header.ak-hd>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+header.ak-hd h1{font-size:17px!important;font-weight:700!important;margin:0!important;letter-spacing:-.01em;color:#0f1216}
+header.ak-hd .ak-hm{font-size:12px;color:#9aa0aa;white-space:nowrap}
+header.ak-hd .ak-i{margin:0!important}
+header.ak-hd .p.sub.ak-hid,header.ak-hd p.sub.ak-hid,p.explain.ak-hid{display:none!important}
+header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616c!important;margin:0!important;white-space:nowrap}
+.ak-cm{margin-top:10px;background:#fff;border:1px solid #dcdfe4;border-left:3px solid #0f1216;border-radius:0 3px 3px 0;padding:10px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;font-size:12.5px;color:#3a4049;line-height:1.65}
+.ak-cm .k{color:#5b616c;font-size:11.5px;font-weight:600;padding-top:1px}
+.ak-cm ul{margin:0;padding-left:16px}.ak-cm li{margin:1px 0}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -563,13 +574,28 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
     if(pr){ if(!pg){ pg=document.createElement("span"); pg.className="ak-prog"; n.parentNode.insertBefore(pg,n.nextSibling); } if(pg.textContent!==pr) pg.textContent=pr; }
     else if(pg) pg.remove();
     if(!t) t2.querySelector(".ak-si").style.visibility="hidden"; else t2.querySelector(".ak-si").style.visibility=""; }
-  function run(){ document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
+  /* 페이지 머리말 한 줄: 제목 (i) 범위 · 출처 …… 최신 · 갱신 — 소개문은 (i) 안으로 */
+  var META=[[/오피스/,"서울 · 분당 · 젠스타메이트 · RSquare"],[/물류/,"수도권 · JLL · RSquare · 젠스타메이트"],[/호텔/,"서울 · C&W · 젠스타메이트 · 한국관광공사"],
+    [/데이터센터/,"전국 · 국토교통부 건축HUB · 한국전력"],[/시공사/,"상위 100개사 · 대한건설협회 · 신용평가 3사"],[/유동화/,"ABSTB · ABCP · 한국은행 ECOS"],[/아파트/,"전국 · 국토교통부 · 청약홈 · K-apt"]];
+  function hdr(){ var hd=document.querySelector("body header, .wrap>header"); if(!hd||hd.dataset.ak) return; var h1=hd.querySelector("h1"), sb=hd.querySelector("p.sub"); if(!h1) return;
+    hd.dataset.ak="1"; hd.classList.add("ak-hd"); var t=h1.textContent.replace(/\s*대시보드\s*$/,"").trim(); h1.textContent=t;
+    var m=""; META.some(function(x){ if(x[0].test(t)){ m=x[1]; return true; } });
+    if(sb){ sb.classList.add("ak-hid"); h1.insertAdjacentHTML("afterend",'<button type="button" class="ak-i ak-hi" aria-label="이 화면 소개 보기" title="이 화면 소개">i</button>'+(m?'<span class="ak-hm">'+esc(m)+'</span>':"")); } }
+  /* 요약 문단 → '시장 코멘트': 문장은 그대로, 한 문장씩 줄을 나눔 */
+  function cmt(){ document.querySelectorAll("p.explain").forEach(function(pe){ if(pe.dataset.ak) return; var b0=pe.querySelector("b"); if(!b0||b0.textContent.trim()!=="요약") return;
+    pe.dataset.ak="1"; var t=pe.textContent.replace(/^\s*요약\s*/,"").replace(/\s+/g," ").trim(), ss=t.split(/(?<=[다요]\.)\s+/).filter(Boolean);
+    var d=document.createElement("div"); d.className="ak-cm"; d.innerHTML='<span class="k">시장 코멘트</span><ul>'+ss.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>";
+    pe.parentNode.insertBefore(d,pe); pe.classList.add("ak-hid"); }); }
+  function run(){ hdr(); cmt(); document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
   function openFor(b){
     if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop);
       pop.addEventListener("mouseleave",function(ev){ if(pop._hv&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest(".ak-i"))) later(); });
       pop.addEventListener("mouseenter",function(){ clearTimeout(tmr); }); }
+    if(b.classList.contains("ak-hi")){ var sb2=document.querySelector("header p.sub");
+      pop.innerHTML='<div class="ak-h">'+esc((document.querySelector("header h1")||{}).textContent||"")+' <span>이 화면 소개</span></div><div class="ak-l">'+esc(sb2?sb2.textContent.replace(/\s+/g," ").trim():"")+'</div>';
+      pop.hidden=false; pop._b=b; var r1=b.getBoundingClientRect(), w1=pop.offsetWidth; pop.style.left=(Math.max(8,Math.min(r1.left-8,innerWidth-w1-8))+scrollX)+"px"; pop.style.top=(r1.bottom+6+scrollY)+"px"; return; }
     if(b.classList.contains("ak-si")){ var hd=b.closest(".sec-head"), h2=hd&&hd.querySelector(":scope>h2");
       pop.innerHTML='<div class="ak-h">'+esc(h2?h2.textContent.replace(/\s*i\s*$/,""):"")+' <span>설명 · 출처</span></div>'+[].slice.call(hd.querySelectorAll(":scope>.note,:scope>.status")).map(function(e){var x=e.textContent.replace(/\s+/g," ").trim();return x?'<div class="ak-l">'+esc(x)+'</div>':""}).join("");
       pop.hidden=false; pop._b=b; var r0=b.getBoundingClientRect(), w0=pop.offsetWidth, x0=Math.max(8,Math.min(r0.left-8,innerWidth-w0-8)), y0=r0.bottom+6;
@@ -968,8 +994,16 @@ function renderSummary(D){
     <span>1위 / 100위 <b>${(first.amount/last.amount).toFixed(0)}배</b></span>
     <span>Outlook 긍정적 <b>${pos}개사</b> · 부정적 <b>${neg}개사</b></span>
     <span>등급 최근 평가일 <b>${ymd(D.rating_latest)}</b></span>`;
+  { const tu=topUp[0];
+    akCm("ak-cm-cons",$("#spreads"),[
+      `상위 100개사 시공능력평가액 합계는 ${jo(tot)}조 원이며, 상위 10개사가 ${pct(bands[0][1]).toFixed(1)}%를 차지합니다.`,
+      `신용등급이 있는 곳은 ${rated.length}개사(회사채 등급 ${nBond}개사)이고, 최고등급 기준 AA급 ${bk.AA}곳 · A급 ${bk.A}곳 · BBB급 이하 ${bk.BBB+bk.BB}곳 · CP만 ${bk.CP}곳입니다.`,
+      `전년 대비 순위는 ${up.length}개사가 오르고 ${dn.length}개사가 내렸으며${tu?`, ${esc(tu.name)}(${tu.prev}→${tu.rank}위)가 가장 많이 올랐습니다.`:"."}`]); }
 }
 
+function akCm(id,after,lines){ if(!after) return; let d=document.getElementById(id); if(!d){ d=document.createElement("div"); d.id=id; d.className="ak-cm"; after.insertAdjacentElement("afterend",d); }
+  d.innerHTML='<span class="k">시장 코멘트</span><ul>'+lines.filter(Boolean).map(l=>"<li>"+l+"</li>").join("")+"</ul>"; }
+const akUD=(v,u,dn)=>v>0?u:v<0?dn:"같습니다";   /* 방향에 따라 표현 */
 // ---------------- 수집 상태 ----------------
 function renderStatus(S){
   if(!S||!S.sources){ $("#status").innerHTML=""; return; }
