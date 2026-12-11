@@ -27,7 +27,7 @@
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: argus-light){:root:not([data-theme="light"]){
   --bg:#131e29; --surface:#131e29; --line:#131e29; --fg:#e6e9ef; --muted:#97a0b2;
   --accent:#87c1d0; --accent-soft:#131e29;
   --up:#ff7a72; --down:#87c1d0; --flat:#8b93a3;
@@ -372,12 +372,13 @@ th{background:#f7f8f9!important;font-weight:500;color:var(--muted)}
 td.num,th.num,.num{font-family:var(--f-mono)}
 .foot,.note{color:#9aa0aa}
 /* 색 알약 → 글자 (대시보드 탭 안쪽: 데이터센터 · 시공사 · 유동화 · 아파트). 상태는 검정(확정·진행) / 회색(대기·보조) */
-.st,.kd,.ol,.best,.tag,.pfc,.kind,.pf,td.rep a,td.rep .noreport,.stg{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
-.st,.ol,.best,.stg{color:var(--fg)!important;font-weight:500}
+.st,.kd,.ol,.best,.tag,.pfc,.kind,.pf,td.rep a,td.rep .noreport,span.stg,.ftkc .p{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.st,.ol,.best,span.stg{color:var(--fg)!important;font-weight:500}
 .st.s-p,.st.s0,.st.s3,.kd,.tag,.pfc,.kind,td.rep .noreport{color:var(--muted)!important;font-weight:400}
 .pf{color:var(--fg)!important}
 td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:2px;margin-right:8px!important}
 .kd,.tag{margin-right:6px}
+.ftkc .p{margin-top:6px}.ftkc .p.up{color:#3e788a!important}.ftkc .p.dn{color:#c8302f!important}
 </style><meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
