@@ -523,7 +523,6 @@ html.ag-emb body{min-width:0!important}
 .ag-srch kbd{font:11px Pretendard,sans-serif;color:#8b95a3;border:1px solid #e1e4e9;border-radius:4px;padding:0 5px;background:#f7f8fa;white-space:nowrap}
 .ag-srch:focus-within{border-color:#b9c0c9}
 .ag-sub{margin:0 0 4px 15px;padding-left:12px}
-.ag-sub.cl{display:none}
 .ag-sub a{position:relative;display:block!important;padding:0 8px!important;height:27px;line-height:27px;font-size:12.5px!important;color:#6b7684!important;box-shadow:none!important;background:none!important;font-weight:400!important}
 .ag-sub a::before{content:"";position:absolute;left:-12px;top:13px;width:9px;border-top:1px solid #dcdfe4}
 .ag-sub a::after{content:"";position:absolute;left:-12px;top:0;bottom:0;border-left:1px solid #dcdfe4}
@@ -581,10 +580,38 @@ body.lg-arch .ag-fsep{display:none}
 .ag-ph1>.tbar2{flex:1;min-width:0;border:0!important;background:none!important;padding:0 0 0 6px!important;margin:0!important;height:auto!important;position:static!important;box-shadow:none!important}
 .ag-ph1 .tbar2 .cnt{margin-left:8px!important;padding-left:12px;border-left:1px solid var(--line);line-height:16px;color:var(--tx2);font-size:12.5px}
 .ag-ph1 .tbar2 .tool .tb{height:28px}
+/* ── 부드럽게 ── */
+html.ag-hold .main>:not(.rail):not(.ag-panes){opacity:0}
+.main>:not(.rail):not(.ag-panes){transition:opacity .2s ease}
+@keyframes agrev{to{opacity:1}}html.ag-hold .main>:not(.rail):not(.ag-panes){animation:agrev 0s 2.4s forwards}
+html:not(.ag-emb) .rail:not(.ag-built)>*{visibility:hidden}
+.rail.ag-built>*{animation:agfade .18s ease both}@keyframes agfade{from{opacity:0}to{opacity:1}}
+.ag-panes iframe{transition:opacity .2s ease}.ag-panes iframe.ag-ld{opacity:0}
+.ag-panes.on{animation:agfade .16s ease}
+/* 하위 메뉴 접기·펴기 */
+.ag-sub{display:grid!important;grid-template-rows:1fr;transition:grid-template-rows .24s cubic-bezier(.4,0,.2,1),opacity .2s,margin .24s;padding-left:0!important}
+.ag-si{min-height:0;overflow:hidden;padding-left:12px}
+.ag-sub.cl{grid-template-rows:0fr;opacity:0;margin-bottom:0!important}
+.ag-sub.ag-hide{display:none!important}
+/* 메뉴 접기 */
+.main{transition:grid-template-columns .26s cubic-bezier(.4,0,.2,1)}
+.ag-panes{transition:left .26s cubic-bezier(.4,0,.2,1)}
+/* 펼침 메뉴 */
+.ag-menu{animation:agpop .14s ease both}.ag-me.open .ag-mm{animation:agpop .14s ease both}
+@keyframes agpop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ag-tab{transition:background .12s}
+.ag-sub a.ag-hide,.rail a.ag-hide{display:none!important}
+.rail,.top .brand{transition:width .26s cubic-bezier(.4,0,.2,1),padding .26s}
 </style><script>window.ARGUS_SEC=[["office", "오피스"], ["logi", "물류센터"], ["hotel", "호텔"], ["dc", "데이터센터"], ["cons", "시공사 · 신용등급"], ["abs", "유동화 · 금리"], ["apt", "아파트 수급 · 분양"]];/* 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 (탭마다 화면을 따로 띄워 상태 유지) */
 (function(){
 var SEC=window.ARGUS_SEC||[];
 var H=document.documentElement;
+/* 처음 열 때 메뉴·본문이 밀리며 그려지는 모습을 감추고, 자리 잡으면 부드럽게 보여 줌 */
+H.classList.add("ag-hold");
+(function(){var t0=Date.now(),tm=null,done=false;function fin(){if(done)return;done=true;mo.disconnect();requestAnimationFrame(function(){H.classList.remove("ag-hold")})}
+ function kick(){clearTimeout(tm);tm=setTimeout(fin,Date.now()-t0<400?240:160)}var mo=new MutationObserver(kick);
+ function go(){var m=document.querySelector(".main")||document.body;mo.observe(m,{childList:true,subtree:true});kick()}
+ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();setTimeout(fin,1500)})();
 /* F/S 검토 · 건축 인허가: 두 줄 도구 막대를 한 줄로 (아래 줄 버튼을 위 줄 오른쪽 끝으로) */
 (function mg(){if(document.readyState==="loading")return void document.addEventListener("DOMContentLoaded",mg);
  var b=document.querySelector(".fsc"),t=document.querySelector(".fmt");if(!b||!t||t.parentNode===b)return;
@@ -627,7 +654,7 @@ rail.insertBefore(srch,rail.firstChild);
 var dash=NAV.filter(function(a){return base(a.getAttribute("href"))==="dashboard.html"})[0],sub=null;
 if(dash&&SEC.length){dash.insertAdjacentHTML("beforeend",'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/><\/svg>');
  sub=document.createElement("div");sub.className="ag-sub";
- sub.innerHTML=SEC.map(function(s){return '<a href="dashboard.html#'+s[0]+'" data-u="dashboard.html#'+s[0]+'">'+s[1]+'<\/a>'}).join("");
+ sub.innerHTML='<div class="ag-si">'+SEC.map(function(s){return '<a href="dashboard.html#'+s[0]+'" data-u="dashboard.html#'+s[0]+'">'+s[1]+'<\/a>'}).join("")+'<\/div>';
  dash.parentNode.insertBefore(sub,dash.nextSibling);
  try{if(localStorage.getItem("argusSub")==="0"){sub.classList.add("cl");dash.classList.add("cl")}}catch(e){}
  sub.setAttribute("data-k","argusSub")}
@@ -639,7 +666,7 @@ function sel(u){return PSEL[u]||TSEL}
 NAV.forEach(function(a){var b=base(a.getAttribute("href")),L=PSUB[b];if(!L)return;
  a.insertAdjacentHTML("beforeend",'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/><\/svg>');
  var d=document.createElement("div");d.className="ag-sub";d.setAttribute("data-p",b);
- d.innerHTML=L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a href="'+b+'" data-u="'+b+'" data-st="'+k+'">'+n+'<em class="ag-n"><\/em><\/a>'}).join("");
+ d.innerHTML=L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a href="'+b+'" data-u="'+b+'" data-st="'+k+'">'+n+'<em class="ag-n"><\/em><\/a>'}).join("");d.innerHTML='<div class="ag-si">'+d.innerHTML+'<\/div>';
  a.parentNode.insertBefore(d,a.nextSibling);var k="argusSub:"+b;
  try{if(localStorage.getItem(k)==="0"){d.classList.add("cl");a.classList.add("cl")}}catch(e){}
  d.setAttribute("data-k",k)});
@@ -671,7 +698,7 @@ grab();new MutationObserver(grab).observe(topb,{childList:true,subtree:true});
 var inp=srch.querySelector("input");
 function filt(){var q=inp.value.trim().toLowerCase(),all=[].slice.call(rail.querySelectorAll("a[href]"));
  all.forEach(function(a){a.classList.toggle("ag-hide",!!q&&a.textContent.toLowerCase().indexOf(q)<0)});
- if(q)[].forEach.call(rail.querySelectorAll(".ag-sub"),function(d){d.classList.remove("cl")});
+ [].forEach.call(rail.querySelectorAll(".ag-sub"),function(d){if(q)d.classList.remove("cl");d.classList.toggle("ag-hide",!!q&&![].some.call(d.querySelectorAll("a"),function(x){return !x.classList.contains("ag-hide")}))});
  NAV.forEach(function(a){var d=a.nextElementSibling;if(q&&d&&d.classList.contains("ag-sub")&&[].some.call(d.querySelectorAll("a"),function(x){return !x.classList.contains("ag-hide")}))a.classList.remove("ag-hide")});
  rail.querySelectorAll(".rs").forEach(function(r){r.classList.toggle("ag-hide",!!q)});
  if(dash&&q&&[].some.call(sub.querySelectorAll("a"),function(a){return !a.classList.contains("ag-hide")}))dash.classList.remove("ag-hide")}
@@ -713,7 +740,7 @@ function draw(){bar.innerHTML="";
  document.title="Argus Research · "+title(S.a);markSub()}
 function act(u){S.a=u;save();
  if(u===here){panes.classList.remove("on");for(var k in FR)FR[k].classList.remove("on")}
- else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(u);else f.src=u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";FR[u]=f;panes.appendChild(f)}
+ else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(u);else f.src=u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";f.classList.add("ag-ld");f.addEventListener("load",function(){f.classList.remove("ag-ld")},{once:true});FR[u]=f;panes.appendChild(f)}
   for(var x in FR)FR[x].classList.toggle("on",x===u);panes.classList.add("on")}
  draw()}
 function open(u){if(u==="dashboard.html")u="dashboard.html#office";if(!S.l.some(function(t){return t.u===u})){var i=-1;S.l.forEach(function(t,j){if(t.u===S.a)i=j});S.l.splice(i+1,0,{u:u})}act(u)}
@@ -736,7 +763,7 @@ function go(a){var u=a.getAttribute("data-u")||base(a.getAttribute("href"));open
 /* 대시보드 안에서 주소 #이 바뀌면 그 탭 이름도 따라감 */
 addEventListener("hashchange",function(){if(here.indexOf("dashboard.html")===0){var n="dashboard.html"+(location.hash||"#office");if(n===here)return;
  S.l.forEach(function(t){if(t.u===here)t.u=n});if(S.a===here)S.a=n;here=n;save();draw()}});
-draw();save();
+draw();save();rail.classList.add("ag-built");
 })})();
 </script><nav class="rail">
     <div class="rs">데이터</div>
@@ -757,7 +784,7 @@ draw();save();
     <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="22bae502",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+<script>(function(){var V="1a885e86",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
 function go(k){if(k==="dc2")k="dc";if(k==="hotel2")k="hotel";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;

@@ -537,7 +537,14 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .hgt>div,.hdk>div,.ftk4>div{display:flex!important;flex-direction:column}
 .hgt>div>b,.hdk>div>b,.ftk4>div>b{margin-top:auto}
 .hgt>div>em,.hdk>div>em{margin-bottom:3px}
-</style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
+</style><script>/* 처음 그려질 때 칸이 이리저리 밀리는 모습을 감추고, 자리가 잡히면 부드럽게 보여 줌 */
+(function(){var H=document.documentElement;if(H.classList.contains("ak-hold")||H.dataset.akSettled)return;H.classList.add("ak-hold");H.dataset.akSettled="1";
+ var st=document.createElement("style");st.textContent="html.ak-hold body{opacity:0!important}body{transition:opacity .22s ease}@keyframes akrev{to{opacity:1}}html.ak-hold body{animation:akrev 0s 2.6s forwards}";(document.head||H).appendChild(st);
+ var t0=Date.now(),tm=null,done=false;function fin(){if(done)return;done=true;mo&&mo.disconnect();requestAnimationFrame(function(){H.classList.remove("ak-hold")})}
+ function kick(){clearTimeout(tm);tm=setTimeout(fin,Date.now()-t0<400?260:180)}
+ var mo=new MutationObserver(kick);function go(){mo.observe(document.body,{childList:true,subtree:true,characterData:true});kick()}
+ document.body?go():document.addEventListener("DOMContentLoaded",go);setTimeout(fin,1800)})();
+/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
   if(window.argusSrc) return;
