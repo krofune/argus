@@ -642,6 +642,11 @@ body.lg-arch .ag-fsep{display:none}
 .fsc button{padding:3px 7px!important}
 .fsc{gap:5px!important;flex-wrap:wrap;height:auto!important;min-height:44px;padding:6px 12px!important;row-gap:6px!important}
 .fsc .fsc-sep{margin:0 2px}
+.ag-ph1{align-items:center!important}
+.ag-ph1>.sp,.ag-ph1>.tools.ag-empty{display:none!important}
+.ag-ph1>.tbar2{flex:1;min-width:0;border:0!important;background:none!important;padding:0 0 0 6px!important;margin:0!important;height:auto!important;position:static!important;box-shadow:none!important}
+.ag-ph1 .tbar2 .cnt{margin-left:8px!important;padding-left:12px;border-left:1px solid var(--line);line-height:16px;color:var(--tx2);font-size:12.5px}
+.ag-ph1 .tbar2 .tool .tb{height:28px}
 </style><script>window.ARGUS_SEC=[["office", "오피스"], ["logi", "물류센터"], ["hotel", "호텔"], ["dc", "데이터센터"], ["cons", "시공사 · 신용등급"], ["abs", "유동화 · 금리"], ["apt", "아파트 수급 · 분양"]];/* 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 (탭마다 화면을 따로 띄워 상태 유지) */
 (function(){
 var SEC=window.ARGUS_SEC||[];
@@ -657,6 +662,10 @@ var H=document.documentElement;
   var bx=[].filter.call(h.children,function(c){return c.offsetParent&&c.tagName!=="NAV"&&c.tagName!=="A"}),wd=0;bx.forEach(function(c){wd+=c.getBoundingClientRect().width+8});
   b.style.setProperty("padding-right",(document.body.classList.contains("fs-fm")||!wd?12:wd+24)+"px","important")}
  new MutationObserver(function(){requestAnimationFrame(fit)}).observe(root,{childList:true,subtree:true});addEventListener("hashchange",function(){setTimeout(fit,50)});addEventListener("resize",fit);fit()})();
+/* 매물·공고: 제목 줄 + 건수·검색 줄을 한 줄로 */
+(function m2(){if(document.readyState==="loading")return void document.addEventListener("DOMContentLoaded",m2);
+ var ph=document.querySelector(".ph"),t2=document.querySelector(".tbar2");if(!ph||!t2||t2.parentNode===ph)return;
+ ph.classList.add("ag-ph1");[].forEach.call(ph.querySelectorAll(":scope>.tools"),function(x){if(!x.children.length)x.classList.add("ag-empty")});ph.appendChild(t2)})();
 if(self!==top){H.classList.add("ag-emb");return}
 try{if(localStorage.getItem("argusCol")==="1")H.classList.add("ag-col")}catch(e){}
 function ready(f){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f()}
