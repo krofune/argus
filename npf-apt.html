@@ -721,6 +721,16 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .hgt>div,.hdk>div,.ftk4>div{display:flex!important;flex-direction:column}
 .hgt>div>b,.hdk>div>b,.ftk4>div>b{margin-top:auto}
 .hgt>div>em,.hdk>div>em{margin-bottom:3px}
+/* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
+*{scrollbar-width:auto!important;scrollbar-color:auto!important}
+::-webkit-scrollbar{width:10px!important;height:10px!important;background:transparent!important}
+::-webkit-scrollbar-track,::-webkit-scrollbar-track-piece{background:transparent!important;border:0!important}
+::-webkit-scrollbar-thumb{background-color:#c9cfd7!important;border-radius:10px!important;border:2px solid transparent!important;background-clip:padding-box!important;min-height:36px}
+::-webkit-scrollbar-thumb:hover{background-color:#9aa3ae!important}
+::-webkit-scrollbar-thumb:active{background-color:#7f8995!important}
+::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+::-webkit-scrollbar-corner{background:transparent!important}
+@supports (-moz-appearance:none){*{scrollbar-width:thin!important;scrollbar-color:#c9cfd7 transparent!important}}
 </style><script>/* 처음 그려질 때 칸이 이리저리 밀리는 모습을 감추고, 자리가 잡히면 부드럽게 보여 줌 */
 (function(){var H=document.documentElement;if(H.classList.contains("ak-hold")||H.dataset.akSettled)return;H.classList.add("ak-hold");H.dataset.akSettled="1";
  var st=document.createElement("style");st.textContent="html.ak-hold body{opacity:0!important}body{transition:opacity .22s ease}@keyframes akrev{to{opacity:1}}html.ak-hold body{animation:akrev 0s 2.6s forwards}";(document.head||H).appendChild(st);
