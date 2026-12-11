@@ -870,7 +870,8 @@ var base=function(u){return (u||"").split("?")[0].replace(/^.*\//,"")||"index.ht
 var here=window.ARGUS_HERE||base(location.pathname);if(!window.ARGUS_HERE&&here==="dashboard.html")here+=(location.hash&&location.hash.length>1?location.hash:"#office");
 var NAV=[].slice.call(rail.querySelectorAll("a[href]"));
 var ICO={};NAV.forEach(function(a){var s=a.querySelector("svg");ICO[base(a.getAttribute("href"))]=s?s.outerHTML:""});
-function title(u){var b=u.split("#")[0],h=u.split("#")[1];
+var TT={"admin.html":"회원 관리"};
+function title(u){if(TT[u])return TT[u];var b=u.split("#")[0],h=u.split("#")[1];
  if(b==="dashboard.html"){for(var i=0;i<SEC.length;i++)if(SEC[i][0]===h)return SEC[i][1];return "대시보드"}
  for(var j=0;j<NAV.length;j++)if(base(NAV[j].getAttribute("href"))===b)return NAV[j].textContent.trim();return u}
 function ico(u){return ICO[u.split("#")[0]]||""}
