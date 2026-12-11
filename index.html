@@ -521,10 +521,34 @@ html.ag-col .ag-colb{margin-left:4px}
 .ph>.tabs:not(.dtabs),.ttabs,.fsc-tabs{display:none!important}
 .rail a:focus{outline:none}.rail a:focus-visible{outline:2px solid #b9c7d8;outline-offset:-2px}
 .ag-sub a{display:flex!important;align-items:center}.ag-n{margin-left:auto;font-style:normal;font-size:11px;color:#a3abb6;font-family:var(--mono)}
+/* 한 줄 도구 막대 */
+.fsc .ag-fmt{height:auto!important;padding:0!important;border:0!important;background:none!important;gap:8px}
+body:not(.fs-fm) .fsc .ag-fmt.fmt-fs,body:not(.fs-fm) .fsc .ag-fsep.fmt-fs{display:none!important}
+body.lg-arch .ag-fsep{display:none}
+.fmw iframe{height:calc(100vh - 84px)!important}
+.ag-fshd{margin-top:-44px!important;z-index:45!important;height:44px;pointer-events:none}
+#fsroot .ag-fshd header,.ag-fshd header{height:44px!important;background:transparent!important;border:0!important;justify-content:flex-end!important;padding:0 16px!important}
+.ag-fshd header>*{pointer-events:auto}
+.fsc .fsc-t{display:none!important}
+.fsc button,.fsc .fsc-name,.fsc .fsc-tmp,.fsc span{white-space:nowrap;flex-shrink:0}
+.fsc button{padding:3px 7px!important}
+.fsc{gap:5px!important;flex-wrap:wrap;height:auto!important;min-height:44px;padding:6px 12px!important;row-gap:6px!important}
+.fsc .fsc-sep{margin:0 2px}
 </style><script>window.ARGUS_SEC=[["office", "오피스"], ["logi", "물류센터"], ["hotel", "호텔"], ["dc", "데이터센터"], ["cons", "시공사 · 신용등급"], ["abs", "유동화 · 금리"], ["apt", "아파트 수급 · 분양"]];/* 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 (탭마다 화면을 따로 띄워 상태 유지) */
 (function(){
 var SEC=window.ARGUS_SEC||[];
 var H=document.documentElement;
+/* F/S 검토 · 건축 인허가: 두 줄 도구 막대를 한 줄로 (아래 줄 버튼을 위 줄 오른쪽 끝으로) */
+(function mg(){if(document.readyState==="loading")return void document.addEventListener("DOMContentLoaded",mg);
+ var b=document.querySelector(".fsc"),t=document.querySelector(".fmt");if(!b||!t||t.parentNode===b)return;
+ var fs=!!t.closest("#fmw");var sep=document.createElement("span");sep.className="fsc-sep ag-fsep";b.appendChild(sep);b.appendChild(t);t.classList.add("ag-fmt");
+ if(fs){t.classList.add("fmt-fs");sep.classList.add("fmt-fs")}
+ /* 사업수지 화면 자체 머리줄(저장 ↓ · 새창으로 보기)도 같은 줄로 끌어올림 */
+ var root=document.getElementById("fsroot");if(!root)return;
+ function fit(){var h=root.querySelector("header");if(!h||document.body.classList.contains("fs-fm")){b.style.setProperty("padding-right","12px","important");return}var w=h.parentElement;if(!w.classList.contains("ag-fshd"))w.classList.add("ag-fshd");
+  var bx=[].filter.call(h.children,function(c){return c.offsetParent&&c.tagName!=="NAV"&&c.tagName!=="A"}),wd=0;bx.forEach(function(c){wd+=c.getBoundingClientRect().width+8});
+  b.style.setProperty("padding-right",(document.body.classList.contains("fs-fm")||!wd?12:wd+24)+"px","important")}
+ new MutationObserver(function(){requestAnimationFrame(fit)}).observe(root,{childList:true,subtree:true});addEventListener("hashchange",function(){setTimeout(fit,50)});addEventListener("resize",fit);fit()})();
 if(self!==top){H.classList.add("ag-emb");return}
 try{if(localStorage.getItem("argusCol")==="1")H.classList.add("ag-col")}catch(e){}
 function ready(f){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f()}
