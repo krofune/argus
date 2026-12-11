@@ -465,7 +465,7 @@ html.ag-emb body{min-width:0!important}
 .ag-menu a:hover{background:#f0f2f5}
 /* 탭 화면 칸 */
 .main{position:relative}
-.ag-panes{position:absolute;left:var(--sbw);right:0;top:0;bottom:0;display:none;background:var(--bg);z-index:5}
+.ag-panes{position:absolute;left:var(--sbw);right:0;top:0;bottom:0;display:none;background:var(--bg);z-index:200}
 .ag-panes.on{display:block}
 .ag-panes iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
 .ag-panes iframe.on{display:block}
@@ -522,17 +522,18 @@ html.ag-col .ag-colb{margin-left:4px}
 .rail a:focus{outline:none}.rail a:focus-visible{outline:2px solid #b9c7d8;outline-offset:-2px}
 .ag-sub a{display:flex!important;align-items:center}.ag-n{margin-left:auto;font-style:normal;font-size:11px;color:#a3abb6;font-family:var(--mono)}
 /* 한 줄 도구 막대 */
-.fsc .ag-fmt{height:auto!important;padding:0!important;border:0!important;background:none!important;gap:8px}
+.fsc .ag-fmt{height:auto!important;padding:0!important;border:0!important;background:none!important;gap:4px!important}
+.fsc .fsc-name{font-size:11px!important}
 body:not(.fs-fm) .fsc .ag-fmt.fmt-fs,body:not(.fs-fm) .fsc .ag-fsep.fmt-fs{display:none!important}
 body.lg-arch .ag-fsep{display:none}
 .fmw iframe{height:calc(100vh - 84px)!important}
 .ag-fshd{margin-top:-44px!important;z-index:45!important;height:44px;pointer-events:none}
 #fsroot .ag-fshd header,.ag-fshd header{height:44px!important;background:transparent!important;border:0!important;justify-content:flex-end!important;padding:0 16px!important}
 .ag-fshd header>*{pointer-events:auto}
-.fsc .fsc-t{margin-right:10px!important;white-space:nowrap;flex-shrink:0}
+.fsc .fsc-t{margin-right:8px!important;font-size:14px!important;white-space:nowrap;flex-shrink:0}
 .fsc button,.fsc .fsc-name,.fsc .fsc-tmp,.fsc span{white-space:nowrap;flex-shrink:0}
-.fsc button{padding:3px 7px!important}
-.fsc{gap:5px!important;flex-wrap:wrap;height:auto!important;min-height:44px;padding:6px 12px!important;row-gap:6px!important}
+.fsc button{padding:3px 6px!important}
+.fsc{gap:4px!important;flex-wrap:wrap;height:auto!important;min-height:44px;padding:6px 12px!important;row-gap:6px!important}
 .fsc .fsc-sep{margin:0 2px}
 .ag-ph1{align-items:center!important}
 .ag-ph1>.sp,.ag-ph1>.tools.ag-empty{display:none!important}
@@ -605,7 +606,10 @@ function docOf(u,cb){if(u===here)return cb(document);var f=FR[u];if(!f)return;
  try{var d=f.contentDocument;if(d&&d.readyState==="complete"&&d.querySelector(sel(u)))return cb(d)}catch(e){return}
  setTimeout(function(){docOf(u,cb)},250)}
 function lab(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("small,em,b.n"),function(z){z.remove()});return c.textContent.trim()}
-function pickSub(u,t){docOf(u,function(d){var bt=[].filter.call(d.querySelectorAll(sel(u)),function(x){return lab(x)===t})[0];if(bt)bt.click();setTimeout(markSub,80)})}
+function pickSub(u,t){var n=0;docOf(u,function tryit(d){var bt=[].filter.call(d.querySelectorAll(sel(u)),function(x){return lab(x)===t})[0];
+ if(bt&&!bt.disabled){bt.click()}
+ var ok=bt&&(bt.classList.contains("on")||bt.getAttribute("aria-selected")==="true"||bt.getAttribute("aria-pressed")==="true");
+ if(!ok&&++n<40)return void setTimeout(function(){tryit(d)},300);setTimeout(markSub,80)})}
 function markSub(){[].forEach.call(rail.querySelectorAll(".ag-sub[data-p]"),function(d){var p=d.getAttribute("data-p"),cur="";
  if(S.a===p)try{var dd=p===here?document:(FR[p]&&FR[p].contentDocument);var on=dd&&[].filter.call(dd.querySelectorAll(sel(p)),function(x){return x.classList.contains("on")||x.getAttribute("aria-selected")==="true"||x.getAttribute("aria-pressed")==="true"})[0];cur=on?lab(on):""}catch(e){}
  var dd2=null;try{dd2=p===here?document:(FR[p]&&FR[p].contentDocument)}catch(e){}
