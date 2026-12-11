@@ -717,6 +717,10 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .ak-cm{margin-top:10px;background:#fff;border:1px solid #dcdfe4;border-left:3px solid #0f1216;border-radius:0 3px 3px 0;padding:10px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;font-size:12.5px;color:#3a4049;line-height:1.65}
 .ak-cm .k{color:#5b616c;font-size:11.5px;font-weight:600;padding-top:1px}
 .ak-cm ul{margin:0;padding-left:16px}.ak-cm li{margin:1px 0}
+/* 작은 지표 칸: 이름이 두 줄이어도 숫자는 같은 높이에 (아래 정렬) */
+.hgt>div,.hdk>div,.ftk4>div{display:flex!important;flex-direction:column}
+.hgt>div>b,.hdk>div>b,.ftk4>div>b{margin-top:auto}
+.hgt>div>em,.hdk>div>em{margin-bottom:3px}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -770,7 +774,22 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
     pe.dataset.ak="1"; var t=pe.textContent.replace(/^\s*요약\s*/,"").replace(/\s+/g," ").trim(), ss=t.split(/(?<=[다요]\.)\s+/).filter(Boolean);
     var d=document.createElement("div"); d.className="ak-cm"; d.innerHTML='<span class="k">시장 코멘트</span><ul>'+ss.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>";
     pe.parentNode.insertBefore(d,pe); pe.classList.add("ak-hid"); }); }
-  function run(){ hdr(); cmt(); document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
+  /* 같은 줄 옆 카드보다 짧아 아래가 비는 차트 카드 → 차트를 빈칸만큼 키움 (화면 크기가 바뀌면 다시) */
+  var FB=false;
+  function fill(reset){ if(FB||!window.echarts) return; FB=true;
+    try{ var cards=[].slice.call(document.querySelectorAll(".card"));
+      if(reset) cards.forEach(function(c){ c.querySelectorAll("[data-ak-h0]").forEach(function(e){ if(e.offsetHeight!==+e.dataset.akH0){ e.style.height=e.dataset.akH0+"px"; var i0=echarts.getInstanceByDom(e); i0&&i0.resize(); } }); });
+      cards.forEach(function(c){ if(!c.offsetParent) return; var r=c.getBoundingClientRect(), cs=getComputedStyle(c), inner=r.bottom-parseFloat(cs.paddingBottom)-parseFloat(cs.borderBottomWidth), mb=0;
+        [].forEach.call(c.children,function(k){ if(getComputedStyle(k).position==="absolute"||!k.offsetHeight) return; mb=Math.max(mb,k.getBoundingClientRect().bottom+parseFloat(getComputedStyle(k).marginBottom)); });
+        var gap=Math.floor(inner-mb); if(gap<16) return;
+        var best=null; c.querySelectorAll("[_echarts_instance_]").forEach(function(e){ if(e.closest(".card")!==c||!e.offsetHeight) return; if(!best||e.offsetHeight>best.offsetHeight) best=e; });
+        if(!best) return; if(!best.dataset.akH0) best.dataset.akH0=best.offsetHeight;
+        var nh=Math.min(+best.dataset.akH0+420,best.offsetHeight+gap); if(Math.abs(nh-best.offsetHeight)<4) return;
+        best.style.height=nh+"px"; var ins=echarts.getInstanceByDom(best); ins&&ins.resize(); });
+    }catch(e){} setTimeout(function(){FB=false},50); }
+  var ft=null; function fillSoon(){ clearTimeout(ft); ft=setTimeout(fill,400); }
+  addEventListener("resize",function(){ clearTimeout(ft); ft=setTimeout(function(){ fill(true); },400); }); addEventListener("load",function(){ setTimeout(fill,1500); setTimeout(fill,4000); });
+  function run(){ hdr(); cmt(); fillSoon(); document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
   function openFor(b){
