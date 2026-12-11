@@ -514,7 +514,7 @@ html.ag-emb body{min-width:0!important}
 .ag-tab.drag{opacity:.45}
 .ag-add{width:28px;height:28px;flex:none;display:grid;place-items:center;font-size:18px;line-height:1;color:#5b6675;margin:0 0 3px 4px;border-radius:6px;background:#e7eaee;cursor:pointer;border:0}
 .ag-add:hover{background:#dde1e6}
-.top .meta{align-self:center;padding:0 10px;font-size:11.5px;white-space:nowrap}
+.top .meta{display:none!important}
 .top [data-ag-user]{display:none!important}
 .ag-menu{position:fixed;z-index:9999;width:220px;background:#fff;border:1px solid #e1e4e9;border-radius:8px;box-shadow:0 8px 24px rgba(20,36,59,.12);padding:6px;font-size:12.5px}
 .ag-menu .h{font-size:11px;color:#8b95a3;padding:4px 8px 6px;border-bottom:1px solid #eef0f3;margin-bottom:4px}
@@ -587,7 +587,7 @@ body.lg-arch .ag-fsep{display:none}
 .ag-fshd{margin-top:-44px!important;z-index:45!important;height:44px;pointer-events:none}
 #fsroot .ag-fshd header,.ag-fshd header{height:44px!important;background:transparent!important;border:0!important;justify-content:flex-end!important;padding:0 16px!important}
 .ag-fshd header>*{pointer-events:auto}
-.fsc .fsc-t{display:none!important}
+.fsc .fsc-t{margin-right:10px!important;white-space:nowrap;flex-shrink:0}
 .fsc button,.fsc .fsc-name,.fsc .fsc-tmp,.fsc span{white-space:nowrap;flex-shrink:0}
 .fsc button{padding:3px 7px!important}
 .fsc{gap:5px!important;flex-wrap:wrap;height:auto!important;min-height:44px;padding:6px 12px!important;row-gap:6px!important}
@@ -612,6 +612,11 @@ var H=document.documentElement;
   var bx=[].filter.call(h.children,function(c){return c.offsetParent&&c.tagName!=="NAV"&&c.tagName!=="A"}),wd=0;bx.forEach(function(c){wd+=c.getBoundingClientRect().width+8});
   b.style.setProperty("padding-right",(document.body.classList.contains("fs-fm")||!wd?12:wd+24)+"px","important")}
  new MutationObserver(function(){requestAnimationFrame(fit)}).observe(root,{childList:true,subtree:true});addEventListener("hashchange",function(){setTimeout(fit,50)});addEventListener("resize",fit);fit()})();
+/* 머리줄 데이터 현황(최종 갱신 · 수집 · 기준 등)은 화면에서 빼고 관리자 페이지 '데이터 현황'에 모음 */
+(function mt(){if(document.readyState==="loading")return void document.addEventListener("DOMContentLoaded",mt);
+ var m=document.querySelector(".top .meta");if(!m)return;var pg=(location.pathname.split("/").pop()||"index.html"),ttl=document.title.replace(/^Argus Research · /,"");
+ function sv(){var t=m.textContent.trim();if(!t)return;try{var o=JSON.parse(localStorage.getItem("argusMeta")||"{}");o[pg]={t:ttl,m:t,at:Date.now()};localStorage.setItem("argusMeta",JSON.stringify(o))}catch(e){}}
+ new MutationObserver(sv).observe(m,{childList:true,subtree:true,characterData:true});sv()})();
 /* 매물·공고: 제목 줄 + 건수·검색 줄을 한 줄로 */
 (function m2(){if(document.readyState==="loading")return void document.addEventListener("DOMContentLoaded",m2);
  var ph=document.querySelector(".ph"),t2=document.querySelector(".tbar2");if(!ph||!t2||t2.parentNode===ph)return;
