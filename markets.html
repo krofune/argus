@@ -596,10 +596,15 @@ html.ag-emb body{min-width:0!important}
 .ag-srch input{border:0;outline:0;background:none;font:inherit;font-size:12.5px;color:#1d2733;width:100%;min-width:0}
 .ag-srch kbd{font:11px Pretendard,sans-serif;color:#8b95a3;border:1px solid #e1e4e9;border-radius:4px;padding:0 5px;background:#f7f8fa;white-space:nowrap}
 .ag-srch:focus-within{border-color:#b9c0c9}
-.ag-sub{margin:1px 0 4px 15px;padding-left:12px;border-left:1px solid #dcdfe4}
+.ag-sub{margin:0 0 4px 15px;padding-left:12px}
 .ag-sub.cl{display:none}
 .ag-sub a{position:relative;display:block!important;padding:0 8px!important;height:27px;line-height:27px;font-size:12.5px!important;color:#6b7684!important;box-shadow:none!important;background:none!important;font-weight:400!important}
 .ag-sub a::before{content:"";position:absolute;left:-12px;top:13px;width:9px;border-top:1px solid #dcdfe4}
+.ag-sub a::after{content:"";position:absolute;left:-12px;top:0;bottom:0;border-left:1px solid #dcdfe4}
+.ag-sub a:first-child::after{top:-3px}
+.ag-sub a:last-child::before{display:none}
+.ag-sub a:last-child::after{bottom:auto;height:14px;width:9px;border-bottom:1px solid #dcdfe4;border-bottom-left-radius:5px}
+.ag-sub a:first-child:last-child::after{top:-3px;height:17px}
 .ag-sub a:hover{background:#eaecef!important;color:#1d2733!important}
 .ag-sub a.on{color:#14243b!important;font-weight:600!important;background:#e9ecf0!important}
 .ag-hide{display:none!important}
@@ -625,6 +630,10 @@ html.ag-col .rail a svg{width:17px!important;height:17px!important}
 html.ag-col .top .brand{font-size:0!important;padding:0 6px!important;justify-content:center}
 html.ag-col .top .brand small{display:none}
 html.ag-col .ag-colb{margin-left:4px}
+
+/* 페이지 안 탭 줄은 왼쪽 하위 메뉴로 옮김 */
+.ph>.tabs:not(.dtabs),.ttabs,.fsc-tabs{display:none!important}
+.rail a:focus{outline:none}.rail a:focus-visible{outline:2px solid #b9c7d8;outline-offset:-2px}
 </style><script>window.ARGUS_SEC=[["office", "오피스"], ["logi", "물류센터"], ["hotel", "호텔"], ["dc", "데이터센터"], ["cons", "시공사 · 신용등급"], ["abs", "유동화 · 금리"], ["apt", "아파트 수급 · 분양"]];/* 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 (탭마다 화면을 따로 띄워 상태 유지) */
 (function(){
 var SEC=window.ARGUS_SEC||[];
@@ -636,7 +645,7 @@ ready(function(){
 var rail=document.querySelector("nav.rail"),topb=document.querySelector("header.top"),main=document.querySelector(".main");
 if(!rail||!topb||!main)return;
 var base=function(u){return (u||"").split("?")[0].replace(/^.*\//,"")||"index.html"};
-var here=base(location.pathname);if(here==="dashboard.html")here+=(location.hash&&location.hash.length>1?location.hash:"#office");
+var here=window.ARGUS_HERE||base(location.pathname);if(!window.ARGUS_HERE&&here==="dashboard.html")here+=(location.hash&&location.hash.length>1?location.hash:"#office");
 var NAV=[].slice.call(rail.querySelectorAll("a[href]"));
 var ICO={};NAV.forEach(function(a){var s=a.querySelector("svg");ICO[base(a.getAttribute("href"))]=s?s.outerHTML:""});
 function title(u){var b=u.split("#")[0],h=u.split("#")[1];
@@ -653,7 +662,27 @@ if(dash&&SEC.length){dash.insertAdjacentHTML("beforeend",'<svg class="ch" viewBo
  sub.innerHTML=SEC.map(function(s){return '<a href="dashboard.html#'+s[0]+'" data-u="dashboard.html#'+s[0]+'">'+s[1]+'<\/a>'}).join("");
  dash.parentNode.insertBefore(sub,dash.nextSibling);
  try{if(localStorage.getItem("argusSub")==="0"){sub.classList.add("cl");dash.classList.add("cl")}}catch(e){}
- dash.querySelector(".ch").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var c=sub.classList.toggle("cl");dash.classList.toggle("cl",c);try{localStorage.setItem("argusSub",c?"0":"1")}catch(_){}})}
+ sub.setAttribute("data-k","argusSub")}
+/* 페이지 안 탭 → 왼쪽 하위 메뉴 */
+var TSEL=".ph .tabs a,.ph .tabs button";
+var PSUB={"markets.html":["탐색기","발행사 비교","공실률 모니터"],"listings.html":["민관","공매","공모사업","PF사업장","전체보기"],"research.html":["뉴스","카테고리","하우스별","발간 피드","커버리지","마켓 사운딩"],"fs.html":["사업수지","재무모델링"],"legal.html":["법규 검토","건축 설계"]};
+var PSEL={"listings.html":".ttabs button","fs.html":".fsc-tabs button","legal.html":".fsc-tabs button"};
+function sel(u){return PSEL[u]||TSEL}
+NAV.forEach(function(a){var b=base(a.getAttribute("href")),L=PSUB[b];if(!L)return;
+ a.insertAdjacentHTML("beforeend",'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/><\/svg>');
+ var d=document.createElement("div");d.className="ag-sub";d.setAttribute("data-p",b);
+ d.innerHTML=L.map(function(t){return '<a href="'+b+'" data-u="'+b+'" data-st="'+t+'">'+t+'<\/a>'}).join("");
+ a.parentNode.insertBefore(d,a.nextSibling);var k="argusSub:"+b;
+ try{if(localStorage.getItem(k)==="0"){d.classList.add("cl");a.classList.add("cl")}}catch(e){}
+ d.setAttribute("data-k",k)});
+function docOf(u,cb){if(u===here)return cb(document);var f=FR[u];if(!f)return;
+ try{var d=f.contentDocument;if(d&&d.readyState==="complete"&&d.querySelector(sel(u)))return cb(d)}catch(e){return}
+ setTimeout(function(){docOf(u,cb)},250)}
+function pickSub(u,t){docOf(u,function(d){var bt=[].filter.call(d.querySelectorAll(sel(u)),function(x){return x.textContent.trim()===t})[0];if(bt)bt.click();setTimeout(markSub,80)})}
+function markSub(){[].forEach.call(rail.querySelectorAll(".ag-sub[data-p]"),function(d){var p=d.getAttribute("data-p"),cur="";
+ if(S.a===p)try{var dd=p===here?document:(FR[p]&&FR[p].contentDocument);var on=dd&&[].filter.call(dd.querySelectorAll(sel(p)),function(x){return x.classList.contains("on")||x.getAttribute("aria-selected")==="true"||x.getAttribute("aria-pressed")==="true"})[0];cur=on?on.textContent.trim():""}catch(e){}
+ [].forEach.call(d.querySelectorAll("a"),function(x){x.classList.toggle("on",x.getAttribute("data-st")===cur)})})}
+setInterval(markSub,1200);
 var sp=document.createElement("div");sp.className="ag-sp";rail.appendChild(sp);
 var me=document.createElement("div");me.className="ag-me";rail.appendChild(me);
 function grab(){var u=document.querySelector(".top .ag-user");if(!u||me.contains(u))return;
@@ -668,12 +697,13 @@ grab();new MutationObserver(grab).observe(topb,{childList:true,subtree:true});
 var inp=srch.querySelector("input");
 function filt(){var q=inp.value.trim().toLowerCase(),all=[].slice.call(rail.querySelectorAll("a[href]"));
  all.forEach(function(a){a.classList.toggle("ag-hide",!!q&&a.textContent.toLowerCase().indexOf(q)<0)});
- if(sub){sub.classList.toggle("ag-hide",false);if(q)sub.classList.remove("cl")}
+ if(q)[].forEach.call(rail.querySelectorAll(".ag-sub"),function(d){d.classList.remove("cl")});
+ NAV.forEach(function(a){var d=a.nextElementSibling;if(q&&d&&d.classList.contains("ag-sub")&&[].some.call(d.querySelectorAll("a"),function(x){return !x.classList.contains("ag-hide")}))a.classList.remove("ag-hide")});
  rail.querySelectorAll(".rs").forEach(function(r){r.classList.toggle("ag-hide",!!q)});
  if(dash&&q&&[].some.call(sub.querySelectorAll("a"),function(a){return !a.classList.contains("ag-hide")}))dash.classList.remove("ag-hide")}
 inp.addEventListener("input",filt);
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"){var f=[].filter.call(rail.querySelectorAll("a[href]"),function(a){return !a.classList.contains("ag-hide")&&a.offsetParent})[0];
- var s=sub&&[].filter.call(sub.querySelectorAll("a"),function(a){return !a.classList.contains("ag-hide")})[0];var t=inp.value.trim()&&s?s:f;if(t){inp.value="";filt();open(t.getAttribute("data-u")||base(t.getAttribute("href")))}}
+ var s=sub&&[].filter.call(sub.querySelectorAll("a"),function(a){return !a.classList.contains("ag-hide")})[0];var t=inp.value.trim()&&s?s:f;if(t){inp.value="";filt();go(t)}}
  if(e.key==="Escape"){inp.value="";filt();inp.blur()}});
 addEventListener("keydown",function(e){if((e.metaKey||e.ctrlKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();if(H.classList.contains("ag-col"))col();inp.focus()}});
 /* 접기 */
@@ -706,10 +736,10 @@ function draw(){bar.innerHTML="";
  /* 왼쪽 메뉴 강조 = 지금 탭 */
  var b=S.a.split("#")[0];NAV.forEach(function(a){a.classList.toggle("on",base(a.getAttribute("href"))===b)});
  if(sub)sub.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-u")===S.a)});
- document.title="Argus Research · "+title(S.a)}
+ document.title="Argus Research · "+title(S.a);markSub()}
 function act(u){S.a=u;save();
  if(u===here){panes.classList.remove("on");for(var k in FR)FR[k].classList.remove("on")}
- else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);f.src=u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";FR[u]=f;panes.appendChild(f)}
+ else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(u);else f.src=u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";FR[u]=f;panes.appendChild(f)}
   for(var x in FR)FR[x].classList.toggle("on",x===u);panes.classList.add("on")}
  draw()}
 function open(u){if(u==="dashboard.html")u="dashboard.html#office";if(!S.l.some(function(t){return t.u===u})){var i=-1;S.l.forEach(function(t,j){if(t.u===S.a)i=j});S.l.splice(i+1,0,{u:u})}act(u)}
@@ -725,7 +755,10 @@ function addMenu(btn){var old=document.querySelector(".ag-menu");if(old){old.rem
  m.onclick=function(e){var a=e.target.closest("a");if(a){m.remove();open(a.getAttribute("data-u"))}};
  setTimeout(function(){document.addEventListener("click",function f(e){if(!m.contains(e.target)){m.remove();document.removeEventListener("click",f)}})},0)}
 rail.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
- open(a.getAttribute("data-u")||base(a.getAttribute("href")))});
+ var d=a.nextElementSibling;if(d&&d.classList.contains("ag-sub")&&!H.classList.contains("ag-col")){var pp=d.getAttribute("data-p");if(pp&&S.a!==pp){d.classList.remove("cl");a.classList.remove("cl");try{localStorage.setItem(d.getAttribute("data-k"),"1")}catch(_){}go(a);a.blur();return}var c=d.classList.toggle("cl");a.classList.toggle("cl",c);try{localStorage.setItem(d.getAttribute("data-k"),c?"0":"1")}catch(_){}
+  a.blur();return}
+ go(a);a.blur()});
+function go(a){var u=a.getAttribute("data-u")||base(a.getAttribute("href"));open(u);var st=a.getAttribute("data-st");if(st)pickSub(u,st)}
 /* 대시보드 안에서 주소 #이 바뀌면 그 탭 이름도 따라감 */
 addEventListener("hashchange",function(){if(here.indexOf("dashboard.html")===0){var n="dashboard.html"+(location.hash||"#office");if(n===here)return;
  S.l.forEach(function(t){if(t.u===here)t.u=n});if(S.a===here)S.a=n;here=n;save();draw()}});
