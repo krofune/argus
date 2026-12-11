@@ -425,14 +425,20 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
   var FB=false;
   function fill(reset){ if(FB||!window.echarts) return; FB=true;
     try{ var cards=[].slice.call(document.querySelectorAll(".card"));
-      if(reset) cards.forEach(function(c){ c.querySelectorAll("[data-ak-h0]").forEach(function(e){ if(e.offsetHeight!==+e.dataset.akH0){ e.style.height=e.dataset.akH0+"px"; var i0=echarts.getInstanceByDom(e); i0&&i0.resize(); } }); });
+      if(reset) cards.forEach(function(c){ c.querySelectorAll("[data-ak-h0]").forEach(function(e){ if(e.offsetHeight!==+e.dataset.akH0){ e.style.height=e.dataset.akH0+"px"; var ie=e.hasAttribute("_echarts_instance_")?e:e.querySelector("[_echarts_instance_]"); var i0=ie&&echarts.getInstanceByDom(ie); i0&&i0.resize(); } }); });
       cards.forEach(function(c){ if(!c.offsetParent) return; var r=c.getBoundingClientRect(), cs=getComputedStyle(c), inner=r.bottom-parseFloat(cs.paddingBottom)-parseFloat(cs.borderBottomWidth), mb=0;
         [].forEach.call(c.children,function(k){ if(getComputedStyle(k).position==="absolute"||!k.offsetHeight) return; mb=Math.max(mb,k.getBoundingClientRect().bottom+parseFloat(getComputedStyle(k).marginBottom)); });
         var gap=Math.floor(inner-mb); if(gap<16) return;
         var best=null; c.querySelectorAll("[_echarts_instance_]").forEach(function(e){ if(e.closest(".card")!==c||!e.offsetHeight) return; if(!best||e.offsetHeight>best.offsetHeight) best=e; });
-        if(!best) return; if(!best.dataset.akH0) best.dataset.akH0=best.offsetHeight;
-        var nh=Math.min(+best.dataset.akH0+420,best.offsetHeight+gap); if(Math.abs(nh-best.offsetHeight)<4) return;
-        best.style.height=nh+"px"; var ins=echarts.getInstanceByDom(best); ins&&ins.resize(); });
+        if(!best) return; var ins=echarts.getInstanceByDom(best);
+        /* 높이를 부모에 맞춰 쓰는 차트(height:100%)는 부모 칸을 키운다 */
+        var tg=best; while(/%$/.test(tg.style.height||"")&&tg.parentElement&&tg.parentElement!==c) tg=tg.parentElement;
+        if(!tg.dataset.akH0) tg.dataset.akH0=tg.offsetHeight;
+        var oh=tg.offsetHeight, nh=Math.min(+tg.dataset.akH0+420,oh+gap); if(Math.abs(nh-oh)<4) return;
+        tg.style.height=nh+"px"; ins&&ins.resize();
+        /* 키운 차트가 카드 밖으로 나가면 되돌림 */
+        var cb=c.getBoundingClientRect().bottom-parseFloat(cs.borderBottomWidth)+1;
+        if(best.getBoundingClientRect().bottom>cb||(tg!==best&&best.offsetHeight<tg.offsetHeight-80&&!/%$/.test(best.style.height||""))){ tg.style.height=oh+"px"; ins&&ins.resize(); } });
     }catch(e){} setTimeout(function(){FB=false},50); }
   var ft=null; function fillSoon(){ clearTimeout(ft); ft=setTimeout(fill,400); }
   addEventListener("resize",function(){ clearTimeout(ft); ft=setTimeout(function(){ fill(true); },400); }); addEventListener("load",function(){ setTimeout(fill,1500); setTimeout(fill,4000); });
