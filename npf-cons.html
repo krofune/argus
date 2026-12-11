@@ -421,7 +421,149 @@ td.num,th.num,.num{font-family:var(--f-mono)}
 td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:2px;margin-right:8px!important}
 .kd,.tag{margin-right:6px}
 .ftkc .p{margin-top:6px}.ftkc .p.up{color:#3e788a!important}.ftkc .p.dn{color:#c8302f!important}
-</style><meta name="ag-base" content="">
+/* Argus 요약 카드 통일 — B 가로 압축형
+   제목·기준 시점 / (보조 설명) / 큰 숫자 + 증감 | 미니 차트 / 세부 수치 / 출처
+   같은 줄 카드는 subgrid 로 줄 위치·높이를 맞춘다. 내용은 그대로 두고 배치만 바꾼다. */
+.kpis,.rates,.ftk3,.ftk6,.dck{display:grid;gap:0!important;column-gap:0!important;row-gap:0!important;background:#fff!important;border:1px solid #dcdfe4!important;border-radius:3px!important;align-items:stretch}
+.kpis>.kpi,.rates>.rate,.ftk3>.ftkc,.ftk6>.ftkc,.dck>.ftkc{
+  display:grid!important;grid-row:span 8;grid-template-rows:subgrid;row-gap:0!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,42%);column-gap:14px;
+  padding:12px 16px 11px!important;margin:0!important;min-width:0;position:relative!important;
+  background:transparent!important;border:0!important;border-left:1px solid #eceef1!important;border-radius:0!important;box-shadow:none!important;gap:0}
+.kpis>.kpi:first-child,.rates>.rate:first-child,.ftk3>.ftkc:first-child,.ftk6>.ftkc:first-child,.dck>.ftkc:first-child{border-left:0!important}
+.kpis>.kpi>*,.rates>.rate>*,.ftkc>*{min-width:0;margin:0}
+.kpi .kb{display:contents!important}
+
+/* 1행 제목 · 기준 시점 */
+.kpis>.kpi>.name,.rates>.rate>.name,.ftkc>.t{grid-row:1;grid-column:1/-1;display:flex!important;justify-content:space-between;align-items:baseline;gap:8px;min-height:18px}
+.kpis>.kpi>.name b,.rates>.rate>.name b,.ftkc>.t b{font-weight:600!important;font-size:13px!important;color:#0f1216!important;letter-spacing:0;line-height:1.35;word-break:keep-all}
+.kpis>.kpi>.name>span,.rates>.rate>.name>span{font-size:11px!important;color:#9aa0aa!important;white-space:nowrap;text-align:right}
+.ftkc>.t{font-size:11px;color:#9aa0aa}.ftkc>.t::before{display:none!important}
+.ftkc>.t .ftq{margin-left:auto}
+.kpi .name .seg.xs{flex:none}
+/* 2행 보조 설명 */
+.kpis>.kpi>.ksub,.ftkc>.s{grid-row:2;grid-column:1/-1;font-size:11px!important;color:#9aa0aa!important;margin:2px 0 0!important;line-height:1.4;word-break:keep-all}
+/* 3·4행 숫자 + 증감 (왼쪽) | 미니 차트 (오른쪽) */
+.kpis>.kpi .val,.rates>.rate>.val{grid-row:3/span 2;grid-column:1;display:flex!important;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:0!important;margin-top:8px!important}
+.kpis>.kpi:not(:has(.spark,.sparkbox)) .val{grid-column:1/-1}
+.ftkc>.v{grid-row:3;grid-column:1;margin-top:8px!important}
+.ftkc:not(:has(.spk)) .v,.ftkc:not(:has(.spk))>.pc{grid-column:1/-1}
+.ftkc>.pc{grid-row:4;grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;margin-top:3px}
+.kpis>.kpi .num,.rates>.rate .num,.ftkc>.v{flex:0 0 100%;font-family:ArgusNum,Pretendard,sans-serif!important;font-weight:500!important;font-size:28px!important;letter-spacing:-.6px!important;line-height:1.1!important;color:#0f1216!important;white-space:nowrap}
+.dck .ftkc .v,.dck .ftkc.big .v{font-size:28px!important}
+.kpis>.kpi .num small,.rates>.rate .num small,.ftkc>.v small{font-family:Pretendard,sans-serif!important;font-size:12.5px!important;font-weight:400!important;color:#5b616c!important;margin-left:4px!important;letter-spacing:0}
+.kpis>.kpi .val .chg,.rates>.rate .val .chg,.ftkc .pc .chg{font-family:ArgusNum,Pretendard,sans-serif!important;font-size:12px!important;font-weight:500!important;margin:4px 5px 0 0!important;white-space:nowrap;background:none!important;padding:0!important;border:0!important}
+.kpis>.kpi .val .cmp,.rates>.rate .val .cmp,.ftkc .pc .cmp{font-size:11.5px;color:#9aa0aa;margin:4px 12px 0 0;white-space:nowrap}
+.kpis .chg.up,.rates .chg.up,.ftkc .chg.up,.minis .chg.up{color:#c8302f!important}
+.kpis .chg.down,.rates .chg.down,.ftkc .chg.down,.minis .chg.down{color:#3e788a!important}
+.kpis .chg.flat,.rates .chg.flat,.ftkc .chg.flat{color:#5b616c!important}
+.minis .cmp{font-size:11px;color:#9aa0aa;margin-left:4px;white-space:nowrap}
+.kpis>.kpi .val .lb{display:none}
+.kpis>.kpi svg.spark,.kpis>.kpi .sparkbox,.rates>.rate .sparkbox,.ftkc>.spk{grid-row:3/span 2;grid-column:2;align-self:center;width:100%!important;margin:8px 0 0!important;position:relative!important;inset:auto!important}
+.kpis>.kpi svg.spark,.kpis>.kpi .sparkbox .spark{height:46px!important;display:block}
+.rates>.rate .sparkbox .spark{height:58px!important;display:block}
+.ftkc>.spk{height:46px!important}
+/* 5~7행 세부 수치 (막대 비중 · 범례 · 수치 묶음) */
+.kpis>.kpi .stack{grid-row:5;grid-column:1/-1;margin-top:9px!important}
+.kpis>.kpi .movers{grid-row:5/span 3;grid-column:1/-1;margin-top:9px!important;align-self:start}
+.kpis:has(.movers){grid-template-rows:repeat(6,auto) 1fr auto}
+.kpis>.kpi .legend{grid-row:6;grid-column:1/-1;margin-top:6px!important;font-size:11.5px!important}
+.kpis>.kpi:not(:has(.stack,.legend)) .split{grid-row:5!important}
+.kpis>.kpi .split,.rates>.rate>.meta{grid-row:7;grid-column:1/-1;margin-top:8px!important;font-size:12px!important;color:#5b616c!important;display:flex!important;flex-wrap:wrap;gap:2px 14px;word-break:keep-all}
+.rates>.rate>.meta{grid-column:2;justify-content:space-between;margin-top:2px!important;font-size:10.5px!important;color:#9aa0aa!important}
+.kpis>.kpi .split b{font-family:ArgusNum,Pretendard,sans-serif!important;font-weight:500!important;color:#0f1216!important;margin-left:3px}
+.kpis>.kpi .split .chg{font-size:11px!important;margin-left:2px}
+.kpis>.kpi>.mvsum{grid-row:3/span 2;grid-column:1/-1;margin-top:10px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.kpis>.kpi>.mvsum .chg{font-size:13px!important}
+.kpis>.kpi>.mvsum .chg b{font-family:ArgusNum,Pretendard,sans-serif;font-weight:500;font-size:28px;letter-spacing:-.6px;margin:0 2px}
+/* 8행 출처 — 맨 아래로 맞춤 */
+.kpis>.kpi>.src,.ftkc>.src{grid-row:8;grid-column:1/-1;align-self:start;margin-top:0!important;padding-top:9px;font-size:11px!important;color:#9aa0aa!important;line-height:1.4;word-break:keep-all}
+.kpis>.kpi>.placeholder{grid-row:1/-1;grid-column:1/-1}
+@media(max-width:900px){
+  .kpis,.rates,.ftk3,.ftk6,.dck{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .kpis>.kpi:nth-child(odd),.rates>.rate:nth-child(odd),.ftkc:nth-child(odd){border-left:0!important}
+  .kpis>.kpi:nth-child(n+3),.rates>.rate:nth-child(n+3),.ftkc:nth-child(n+3){border-top:1px solid #eceef1!important}
+}
+@media(max-width:560px){
+  .kpis,.rates,.ftk3,.ftk6,.dck{grid-template-columns:1fr!important}
+  .kpis>.kpi,.rates>.rate,.ftkc{border-left:0!important}
+  .kpis>.kpi+.kpi,.rates>.rate+.rate,.ftkc+.ftkc{border-top:1px solid #eceef1!important}
+}
+/* 미니 차트 아래 기간 표시(아파트) — 차트 바로 밑, 세부 수치는 한 줄 아래 */
+.kpis>.kpi>.meta,.kpis>.kpi>.axis{grid-row:5;grid-column:2;display:flex;justify-content:space-between;margin-top:2px!important;font-size:10.5px!important;color:#9aa0aa!important}
+.kpis>.kpi:has(>.meta,>.axis):not(:has(.stack)) .split{grid-row:6!important}
+/* 시공사: 범례를 한 줄씩 세워 옆 '순위 변동' 목록과 같은 높이로 */
+.kpis:has(.movers) .legend{display:flex!important;flex-direction:column;gap:0!important;margin-top:8px!important}
+.kpis:has(.movers) .legend>span{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #f0f1f3;font-size:12px;color:#5b616c}
+.kpis:has(.movers) .movers>*{line-height:1.6}
+/* 출처는 (i) 안으로 — 맨 아래 출처 줄은 숨김(내용은 남김), 제목 줄 오른쪽 '기준 시점 · 기관명 (i)' */
+.kpis>.kpi.ak-done>.src,.rates>.rate.ak-done>.src,.ftkc.ak-done>.src{display:none!important}
+.ak-r{display:inline-flex!important;align-items:center;gap:0 4px;font-size:11px!important;color:#9aa0aa!important;white-space:nowrap;margin-left:auto}
+.ak-r .ak-ag{color:#9aa0aa}
+.kpis>.kpi>.name .seg{margin-left:8px}
+.ak-i,.ak-r .ftq{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:14px!important;height:14px!important;margin:0 0 0 4px!important;padding:0!important;border:1px solid #9aa0aa!important;border-radius:50%;background:#fff!important;color:#5b616c!important;font:600 9px/1 Georgia,"Times New Roman",serif!important;font-style:normal!important;cursor:pointer}
+.ak-i:hover,.ak-r .ftq:hover{border-color:#0f1216!important;color:#0f1216!important}
+.ak-pop{position:absolute;z-index:9999;width:320px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #c9ced6;border-radius:3px;box-shadow:0 6px 18px rgba(15,18,22,.12);padding:10px 12px;font:12px/1.6 Pretendard,system-ui,sans-serif;color:#3a4049}
+.ak-pop .ak-h{font-weight:600;color:#0f1216;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #eceef1}.ak-pop .ak-h span{font-weight:400;color:#9aa0aa;font-size:11px;margin-left:4px}
+.ak-pop .ak-l,.ak-srcin .ak-l{font-size:11.5px;word-break:keep-all}
+.ak-srcin{margin-top:8px;padding-top:8px;border-top:1px solid rgba(127,127,127,.25)}.ak-srcin .ak-h{font-weight:600;font-size:11.5px;margin-bottom:2px}
+.ak-pop .ak-g{color:#9aa0aa;margin-top:4px}
+/* 아파트: 차트 아래 기간 표시는 차트 바로 밑(4행), 비중 막대와 겹치지 않게 */
+.kpis>.kpi:has(>.axis) .sparkbox{grid-row:3!important}
+.kpis>.kpi>.axis{grid-row:4!important;align-self:start}
+.kpis>.kpi:has(>.axis):has(.stack) .split{grid-row:7!important}
+.kpis>.kpi .legend{gap:2px 8px!important;font-size:10.5px!important;letter-spacing:-.1px}
+</style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
+   카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
+(function(){
+  if(window.argusSrc) return;
+  var AG=[[/국토교통부 건축HUB|건축HUB/,"건축HUB"],[/JLL/,"JLL"],[/RSquare/,"RSquare"],[/젠스타메이트/,"젠스타메이트"],[/C&W/,"C&W"],[/한국전력/,"한국전력"],
+    [/한국관광공사/,"한국관광공사"],[/한국관광 데이터랩/,"한국관광공사"],[/야놀자리서치/,"야놀자리서치"],[/문체부/,"문체부"],[/대한건설협회/,"대한건설협회"],
+    [/신용평가/,"신용평가 3사"],[/한국은행|ECOS/,"한국은행 ECOS"],[/청약홈/,"청약홈"],[/국토교통부/,"국토교통부"]];
+  var ROWS=".kpis>.kpi,.rates>.rate,.ftk3>.ftkc,.ftk6>.ftkc,.dck>.ftkc";
+  function agOf(t){var b=null,bi=1e9;AG.forEach(function(a){var m=t.match(a[0]);if(m&&m.index<bi){bi=m.index;b=a[1];}});return b;}
+  function srcText(c){var s=c&&c.querySelector(":scope>.src");return s?s.textContent.replace(/^\s*출처\s*[:：]\s*/,"").replace(/\s+/g," ").trim():"";}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x];});}
+  function lines(t){return t.split(/\s+·\s+/).filter(Boolean).map(function(x){return '<div class="ak-l">'+esc(x)+'</div>';}).join("");}
+  /* 구 호텔2 · 구 데이터센터2 의 원래 (i) 설명 창 아래에 붙일 출처 */
+  window.argusSrc=function(q){var c=q.closest&&q.closest(".ftkc"),t=srcText(c);return t?'<div class="ak-srcin"><div class="ak-h">출처 · 기준</div>'+lines(t)+'</div>':"";};
+  function one(c){
+    var h=c.querySelector(":scope>.name,:scope>.t"); if(!h||h.dataset.ak) return; h.dataset.ak="1";
+    var s=c.querySelector(":scope>.src"), t=srcText(c); if(!t) return;
+    var ag=(s.dataset.ag)||agOf(t), ftq=h.querySelector(".ftq");
+    var sp=h.querySelector(":scope>span:not(.ak-r)");
+    if(!sp){ sp=document.createElement("span"); var seg=h.querySelector(".seg"); h.insertBefore(sp, seg||ftq||null); }
+    sp.classList.add("ak-r");
+    var cur=sp.textContent.replace(/\s+/g," ").trim();
+    if(cur) c.dataset.akPer=cur;
+    if(ag&&cur.indexOf(ag)<0) sp.insertAdjacentHTML("beforeend",(cur?" · ":"")+'<span class="ak-ag">'+esc(ag)+'</span>');
+    if(ftq){ if(ftq.parentNode!==sp) sp.appendChild(ftq); ftq.title="출처 · 설명"; }
+    else sp.insertAdjacentHTML("beforeend",'<button type="button" class="ak-i" aria-label="출처 · 기준 보기" title="출처 · 기준">i</button>');
+    c.classList.add("ak-done");
+  }
+  function run(){ document.querySelectorAll(ROWS).forEach(one); }
+  var pop=null;
+  function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest(".ak-i");
+    if(!b){ if(pop&&!pop.contains(e.target)) hide(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop); }
+    if(pop._b===b&&!pop.hidden){ hide(); return; }
+    var c=b.closest(ROWS.split(",").map(function(x){return x.split(">")[1];}).join(",")), ti=c.querySelector(":scope>.name b,:scope>.t b");
+    var per=(c.dataset.akPer||"");
+    pop.innerHTML='<div class="ak-h">'+esc(ti?ti.textContent:"")+' <span>출처 · 기준</span></div>'+lines(srcText(c))+(per?'<div class="ak-l ak-g">기준 시점 · '+esc(per)+'</div>':"");
+    pop.hidden=false; pop._b=b;
+    var r=b.getBoundingClientRect(), w=pop.offsetWidth, x=Math.max(8,Math.min(r.right-w,innerWidth-w-8)), y=r.bottom+6;
+    if(y+pop.offsetHeight>innerHeight-8&&r.top-pop.offsetHeight-6>8) y=r.top-pop.offsetHeight-6;
+    pop.style.left=(x+scrollX)+"px"; pop.style.top=(y+scrollY)+"px";
+  },true);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") hide(); });
+  addEventListener("resize",hide);
+  function start(){ run(); var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,30); }).observe(document.body,{childList:true,subtree:true}); }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+})();
+</script><meta name="ag-base" content="">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 #ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1d2733}
@@ -751,21 +893,24 @@ function renderSummary(D){
     <div class="kpi">
       <div class="name"><b>시공능력평가액 합계</b><span>상위 100개사</span></div>
       <div class="val"><span class="num">${jo(tot)}<small>조원</small></span>
-        <span class="chg flat"><span class="lb">상위 10개사</span>${pct(bands[0][1]).toFixed(1)}%</span></div>
+        <span class="chg flat">${pct(bands[0][1]).toFixed(1)}%</span><span class="cmp">상위 10개사 비중</span></div>
       <div class="stack" role="img" aria-label="순위 구간별 평가액 비중">${bands.map(b=>`<span style="width:${pct(b[1])}%;background:var(${b[2]})" title="${b[0]} ${jo(b[1])}조원 · ${pct(b[1]).toFixed(1)}%"></span>`).join("")}</div>
       <div class="legend">${bands.map(b=>`<span><i style="background:var(${b[2]})"></i>${b[0]} ${pct(b[1]).toFixed(0)}%</span>`).join("")}</div>
+      <div class="src">대한건설협회 시공능력평가 · 토목건축공사업</div>
     </div>
     <div class="kpi">
       <div class="name"><b>신용등급 보유</b><span>3사 중 1곳 이상 · 최고등급 분포</span></div>
       <div class="val"><span class="num">${rated.length}<small>/ 100개사</small></span>
-        <span class="chg flat"><span class="lb">회사채 등급</span>${nBond}<span class="lb r">개사</span></span></div>
+        <span class="chg flat">${nBond}개사</span><span class="cmp">회사채 등급 보유</span></div>
       <div class="stack" role="img" aria-label="최고등급 분포">${bkDef.filter(b=>bk[b[1]]).map(b=>`<span style="width:${bk[b[1]]/rated.length*100}%;background:var(${b[2]})" title="${b[0]} ${bk[b[1]]}개사"></span>`).join("")}</div>
       <div class="legend">${bkDef.map(b=>`<span><i style="background:var(${b[2]})"></i>${b[0]} ${bk[b[1]]}</span>`).join("")}</div>
+      <div class="src" data-ag="신용평가 3사">한국신용평가 · 한국기업평가 · 나이스신용평가 · 3사 중 최고등급(회사채 → ICR → CP)</div>
     </div>
     <div class="kpi">
       <div class="name"><b>전년 대비 순위 변동</b><span>${D.year-1}년 → ${D.year}년</span></div>
       <div class="mvsum"><span class="chg up">▲ 상승 <b>${up.length}</b>개사</span><span class="chg down">▼ 하락 <b>${dn.length}</b>개사</span><span class="chg flat">– 유지 <b>${fl.length}</b>개사</span></div>
       <div class="movers">${topUp.map((r,i)=>mvRow(`상승 ${i+1}위`,r,"up")).join("")}${topDn.map((r,i)=>mvRow(`하락 ${i+1}위`,r,"down")).join("")}</div>
+      <div class="src">대한건설협회 시공능력평가 순위 · 건설업 등록번호 기준</div>
     </div>`;
   const first=R.find(r=>r.rank===1), last=R.reduce((a,b)=>a.rank>b.rank?a:b);
   const neg=R.filter(r=>all(r).some(x=>/부정|하향/.test(x.outlook||""))).length;
