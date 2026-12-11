@@ -313,8 +313,11 @@ body{min-width:1200px}
 .rail a{text-decoration:none}
 .ag-user{margin-left:12px}
 /* ── 공통 틀 (화이트·그레이 · 넓은 사이드바 · 각진 모서리 · 밑줄 탭) ── */
+/* 숫자: Pretendard Medium(500) 한 굵기로 고정 — 굵게 지정된 곳도 두껍지 않게, 자릿수는 고정폭(tnum) */
+@font-face{font-family:'ArgusNum';font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2) format('woff2')}
+html{font-feature-settings:'tnum' 1}
 :root{--top:#ffffff;--top2:#f4f5f7;--rail:#f4f5f7;--bg:#f2f3f5;--panel:#ffffff;--line:#dcdfe4;--line2:#eceef1;
-  --tx:#0f1216;--tx2:#5b616c;--tx3:#9aa0aa;--ac:#111418;--ac-bg:#f0f1f3;--ac2:#111418;--mono:'IBM Plex Mono',ui-monospace,monospace;--sbw:208px}
+  --tx:#0f1216;--tx2:#5b616c;--tx3:#9aa0aa;--ac:#111418;--ac-bg:#f0f1f3;--ac2:#111418;--mono:'ArgusNum',ui-monospace,monospace;--sbw:208px}
 body{background:var(--bg)}
 /* 상단 바: 흰색, 왼쪽 로고 칸은 사이드바와 같은 폭·색 */
 .top{background:#fff;color:var(--tx2);border-bottom:1px solid var(--line);padding:0 16px 0 0;gap:12px}
