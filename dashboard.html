@@ -431,6 +431,7 @@ function view(state,p,msg){
 function chip(p){
   const host=document.querySelector('[data-ag-user]')||document.querySelector('.topnav .navr')||document.querySelector('.topnav .wrap')||document.querySelector('header');
   if(!host||document.querySelector('.ag-user'))return;
+  try{if(window.self!==window.top)return;}catch(e){return;}  /* 대시보드 탭 안(iframe)에서는 상단 바에 이미 있으므로 다시 붙이지 않음 */
   const base=document.querySelector('meta[name=ag-base]');const b=base?base.content:'';
   host.insertAdjacentHTML('beforeend',`<div class="ag-user">${av(p)}<span>${esc(p.name||p.email)}</span>${p.role==='admin'?`<a href="${b}admin.html">회원 관리</a>`:''}<button id="ag-pw">비밀번호 변경</button><button id="ag-logout">로그아웃</button></div>`);
   document.getElementById('ag-pw').onclick=async()=>{const a=prompt('새 비밀번호 (8자 이상)');if(!a)return;if(a.length<8){alert('8자 이상으로 정해 주세요.');return}if(prompt('새 비밀번호를 한 번 더 입력하세요')!==a){alert('두 번 입력한 비밀번호가 다릅니다.');return}
@@ -485,7 +486,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="1cd3d885",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+<script>(function(){var V="2639cf1e",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
 function go(k){if(k==="dc2")k="dc";if(k==="hotel2")k="hotel";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;

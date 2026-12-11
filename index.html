@@ -383,6 +383,7 @@ function view(state,p,msg){
 function chip(p){
   const host=document.querySelector('[data-ag-user]')||document.querySelector('.topnav .navr')||document.querySelector('.topnav .wrap')||document.querySelector('header');
   if(!host||document.querySelector('.ag-user'))return;
+  try{if(window.self!==window.top)return;}catch(e){return;}  /* 대시보드 탭 안(iframe)에서는 상단 바에 이미 있으므로 다시 붙이지 않음 */
   const base=document.querySelector('meta[name=ag-base]');const b=base?base.content:'';
   host.insertAdjacentHTML('beforeend',`<div class="ag-user">${av(p)}<span>${esc(p.name||p.email)}</span>${p.role==='admin'?`<a href="${b}admin.html">회원 관리</a>`:''}<button id="ag-pw">비밀번호 변경</button><button id="ag-logout">로그아웃</button></div>`);
   document.getElementById('ag-pw').onclick=async()=>{const a=prompt('새 비밀번호 (8자 이상)');if(!a)return;if(a.length<8){alert('8자 이상으로 정해 주세요.');return}if(prompt('새 비밀번호를 한 번 더 입력하세요')!==a){alert('두 번 입력한 비밀번호가 다릅니다.');return}

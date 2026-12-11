@@ -850,6 +850,7 @@ function view(state,p,msg){
 function chip(p){
   const host=document.querySelector('[data-ag-user]')||document.querySelector('.topnav .navr')||document.querySelector('.topnav .wrap')||document.querySelector('header');
   if(!host||document.querySelector('.ag-user'))return;
+  try{if(window.self!==window.top)return;}catch(e){return;}  /* 대시보드 탭 안(iframe)에서는 상단 바에 이미 있으므로 다시 붙이지 않음 */
   const base=document.querySelector('meta[name=ag-base]');const b=base?base.content:'';
   host.insertAdjacentHTML('beforeend',`<div class="ag-user">${av(p)}<span>${esc(p.name||p.email)}</span>${p.role==='admin'?`<a href="${b}admin.html">회원 관리</a>`:''}<button id="ag-pw">비밀번호 변경</button><button id="ag-logout">로그아웃</button></div>`);
   document.getElementById('ag-pw').onclick=async()=>{const a=prompt('새 비밀번호 (8자 이상)');if(!a)return;if(a.length<8){alert('8자 이상으로 정해 주세요.');return}if(prompt('새 비밀번호를 한 번 더 입력하세요')!==a){alert('두 번 입력한 비밀번호가 다릅니다.');return}
@@ -1730,7 +1731,7 @@ function renderSup(animate){
   const box=$("#sup-chart");
   if(!SUP){ box.innerHTML='<div class="placeholder">입주 · 수요 자료를 불러오지 못했습니다. 다음 수집 때 다시 표시됩니다.</div>'; $("#sup-stats").innerHTML=""; return; }
   const R=supRows(), W=Math.max(320,box.clientWidth), narrow=W<640, H=narrow?270:350;
-  const L=narrow?34:46, Rp=narrow?10:78, T=30, B=narrow?40:44, iw=W-L-Rp, ih=H-T-B, n=R.length, slot=iw/n;
+  const L=narrow?34:46, Rp=narrow?10:Math.max(14,Math.round(66-(W-46)/(R.length||1)/2)), T=30, B=narrow?40:44, iw=W-L-Rp, ih=H-T-B, n=R.length, slot=iw/n;
   const mx=Math.max(...R.map(r=>Math.max(r.t||0,r.d||0)),1), step=niceStep(mx*1.08), top=Math.ceil(mx*1.1/step)*step;
   const y=v=>T+ih-(v/top)*ih, bw=Math.max(8,Math.min(narrow?16:30,slot*.52)), cx=i=>L+slot*i+slot/2;
   const showCap=slot>=34, every=slot<26?2:1;
@@ -1806,13 +1807,13 @@ function renderPipe(){
   $("#pipe-note").textContent=sp.sg?`${rg} 기준 · 시 · 군 · 구 통계 미제공`:`${rg} 기준`;
   $("#pipe-foot").textContent=`국토교통부 주택건설실적통계 · 착공(월별 합계) · 인허가(연말 누계) · ${P.through.replace("-",".")}까지${part?` · '${String(ly).slice(2)}은 1~${lm}월`:""}`;
   const y0=Math.max(P.years[0],sp.y0||P.years[0]);
-  for(const [k,box] of [["start","pc-start"],["permit","pc-permit"]]){
+  const drawPipe=PH=>{ for(const [k,box] of [["start","pc-start"],["permit","pc-permit"]]){
     const all=P[k][rg]||[], i0=P.years.indexOf(y0), Y=P.years.slice(i0), V=all.slice(i0), cur=V[V.length-1], prev=(P[k+"_prev"]||{})[rg];
     const big=v=>{ const m=man(v); return m.endsWith("만")?`${m.slice(0,-1)}<small style="margin-left:1px;font-size:.8rem;color:var(--fg)">만</small>`:m; };
     $("#pv-"+k).innerHTML=`${big(cur)}<small>${part?`${ly}년 1~${lm}월`:`${ly}년`}</small>`;
     const ch=prev?Math.round((cur/prev-1)*100):null;
     $("#pd-"+k).innerHTML=ch==null?"":`전년 같은 기간 <em>${ch>0?"+":""}${ch}%</em>`;
-    const el=$("#"+box), W=Math.max(240,el.clientWidth), H=124, L=34, R=4, T=18, B=18, iw=W-L-R, ih=H-T-B, n=V.length, slot=iw/n;
+    const el=$("#"+box), W=Math.max(240,el.clientWidth), H=PH, L=34, R=4, T=18, B=18, iw=W-L-R, ih=H-T-B, n=V.length, slot=iw/n;
     const mx=Math.max(...V,1), step=niceStep(mx*1.4), top=mx*1.18, yy=v=>T+ih-(v/top)*ih, bw=Math.max(5,Math.min(16,slot*.6));
     const imax=V.indexOf(Math.max(...V.slice(0,part?n-1:n))), peakY=yy(V[imax])-5, peakNearAxis=imax<=1;
     let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(rg)} 아파트 ${k==="start"?"착공":"인허가"} 연도별 실적">`;
@@ -1833,7 +1834,11 @@ function renderPipe(){
         tip.hidden=false; const cx=(L+slot*i+slot/2)*sc, tw=tip.offsetWidth; let left=cx+12; if(left+tw>el.clientWidth) left=cx-12-tw; tip.style.left=Math.max(0,left)+"px"; tip.style.top="0px"; };
       h.addEventListener("pointerenter",e=>{ if(e.pointerType!=="touch") on(); }); h.addEventListener("pointerdown",on); });
     el.onpointerleave=e=>{ if(e.pointerType!=="touch"){ tip.hidden=true; el.querySelectorAll(".hl.on").forEach(x=>x.classList.remove("on")); } };
-  }
+  } };
+  drawPipe(124);
+  /* 옆 입주 · 수요 카드와 높이가 같아 생기는 빈칸만큼 두 차트를 키운다 */
+  const pc=$("#pipe-card"), pf=$("#pipe-foot"), lastIt=pc.querySelectorAll(".pipe-item")[1];
+  if(pc&&pf&&lastIt&&window.innerWidth>=1180){ const gap=pf.getBoundingClientRect().top-lastIt.getBoundingClientRect().bottom-12; if(gap>6) drawPipe(Math.min(124+Math.floor(gap/2),320)); }
 }
 function supNote(){
   if(!SUP) return; const K=SUP.kapt||{}, A=SUP.plan_ah||{}, pop=(sp.sg?(SUP.sgg_meta||{}).pop_latest:SUP.pop_latest)||SUP.pop_latest||"";
