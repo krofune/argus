@@ -513,6 +513,10 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .kpis>.kpi>.axis{grid-row:4!important;align-self:start}
 .kpis>.kpi:has(>.axis):has(.stack) .split{grid-row:7!important}
 .kpis>.kpi .legend{gap:2px 8px!important;font-size:10.5px!important;letter-spacing:-.1px}
+/* 데이터센터 미니 차트 마우스오버 */
+.dc-sb{position:relative;cursor:crosshair}
+.dc-sb .dc-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#3e788a;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
+.dc-sb .dc-tip{position:absolute;bottom:100%;margin-bottom:2px;white-space:nowrap;background:#0f1216;color:#fff;font-size:11px;padding:2px 6px;border-radius:2px;pointer-events:none;font-family:ArgusNum,Pretendard,sans-serif}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -544,20 +548,40 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
   function run(){ document.querySelectorAll(ROWS).forEach(one); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
-  document.addEventListener("click",function(e){
-    var b=e.target.closest&&e.target.closest(".ak-i");
-    if(!b){ if(pop&&!pop.contains(e.target)) hide(); return; }
-    e.preventDefault(); e.stopPropagation();
-    if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop); }
-    if(pop._b===b&&!pop.hidden){ hide(); return; }
-    var c=b.closest(ROWS.split(",").map(function(x){return x.split(">")[1];}).join(",")), ti=c.querySelector(":scope>.name b,:scope>.t b");
-    var per=(c.dataset.akPer||"");
+  function openFor(b){
+    if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop);
+      pop.addEventListener("mouseleave",function(ev){ if(pop._hv&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest(".ak-i"))) later(); });
+      pop.addEventListener("mouseenter",function(){ clearTimeout(tmr); }); }
+    var c=b.closest(".kpi,.rate,.ftkc"), ti=c.querySelector(":scope>.name b,:scope>.t b"), per=(c.dataset.akPer||"");
     pop.innerHTML='<div class="ak-h">'+esc(ti?ti.textContent:"")+' <span>출처 · 기준</span></div>'+lines(srcText(c))+(per?'<div class="ak-l ak-g">기준 시점 · '+esc(per)+'</div>':"");
     pop.hidden=false; pop._b=b;
     var r=b.getBoundingClientRect(), w=pop.offsetWidth, x=Math.max(8,Math.min(r.right-w,innerWidth-w-8)), y=r.bottom+6;
     if(y+pop.offsetHeight>innerHeight-8&&r.top-pop.offsetHeight-6>8) y=r.top-pop.offsetHeight-6;
     pop.style.left=(x+scrollX)+"px"; pop.style.top=(y+scrollY)+"px";
+  }
+  var tmr=null, HOV=window.matchMedia&&matchMedia("(hover:hover)").matches;
+  function later(){ clearTimeout(tmr); tmr=setTimeout(function(){ hide(); var fp=document.getElementById("ftPop"); if(fp&&fp._akhv){ fp.hidden=true; fp._akhv=false; } },220); }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest(".ak-i");
+    if(!b){ if(pop&&!pop.contains(e.target)) hide(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if(pop&&pop._b===b&&!pop.hidden&&!pop._hv){ hide(); return; }
+    openFor(b); pop._hv=false;
   },true);
+  /* 컴퓨터: 마우스만 올려도 열림 (휴대폰은 눌러서) */
+  document.addEventListener("mouseover",function(e){
+    if(!HOV||!e.target.closest) return;
+    var b=e.target.closest(".ak-i");
+    if(b){ clearTimeout(tmr); if(!(pop&&pop._b===b&&!pop.hidden)){ openFor(b); pop._hv=true; } return; }
+    var q=e.target.closest(".ak-r .ftq");
+    if(q){ clearTimeout(tmr); var fp=document.getElementById("ftPop"); if(!fp||fp.hidden){ q.click(); fp=document.getElementById("ftPop"); if(fp){ fp._akhv=true; if(!fp._akl){ fp._akl=1; fp.addEventListener("mouseenter",function(){clearTimeout(tmr);}); fp.addEventListener("mouseleave",function(){ if(fp._akhv) later(); }); } } } }
+  });
+  document.addEventListener("mouseout",function(e){
+    if(!HOV||!e.target.closest) return;
+    var b=e.target.closest(".ak-i,.ak-r .ftq"); if(!b) return;
+    var to=e.relatedTarget; if(to&&(b.contains(to)||(pop&&pop.contains(to))||(to.closest&&to.closest("#ftPop")))) return;
+    if((pop&&pop._hv&&!pop.hidden)||(document.getElementById("ftPop")||{})._akhv) later();
+  });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") hide(); });
   addEventListener("resize",hide);
   function start(){ run(); var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,30); }).observe(document.body,{childList:true,subtree:true}); }

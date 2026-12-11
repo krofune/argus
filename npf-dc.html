@@ -474,6 +474,10 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .kpis>.kpi>.axis{grid-row:4!important;align-self:start}
 .kpis>.kpi:has(>.axis):has(.stack) .split{grid-row:7!important}
 .kpis>.kpi .legend{gap:2px 8px!important;font-size:10.5px!important;letter-spacing:-.1px}
+/* 데이터센터 미니 차트 마우스오버 */
+.dc-sb{position:relative;cursor:crosshair}
+.dc-sb .dc-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#3e788a;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
+.dc-sb .dc-tip{position:absolute;bottom:100%;margin-bottom:2px;white-space:nowrap;background:#0f1216;color:#fff;font-size:11px;padding:2px 6px;border-radius:2px;pointer-events:none;font-family:ArgusNum,Pretendard,sans-serif}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -505,20 +509,40 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
   function run(){ document.querySelectorAll(ROWS).forEach(one); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
-  document.addEventListener("click",function(e){
-    var b=e.target.closest&&e.target.closest(".ak-i");
-    if(!b){ if(pop&&!pop.contains(e.target)) hide(); return; }
-    e.preventDefault(); e.stopPropagation();
-    if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop); }
-    if(pop._b===b&&!pop.hidden){ hide(); return; }
-    var c=b.closest(ROWS.split(",").map(function(x){return x.split(">")[1];}).join(",")), ti=c.querySelector(":scope>.name b,:scope>.t b");
-    var per=(c.dataset.akPer||"");
+  function openFor(b){
+    if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop);
+      pop.addEventListener("mouseleave",function(ev){ if(pop._hv&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest(".ak-i"))) later(); });
+      pop.addEventListener("mouseenter",function(){ clearTimeout(tmr); }); }
+    var c=b.closest(".kpi,.rate,.ftkc"), ti=c.querySelector(":scope>.name b,:scope>.t b"), per=(c.dataset.akPer||"");
     pop.innerHTML='<div class="ak-h">'+esc(ti?ti.textContent:"")+' <span>출처 · 기준</span></div>'+lines(srcText(c))+(per?'<div class="ak-l ak-g">기준 시점 · '+esc(per)+'</div>':"");
     pop.hidden=false; pop._b=b;
     var r=b.getBoundingClientRect(), w=pop.offsetWidth, x=Math.max(8,Math.min(r.right-w,innerWidth-w-8)), y=r.bottom+6;
     if(y+pop.offsetHeight>innerHeight-8&&r.top-pop.offsetHeight-6>8) y=r.top-pop.offsetHeight-6;
     pop.style.left=(x+scrollX)+"px"; pop.style.top=(y+scrollY)+"px";
+  }
+  var tmr=null, HOV=window.matchMedia&&matchMedia("(hover:hover)").matches;
+  function later(){ clearTimeout(tmr); tmr=setTimeout(function(){ hide(); var fp=document.getElementById("ftPop"); if(fp&&fp._akhv){ fp.hidden=true; fp._akhv=false; } },220); }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest(".ak-i");
+    if(!b){ if(pop&&!pop.contains(e.target)) hide(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if(pop&&pop._b===b&&!pop.hidden&&!pop._hv){ hide(); return; }
+    openFor(b); pop._hv=false;
   },true);
+  /* 컴퓨터: 마우스만 올려도 열림 (휴대폰은 눌러서) */
+  document.addEventListener("mouseover",function(e){
+    if(!HOV||!e.target.closest) return;
+    var b=e.target.closest(".ak-i");
+    if(b){ clearTimeout(tmr); if(!(pop&&pop._b===b&&!pop.hidden)){ openFor(b); pop._hv=true; } return; }
+    var q=e.target.closest(".ak-r .ftq");
+    if(q){ clearTimeout(tmr); var fp=document.getElementById("ftPop"); if(!fp||fp.hidden){ q.click(); fp=document.getElementById("ftPop"); if(fp){ fp._akhv=true; if(!fp._akl){ fp._akl=1; fp.addEventListener("mouseenter",function(){clearTimeout(tmr);}); fp.addEventListener("mouseleave",function(){ if(fp._akhv) later(); }); } } } }
+  });
+  document.addEventListener("mouseout",function(e){
+    if(!HOV||!e.target.closest) return;
+    var b=e.target.closest(".ak-i,.ak-r .ftq"); if(!b) return;
+    var to=e.relatedTarget; if(to&&(b.contains(to)||(pop&&pop.contains(to))||(to.closest&&to.closest("#ftPop")))) return;
+    if((pop&&pop._hv&&!pop.hidden)||(document.getElementById("ftPop")||{})._akhv) later();
+  });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") hide(); });
   addEventListener("resize",hide);
   function start(){ run(); var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,30); }).observe(document.body,{childList:true,subtree:true}); }
@@ -857,12 +881,15 @@ function renderKPI(){
   const live=R.filter(r=>r.stage==="공사 중");
   const {G}=absorbGroups(), K=D.kepco, ca=capArr(), na=K.nat, ra=na.map((v,i)=>v-ca[i]), L=na.length-1, cNow=G[G.length-1].c, cYr=mw12(ca,L-12)-mw12(ca,L-24), rNow=G[G.length-1].r;
   const dc=D.kepco.decomp, dcp=dc&&dc.a.length?dc.a.reduce((a,x)=>a+x.d,0)/dc.tot*100:null;
-  const bars=spark(G.map(g=>g.c),"#3e788a");
   /* 최근 12개월 월별 막대(최신 달만 진하게) · 공사 중 건수 월말 추이 */
   const mon=[...Array(12)].map((_,i)=>{ const d=new Date(t); d.setDate(1); d.setMonth(d.getMonth()-11+i); return d.toISOString().slice(0,7); });
-  const mbar=k=>spark(mon.map(m=>R.filter(r=>r[k]&&r[k].slice(0,7)===m).length),"#3e788a");
+  /* 마우스를 올리면 시점별 수치가 보이는 미니 차트 */
+  const hsp=(vals,lbs,u)=>`<div class="sparkbox dc-sb" data-l='${JSON.stringify(lbs).replace(/'/g,"&#39;")}' data-v='${JSON.stringify(vals)}' data-u="${u}">${spark(vals,"#3e788a")}<span class="dc-dot" hidden></span><span class="dc-tip" hidden></span></div>`;
+  const ml=mon.map(m=>`'${m.slice(2,4)}.${m.slice(5,7)}`);
+  const mbar=k=>hsp(mon.map(m=>R.filter(r=>r[k]&&r[k].slice(0,7)===m).length),ml,"건");
+  const bars=hsp(G.map(g=>Math.round(g.c*10)/10),G.map(g=>g.sub?`${g.lb}(${g.sub})`:`${g.lb}년`),"MW");
   const liveAt=d=>R.filter(r=>r.stc&&r.stc<=d&&(!r.apr||r.apr>d)).length;
-  const liveSp=spark(mon.map(m=>liveAt(m+"-31")),"#3e788a");
+  const liveSp=hsp(mon.map(m=>liveAt(m+"-31")),ml.map(x=>x+" 말"),"건");
   const ch=(a,b,cmp)=>`<span class="chg ${pctCls(a,b)}">${pctTxt(a,b)}</span><span class="cmp">${cmp}</span>`;
   const card=(name,tag,num,unit,chg,split,src,sp="",sub="")=>`<div class="kpi"><div class="name"><b>${name}</b><span>${tag}</span></div>${sub?`<div class="ksub">${sub}</div>`:""}<div class="val"><span class="num">${num}<small>${unit}</small></span>${chg}</div>${sp}${split}<div class="src">${src}</div></div>`;
   $("#kpis").innerHTML=
@@ -874,6 +901,12 @@ function renderKPI(){
   const cov=D.permits.coverage, done=Object.values(cov).reduce((s,v)=>s+v[0],0), tot=Object.values(cov).reduce((s,v)=>s+v[1],0);
   $("#sum-note").textContent=D.permits.complete?`인허가 전국 수집 완료 (${String(D.permits.updated||"").replace(/^\d{2}(\d{2})(\d{2})(\d{2})$/,"'$1.$2.$3")} 기준 집계 완료)`:`인허가는 전국 수집 진행 중(${fmt(done/tot*100,0)}%) — 아래 숫자는 수집된 지역 기준`;
 }
+
+document.addEventListener("mousemove",e=>{ document.querySelectorAll(".dc-sb").forEach(b=>{ const r=b.getBoundingClientRect(), inb=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom, dot=b.querySelector(".dc-dot"), tip=b.querySelector(".dc-tip");
+  if(!inb){ dot.hidden=tip.hidden=true; return; }
+  const v=JSON.parse(b.dataset.v), l=JSON.parse(b.dataset.l), n=v.length, W=240, H=40, p=3, i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)/r.width*W-p)/((W-2*p)/Math.max(1,n-1))))), mn=Math.min(...v), mx=Math.max(...v), rg=(mx-mn)||1, svg=b.querySelector("svg").getBoundingClientRect();
+  const px=(p+i*(W-2*p)/Math.max(1,n-1))/W*svg.width, py=(H-p-(v[i]-mn)/rg*(H-2*p))/H*svg.height;
+  dot.style.left=px+"px"; dot.style.top=py+"px"; dot.hidden=false; tip.textContent=`${l[i]} · ${fmt(v[i],b.dataset.u==="MW"?1:0)}${b.dataset.u}`; tip.hidden=false; tip.style.left=Math.min(svg.width-tip.offsetWidth,Math.max(0,px-tip.offsetWidth/2))+"px"; }); });
 
 /* ── 인허가 추이 ── */
 let pmMode="area";
