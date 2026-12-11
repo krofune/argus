@@ -520,6 +520,7 @@ html.ag-col .ag-colb{margin-left:4px}
 /* 페이지 안 탭 줄은 왼쪽 하위 메뉴로 옮김 */
 .ph>.tabs:not(.dtabs),.ttabs,.fsc-tabs{display:none!important}
 .rail a:focus{outline:none}.rail a:focus-visible{outline:2px solid #b9c7d8;outline-offset:-2px}
+.ag-sub a{display:flex!important;align-items:center}.ag-n{margin-left:auto;font-style:normal;font-size:11px;color:#a3abb6;font-family:var(--mono)}
 </style><script>window.ARGUS_SEC=[["office", "오피스"], ["logi", "물류센터"], ["hotel", "호텔"], ["dc", "데이터센터"], ["cons", "시공사 · 신용등급"], ["abs", "유동화 · 금리"], ["apt", "아파트 수급 · 분양"]];/* 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 (탭마다 화면을 따로 띄워 상태 유지) */
 (function(){
 var SEC=window.ARGUS_SEC||[];
@@ -551,23 +552,26 @@ if(dash&&SEC.length){dash.insertAdjacentHTML("beforeend",'<svg class="ch" viewBo
  sub.setAttribute("data-k","argusSub")}
 /* 페이지 안 탭 → 왼쪽 하위 메뉴 */
 var TSEL=".ph .tabs a,.ph .tabs button";
-var PSUB={"markets.html":["탐색기","발행사 비교","공실률 모니터"],"listings.html":["민관","공매","공모사업","PF사업장","전체보기"],"research.html":["뉴스","카테고리","하우스별","발간 피드","커버리지","마켓 사운딩"],"fs.html":["사업수지","재무모델링"],"legal.html":["법규 검토","건축 설계"]};
+var PSUB={"markets.html":[["시계열 조회","탐색기"],["하우스별 비교","발행사 비교"],["공실률 히트맵","공실률 모니터"]],"listings.html":["민관","공매","공모사업","PF사업장","전체보기"],"research.html":["뉴스","카테고리","하우스별","발간 피드","커버리지","마켓 사운딩"],"fs.html":["사업수지","재무모델링"],"legal.html":["법규 검토","건축 설계"]};
 var PSEL={"listings.html":".ttabs button","fs.html":".fsc-tabs button","legal.html":".fsc-tabs button"};
 function sel(u){return PSEL[u]||TSEL}
 NAV.forEach(function(a){var b=base(a.getAttribute("href")),L=PSUB[b];if(!L)return;
  a.insertAdjacentHTML("beforeend",'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/><\/svg>');
  var d=document.createElement("div");d.className="ag-sub";d.setAttribute("data-p",b);
- d.innerHTML=L.map(function(t){return '<a href="'+b+'" data-u="'+b+'" data-st="'+t+'">'+t+'<\/a>'}).join("");
+ d.innerHTML=L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a href="'+b+'" data-u="'+b+'" data-st="'+k+'">'+n+'<em class="ag-n"><\/em><\/a>'}).join("");
  a.parentNode.insertBefore(d,a.nextSibling);var k="argusSub:"+b;
  try{if(localStorage.getItem(k)==="0"){d.classList.add("cl");a.classList.add("cl")}}catch(e){}
  d.setAttribute("data-k",k)});
 function docOf(u,cb){if(u===here)return cb(document);var f=FR[u];if(!f)return;
  try{var d=f.contentDocument;if(d&&d.readyState==="complete"&&d.querySelector(sel(u)))return cb(d)}catch(e){return}
  setTimeout(function(){docOf(u,cb)},250)}
-function pickSub(u,t){docOf(u,function(d){var bt=[].filter.call(d.querySelectorAll(sel(u)),function(x){return x.textContent.trim()===t})[0];if(bt)bt.click();setTimeout(markSub,80)})}
+function lab(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("small,em,b.n"),function(z){z.remove()});return c.textContent.trim()}
+function pickSub(u,t){docOf(u,function(d){var bt=[].filter.call(d.querySelectorAll(sel(u)),function(x){return lab(x)===t})[0];if(bt)bt.click();setTimeout(markSub,80)})}
 function markSub(){[].forEach.call(rail.querySelectorAll(".ag-sub[data-p]"),function(d){var p=d.getAttribute("data-p"),cur="";
- if(S.a===p)try{var dd=p===here?document:(FR[p]&&FR[p].contentDocument);var on=dd&&[].filter.call(dd.querySelectorAll(sel(p)),function(x){return x.classList.contains("on")||x.getAttribute("aria-selected")==="true"||x.getAttribute("aria-pressed")==="true"})[0];cur=on?on.textContent.trim():""}catch(e){}
- [].forEach.call(d.querySelectorAll("a"),function(x){x.classList.toggle("on",x.getAttribute("data-st")===cur)})})}
+ if(S.a===p)try{var dd=p===here?document:(FR[p]&&FR[p].contentDocument);var on=dd&&[].filter.call(dd.querySelectorAll(sel(p)),function(x){return x.classList.contains("on")||x.getAttribute("aria-selected")==="true"||x.getAttribute("aria-pressed")==="true"})[0];cur=on?lab(on):""}catch(e){}
+ var dd2=null;try{dd2=p===here?document:(FR[p]&&FR[p].contentDocument)}catch(e){}
+ [].forEach.call(d.querySelectorAll("a"),function(x){x.classList.toggle("on",x.getAttribute("data-st")===cur);
+  if(dd2){var bt=[].filter.call(dd2.querySelectorAll(sel(p)),function(y){return lab(y)===x.getAttribute("data-st")})[0],sm=bt&&bt.querySelector("small");var em=x.querySelector(".ag-n");if(em&&sm)em.textContent=sm.textContent}})})}
 setInterval(markSub,1200);
 var sp=document.createElement("div");sp.className="ag-sp";rail.appendChild(sp);
 var me=document.createElement("div");me.className="ag-me";rail.appendChild(me);
