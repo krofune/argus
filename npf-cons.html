@@ -517,6 +517,11 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .dc-sb{position:relative;cursor:crosshair}
 .dc-sb .dc-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#3e788a;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
 .dc-sb .dc-tip{position:absolute;bottom:100%;margin-bottom:2px;white-space:nowrap;background:#0f1216;color:#fff;font-size:11px;padding:2px 6px;border-radius:2px;pointer-events:none;font-family:ArgusNum,Pretendard,sans-serif}
+/* 섹션 제목 줄 설명은 (i) 안으로 (B안) */
+.sec-head .note.ak-hid,.sec-head .status.ak-hid{display:none!important}
+.sec-head>h2{display:inline-flex;align-items:center;gap:6px}
+.sec-head .ak-si{margin:0!important}
+.sec-head .ak-prog{margin-left:auto;font-size:11.5px;color:#3e788a;white-space:nowrap;font-family:ArgusNum,Pretendard,sans-serif}
 </style><script>/* Argus 요약 카드 — 출처는 (i) 버튼 안으로, 제목 줄 오른쪽엔 '기준 시점 · 기관명'.
    카드 맨 아래 출처 줄(.src)은 화면에서만 숨기고 내용은 그대로 둔다. 다시 그려지는 카드(기간 버튼 등)도 따라 처리. */
 (function(){
@@ -545,13 +550,31 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
     else sp.insertAdjacentHTML("beforeend",'<button type="button" class="ak-i" aria-label="출처 · 기준 보기" title="출처 · 기준">i</button>');
     c.classList.add("ak-done");
   }
-  function run(){ document.querySelectorAll(ROWS).forEach(one); }
+  /* 섹션 제목 줄 오른쪽 설명(.sec-head .note) → 제목 옆 (i) 안으로. 수집 중이면 '수집 중 NN%'만 짧게 남김 */
+  function prog(t){ var m=t.match(/([\d,]+)\s*\/\s*([\d,]+)/), p=t.match(/(\d+(?:\.\d+)?)\s*%/);
+    if(!/수집|진행/.test(t)||/완료/.test(t)) return "";
+    if(m){ var a=+m[1].replace(/,/g,""), b=+m[2].replace(/,/g,""); if(b>0&&a<b) return "수집 중 "+Math.floor(a/b*100)+"%"; }
+    if(p&&+p[1]<100) return "수집 중 "+Math.floor(+p[1])+"%"; return ""; }
+  function secText(h){ return [].slice.call(h.querySelectorAll(":scope>.note,:scope>.status")).map(function(e){return e.textContent.replace(/\s+/g," ").trim()}).filter(Boolean).join(" · "); }
+  function sec(h){ var ns=h.querySelectorAll(":scope>.note,:scope>.status"), t2=h.querySelector(":scope>h2"); if(!ns.length||!t2) return;
+    var n=ns[ns.length-1], t=secText(h); [].forEach.call(ns,function(e){e.classList.add("ak-hid")});
+    if(!t2.querySelector(".ak-si")) t2.insertAdjacentHTML("beforeend",'<button type="button" class="ak-i ak-si" aria-label="설명 · 출처 보기" title="설명 · 출처">i</button>');
+    var pg=h.querySelector(":scope>.ak-prog"), pr=prog(t);
+    if(pr){ if(!pg){ pg=document.createElement("span"); pg.className="ak-prog"; n.parentNode.insertBefore(pg,n.nextSibling); } if(pg.textContent!==pr) pg.textContent=pr; }
+    else if(pg) pg.remove();
+    if(!t) t2.querySelector(".ak-si").style.visibility="hidden"; else t2.querySelector(".ak-si").style.visibility=""; }
+  function run(){ document.querySelectorAll(ROWS).forEach(one); document.querySelectorAll(".sec-head").forEach(sec); }
   var pop=null;
   function hide(){ if(pop){ pop.hidden=true; pop._b=null; } }
   function openFor(b){
     if(!pop){ pop=document.createElement("div"); pop.className="ak-pop"; pop.hidden=true; document.body.appendChild(pop);
       pop.addEventListener("mouseleave",function(ev){ if(pop._hv&&!(ev.relatedTarget&&ev.relatedTarget.closest&&ev.relatedTarget.closest(".ak-i"))) later(); });
       pop.addEventListener("mouseenter",function(){ clearTimeout(tmr); }); }
+    if(b.classList.contains("ak-si")){ var hd=b.closest(".sec-head"), h2=hd&&hd.querySelector(":scope>h2");
+      pop.innerHTML='<div class="ak-h">'+esc(h2?h2.textContent.replace(/\s*i\s*$/,""):"")+' <span>설명 · 출처</span></div>'+[].slice.call(hd.querySelectorAll(":scope>.note,:scope>.status")).map(function(e){var x=e.textContent.replace(/\s+/g," ").trim();return x?'<div class="ak-l">'+esc(x)+'</div>':""}).join("");
+      pop.hidden=false; pop._b=b; var r0=b.getBoundingClientRect(), w0=pop.offsetWidth, x0=Math.max(8,Math.min(r0.left-8,innerWidth-w0-8)), y0=r0.bottom+6;
+      if(y0+pop.offsetHeight>innerHeight-8&&r0.top-pop.offsetHeight-6>8) y0=r0.top-pop.offsetHeight-6;
+      pop.style.left=(x0+scrollX)+"px"; pop.style.top=(y0+scrollY)+"px"; return; }
     var c=b.closest(".kpi,.rate,.ftkc"), ti=c.querySelector(":scope>.name b,:scope>.t b"), per=(c.dataset.akPer||"");
     pop.innerHTML='<div class="ak-h">'+esc(ti?ti.textContent:"")+' <span>출처 · 기준</span></div>'+lines(srcText(c))+(per?'<div class="ak-l ak-g">기준 시점 · '+esc(per)+'</div>':"");
     pop.hidden=false; pop._b=b;
