@@ -538,6 +538,15 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .hgt>div>b,.hdk>div>b,.ftk4>div>b{margin-top:auto}
 .hgt>div>em,.hdk>div>em{margin-bottom:3px}
 .panel.rmap > svg,.panel.rmap .rwrap>svg{overflow:visible}
+/* 공통 말풍선 */
+.ak-tt{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #d5dae1;border-top:2px solid #14243b;box-shadow:0 8px 22px rgba(20,36,59,.14);padding:8px 10px;font:12px/1.5 Pretendard,system-ui,sans-serif;color:#1d2733;min-width:180px;max-width:300px}
+.ak-tt b{font-weight:600}.ak-tt .g{color:#8b95a3;font-weight:400}
+.ak-tt .r{display:flex;align-items:baseline;gap:6px;margin-top:3px;color:#5b6675;flex-wrap:wrap}.ak-tt .r b{margin-left:auto;color:#14243b;font-family:var(--mono,"ArgusNum",monospace)}
+.ak-tt .r span{flex-basis:100%;text-align:right;font-size:11px;color:#8b95a3;margin-top:-2px}.ak-tt .r i{width:8px;height:8px;border-radius:2px;flex:none;align-self:center}
+.ak-tt .s{margin-top:5px;padding-top:4px;border-top:1px solid #eef0f3;font-size:10.5px;color:#a3abb6}
+g.akh{cursor:default}g.akh.ak-on>rect[fill="transparent"]{fill:rgba(20,36,59,.045)!important}
+g.akh.ak-on circle,g.akh.ak-on rect:not([fill="transparent"]){filter:brightness(.88)}
+svg:has(g.akh)>:not(g.akh){pointer-events:none}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:4px!important;height:4px!important;background:transparent!important}
@@ -678,6 +687,15 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
   addEventListener("resize",hide);
   function start(){ run(); var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,30); }).observe(document.body,{childList:true,subtree:true}); }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+})();
+/* 공통 말풍선: data-ak-tip 이 붙은 그림(막대·점·줄)에 마우스를 올리면 세부정보를 보여 줌 */
+(function(){ if(window.__akTip) return; window.__akTip=1; var tt=null, cur=null;
+  function mk(){ tt=document.createElement("div"); tt.className="ak-tt"; tt.hidden=true; document.body.appendChild(tt); }
+  function pos(e){ var r=tt.getBoundingClientRect(), x=e.clientX+14, y=e.clientY+14; if(x+r.width>innerWidth-8) x=e.clientX-r.width-14; if(y+r.height>innerHeight-8) y=e.clientY-r.height-14; tt.style.left=Math.max(6,x)+"px"; tt.style.top=Math.max(6,y)+"px"; }
+  document.addEventListener("mouseover",function(e){ var g=e.target.closest&&e.target.closest("[data-ak-tip]"); if(g===cur) return; if(cur) cur.classList.remove("ak-on"); cur=g;
+    if(!g){ if(tt) tt.hidden=true; return; } if(!tt) mk(); tt.innerHTML=g.getAttribute("data-ak-tip"); tt.hidden=false; g.classList.add("ak-on"); pos(e); });
+  document.addEventListener("mousemove",function(e){ if(cur&&tt&&!tt.hidden) pos(e); });
+  document.addEventListener("scroll",function(){ if(tt) tt.hidden=true; if(cur){cur.classList.remove("ak-on");cur=null} },true);
 })();
 </script><meta name="ag-base" content="">
 <style>

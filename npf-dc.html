@@ -499,6 +499,15 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .hgt>div>b,.hdk>div>b,.ftk4>div>b{margin-top:auto}
 .hgt>div>em,.hdk>div>em{margin-bottom:3px}
 .panel.rmap > svg,.panel.rmap .rwrap>svg{overflow:visible}
+/* 공통 말풍선 */
+.ak-tt{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #d5dae1;border-top:2px solid #14243b;box-shadow:0 8px 22px rgba(20,36,59,.14);padding:8px 10px;font:12px/1.5 Pretendard,system-ui,sans-serif;color:#1d2733;min-width:180px;max-width:300px}
+.ak-tt b{font-weight:600}.ak-tt .g{color:#8b95a3;font-weight:400}
+.ak-tt .r{display:flex;align-items:baseline;gap:6px;margin-top:3px;color:#5b6675;flex-wrap:wrap}.ak-tt .r b{margin-left:auto;color:#14243b;font-family:var(--mono,"ArgusNum",monospace)}
+.ak-tt .r span{flex-basis:100%;text-align:right;font-size:11px;color:#8b95a3;margin-top:-2px}.ak-tt .r i{width:8px;height:8px;border-radius:2px;flex:none;align-self:center}
+.ak-tt .s{margin-top:5px;padding-top:4px;border-top:1px solid #eef0f3;font-size:10.5px;color:#a3abb6}
+g.akh{cursor:default}g.akh.ak-on>rect[fill="transparent"]{fill:rgba(20,36,59,.045)!important}
+g.akh.ak-on circle,g.akh.ak-on rect:not([fill="transparent"]){filter:brightness(.88)}
+svg:has(g.akh)>:not(g.akh){pointer-events:none}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:4px!important;height:4px!important;background:transparent!important}
@@ -639,6 +648,15 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
   addEventListener("resize",hide);
   function start(){ run(); var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(run,30); }).observe(document.body,{childList:true,subtree:true}); }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+})();
+/* 공통 말풍선: data-ak-tip 이 붙은 그림(막대·점·줄)에 마우스를 올리면 세부정보를 보여 줌 */
+(function(){ if(window.__akTip) return; window.__akTip=1; var tt=null, cur=null;
+  function mk(){ tt=document.createElement("div"); tt.className="ak-tt"; tt.hidden=true; document.body.appendChild(tt); }
+  function pos(e){ var r=tt.getBoundingClientRect(), x=e.clientX+14, y=e.clientY+14; if(x+r.width>innerWidth-8) x=e.clientX-r.width-14; if(y+r.height>innerHeight-8) y=e.clientY-r.height-14; tt.style.left=Math.max(6,x)+"px"; tt.style.top=Math.max(6,y)+"px"; }
+  document.addEventListener("mouseover",function(e){ var g=e.target.closest&&e.target.closest("[data-ak-tip]"); if(g===cur) return; if(cur) cur.classList.remove("ak-on"); cur=g;
+    if(!g){ if(tt) tt.hidden=true; return; } if(!tt) mk(); tt.innerHTML=g.getAttribute("data-ak-tip"); tt.hidden=false; g.classList.add("ak-on"); pos(e); });
+  document.addEventListener("mousemove",function(e){ if(cur&&tt&&!tt.hidden) pos(e); });
+  document.addEventListener("scroll",function(){ if(tt) tt.hidden=true; if(cur){cur.classList.remove("ak-on");cur=null} },true);
 })();
 </script><meta name="ag-base" content="">
 <style>
@@ -922,7 +940,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section aria-labelledby="h-dc2" id="sec-dc2">
     <div class="sec-head"><h2 id="h-dc2">허가 분석 · 시장 개요 · 지도 · 목록</h2><span class="note">허가 연도별 추이 · 단계별 현황 · 사업지 분포 · 지역별 연면적 · 연면적 상위 · 허가 구분 비중 · 전체 목록 (구 '데이터센터2')</span></div>
-    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=29f6381d" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
+    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=77ab72eb" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
   </section>
 <script>(function(){var f=document.getElementById('dc2f');function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;
 if(!d.getElementById('argus-in')){var st=d.createElement('style');st.id='argus-in';st.textContent='html,body{background:transparent!important;overflow:hidden}.wrap{padding:0!important;max-width:none!important}.wrap>header,.wrap>.foot{display:none!important}';(d.head||d.body).appendChild(st)}
@@ -1393,7 +1411,7 @@ function renderHeadroom(){
 function renderScatter(){
   const S=D.power.self, K=D.kepco, tot12=K.nat.slice(-12).reduce((a,b)=>a+b,0);
   const pts=Object.keys(S).map(sd=>({sd,lb:sd==="전남광주"?"전남광주":sd,x:S[sd],y:(K.sido[sd]||[]).slice(-12).reduce((a,b)=>a+(b||0),0)/K.hours.slice(-12).reduce((a,b)=>a+b,0)/1e3})).filter(p=>p.y>0);
-  const box=$("#sc-chart"), W=Math.max(300,Math.round(box.clientWidth||520)), H=W<520?380:380, m={l:42,r:12,t:30,b:36}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const box=$("#sc-chart"), W=Math.max(300,Math.round(box.clientWidth||520)), H=Math.max(380,Math.min(760,box._h||380)), m={l:42,r:12,t:30,b:36}, iw=W-m.l-m.r, ih=H-m.t-m.b;
   const xmax=Math.ceil(Math.max(...pts.map(p=>p.x))/50)*50, X=v=>m.l+v/xmax*iw;
   // 세로축: 값이 크게 벌어지면 가운데를 물결선으로 끊어 아래(작은 값)를 크게 보인다
   const ys=pts.map(p=>p.y).sort((a,b)=>a-b); let cut=-1; for(let i=1;i<ys.length;i++) if(ys[i]>ys[i-1]*2&&ys[i]-ys[i-1]>80&&(cut<0||ys[i]/ys[i-1]>ys[cut]/ys[cut-1])) cut=i;
@@ -1429,6 +1447,10 @@ function renderScatter(){
   const capU=[...CAP].reduce((a,sd)=>a+(K.sido[sd]||[]).slice(-12).reduce((x,y)=>x+(y||0),0),0);
   $("#sc-note").textContent=`${D.power.self_year}년 자립도 · 정보통신업 사용량(MW 환산) ${ym(K.latest)}까지 12개월 평균`;
   $("#sc-foot").textContent=`수도권이 정보통신업 전력 수요의 ${fmt(capU/tot12*100,0)}%를 차지하지만 서울(${fmt(S["서울"],0)}%) · 경기(${fmt(S["경기"],0)}%)는 쓰는 전기 대부분 또는 상당 부분을 다른 지역에서 끌어옵니다. 그래서 수도권 신규 대형 수전은 한전 공급 가능 판정과 전력계통영향평가(데이터센터 통과 기준 수도권 75점 · 비수도권 70점)가 사업의 첫 관문이고, 자립도 100%를 넘는 비수도권은 AI 데이터센터 특별법의 계통영향평가 특례 · 지역별 요금제 논의가 겨냥하는 곳입니다. 인천은 발전소가 많아 자립도는 높지만 수도권 계통 제약을 함께 받습니다. 점 하나가 시 · 도 하나이고, 위로 갈수록 정보통신업(데이터센터 포함) 전기를 많이 쓰는 곳, 오른쪽으로 갈수록 전기가 남는 곳입니다.`;
+  /* 옆 카드보다 짧아 아래가 비면 차트를 그만큼 키워 바닥선을 맞춤 */
+  requestAnimationFrame(()=>{ const card=box.closest(".card"); if(!card||!card.offsetParent) return; const foot=$("#sc-foot"), cs=getComputedStyle(card);
+    const gap=Math.floor(card.getBoundingClientRect().bottom-parseFloat(cs.paddingBottom)-foot.getBoundingClientRect().bottom-parseFloat(getComputedStyle(foot).marginBottom||0));
+    const nh=Math.max(380,Math.min(760,H+gap)); if(Math.abs(nh-H)>6&&(box._hn||0)<3){ box._hn=(box._hn||0)+1; box._h=nh; renderScatter(); } });
 }
 
 /* ── 제도 · 일정 · 기사 ── */
