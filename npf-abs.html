@@ -307,8 +307,9 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .kpis>.kpi>.meta,.kpis>.kpi>.axis{grid-row:5;grid-column:2;display:flex;justify-content:space-between;margin-top:2px!important;font-size:10.5px!important;color:#9aa0aa!important}
 .kpis>.kpi:has(>.meta,>.axis):not(:has(.stack)) .split{grid-row:6!important}
 /* 시공사: 범례를 한 줄씩 세워 옆 '순위 변동' 목록과 같은 높이로 */
-.kpis:has(.movers) .legend{display:flex!important;flex-direction:column;gap:0!important;margin-top:8px!important}
-.kpis:has(.movers) .legend>span{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #f0f1f3;font-size:12px;color:#5b616c}
+.kpis:has(.movers) .legend{display:flex!important;flex-direction:row;flex-wrap:wrap;gap:4px 14px!important;margin-top:8px!important}
+.kpis:has(.movers) .legend>span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#5b616c}
+.kpis>.kpi .movers.mv2{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:22px!important}.movers.mv2>.mvc{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;min-width:0}.movers.mv2>.mvc+.mvc{border-left:1px solid #eceef1;padding-left:18px}
 .kpis:has(.movers) .movers>*{line-height:1.6}
 /* 출처는 (i) 안으로 — 맨 아래 출처 줄은 숨김(내용은 남김), 제목 줄 오른쪽 '기준 시점 · 기관명 (i)' */
 .kpis>.kpi.ak-done>.src,.rates>.rate.ak-done>.src,.ftkc.ak-done>.src{display:none!important}
