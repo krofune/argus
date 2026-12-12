@@ -1402,7 +1402,7 @@ function renderHeadroom(){
   $("#hr-say").innerHTML=`수도권(서울 · 인천 · 경기)을 맡는 345kV 변전소 <b>${capN.length}곳</b> 중 여유가 남은 곳은 <b>${capPos.length}곳</b>${capPos.length?`(${capPos.map(n=>`${esc(n)} ${fmt(SUB[n])}MW`).join(", ")})`:""}뿐입니다. 비수도권 변전소 여유는 합계 <b>${fmt(regSum)}MW</b>로, 신규 대형 수전은 사실상 비수도권에서만 열려 있습니다.`;
   const rows=Object.entries(H.sido).map(([sd,ns])=>{ ns=uniq(ns); return {sd,v:sumOf(ns),n:ns.length,p:ns.filter(n=>(SUB[n]||0)>0).length}; }).sort((a,b)=>b.v-a.v||a.sd.localeCompare(b.sd,"ko"));
   const mx=Math.max(1,...rows.map(r=>r.v));
-  $("#hr-bars").innerHTML=rows.map(r=>`<div><span>${esc(r.sd)}</span><span class="bar"><i style="width:${(r.v/mx*100).toFixed(1)}%;background:${CAP.has(r.sd)?"var(--cap)":"var(--reg)"}"></i></span><span class="v">${fmt(r.v)}MW</span><span class="c">${r.p}/${r.n}곳</span></div>`).join("");
+  $("#hr-bars").innerHTML=rows.map(r=>`<div><span>${esc(r.sd)}</span><span class="bar"><i style="width:${(r.v/mx*100).toFixed(1)}%;background:${CAP.has(r.sd)?"#9aaec2":"#5e788e"}"></i></span><span class="v">${fmt(r.v)}MW</span><span class="c">${r.p}/${r.n}곳</span></div>`).join("");
   const top=allN.filter(n=>(SUB[n]||0)>=400).sort((a,b)=>SUB[b]-SUB[a]);
   const where=n=>Object.entries(H.sido).filter(([,ns])=>ns.includes(n)).map(([sd])=>sd).join("·");
   $("#hr-top").innerHTML=top.length?`<span>400MW 이상 남은 변전소:</span>`+top.map(n=>`<span>${esc(n)}(${esc(where(n))}) <b>${fmt(SUB[n])}</b></span>`).join(""):"";
