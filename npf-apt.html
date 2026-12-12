@@ -735,9 +735,9 @@ g.akh.ak-on circle,g.akh.ak-on rect:not([fill="transparent"]){filter:brightness(
 svg:has(g.akh)>:not(g.akh){pointer-events:none}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
-::-webkit-scrollbar{width:4px!important;height:4px!important;background:transparent!important}
+::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-track-piece{background:transparent!important;border:0!important}
-::-webkit-scrollbar-thumb{background-color:#c9cfd7!important;border-radius:4px!important;border:0!important;background-clip:padding-box!important;min-height:28px}
+::-webkit-scrollbar-thumb{background-color:#c9cfd7!important;border-radius:2px!important;border:0!important;background-clip:padding-box!important;min-height:28px}
 ::-webkit-scrollbar-thumb:hover{background-color:#9aa3ae!important}
 ::-webkit-scrollbar-thumb:active{background-color:#7f8995!important}
 ::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
@@ -1388,7 +1388,7 @@ function renderKPIs(){
     const grp={"1순위 마감":0,"순위 내 마감":0,"접수 종료":0,"미달":0}; rs.forEach(r=>grp[stKey(r.status)]=(grp[stKey(r.status)]||0)+1);
     const rate=a=>{ const s=a.reduce((x,r)=>x+(r.sup||0),0), q=a.reduce((x,r)=>x+(r.r1||0),0); return s?q/s:null; };
     const cap=rs.filter(r=>CAP.has(r.sido)), loc=rs.filter(r=>!CAP.has(r.sido));
-    const all=rate(rs), N=rs.length||1, cols={"1순위 마감":"var(--g-a1)","순위 내 마감":"var(--g-a2)","접수 종료":"var(--g-a3)","미달":"var(--g-b)"};
+    const all=rate(rs), N=rs.length||1, cols={"1순위 마감":"#1e2a38","순위 내 마감":"#5e788e","접수 종료":"#9aaec2","미달":"#c8d3df"};
     cells.push(`<div class="kpi"><div class="name"><b>최근 청약 현황</b>${kpSeg("sub",[[3,"3개월"],[6,"6개월"],[12,"12개월"]],per,"최근 청약 현황 기간")}</div>
       <div class="ksub">민영 분양 · 모집공고 ${ym(cut.slice(0,7))} 이후 · 접수 끝난 단지</div>
       <div class="val"><span class="num">${rs.length}<small>개 단지</small></span><span class="chg flat">${all==null?"–":all.toFixed(1)+" : 1"}</span><span class="cmp">1순위 평균 경쟁률</span></div>

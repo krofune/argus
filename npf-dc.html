@@ -511,9 +511,9 @@ g.akh.ak-on circle,g.akh.ak-on rect:not([fill="transparent"]){filter:brightness(
 svg:has(g.akh)>:not(g.akh){pointer-events:none}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
-::-webkit-scrollbar{width:4px!important;height:4px!important;background:transparent!important}
+::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-track-piece{background:transparent!important;border:0!important}
-::-webkit-scrollbar-thumb{background-color:#c9cfd7!important;border-radius:4px!important;border:0!important;background-clip:padding-box!important;min-height:28px}
+::-webkit-scrollbar-thumb{background-color:#c9cfd7!important;border-radius:2px!important;border:0!important;background-clip:padding-box!important;min-height:28px}
 ::-webkit-scrollbar-thumb:hover{background-color:#9aa3ae!important}
 ::-webkit-scrollbar-thumb:active{background-color:#7f8995!important}
 ::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
@@ -941,7 +941,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section aria-labelledby="h-dc2" id="sec-dc2">
     <div class="sec-head"><h2 id="h-dc2">허가 분석 · 시장 개요 · 지도 · 목록</h2><span class="note">허가 연도별 추이 · 단계별 현황 · 사업지 분포 · 지역별 연면적 · 연면적 상위 · 허가 구분 비중 · 전체 목록 (구 '데이터센터2')</span></div>
-    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=fea76a9d" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
+    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=1019fbf9" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
   </section>
 <script>(function(){var f=document.getElementById('dc2f');function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;
 if(!d.getElementById('argus-in')){var st=d.createElement('style');st.id='argus-in';st.textContent='html,body{background:transparent!important;overflow:hidden}.wrap{padding:0!important;max-width:none!important}.wrap>header,.wrap>.foot{display:none!important}';(d.head||d.body).appendChild(st)}
