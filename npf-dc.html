@@ -13,14 +13,14 @@
 /* Layout: 단일 컬럼 대시보드 — 요약 4칸 → 인허가 추이(전체 폭) → 인허가 목록(용량 칸 포함) → 정보통신업 전력사용량 → 전력 여건(자립도 × 수요) → 제도 · 일정 · 기사
    토큰은 apt-watch · daily-ratings · cons-ratings와 동일. 단계 색(허가 연파랑 · 착공 파랑 · 준공 남색: 진행될수록 짙게)과 권역 색만 추가 */
 :root{
-  --bg:#f5f6f8; --surface:#ffffff; --line:#dfe2e8; --fg:#131e29; --muted:#5d6678;
-  --accent:#3e788a; --accent-soft:#e8edf9;
-  --up:#c8302f; --down:#3e788a; --flat:#6b7383;
-  --ok:#5f7175; --warn:#c64901; --bad:#b3401f;
-  --st-p:#87c1d0; --st-s:#3e788a; --st-d:#131e29;
-  --hr0:#e5484d; --hr1:#5f7175; --cable:#117ea1; --zone:#131e29;
-  --cap:#3e788a; --reg:#131e29; --warm:#c64901; --gray:#7b8494;
-  --sf1:#c8af9e; --sf2:#f2e9e2; --sf3:#e4efe7; --sf4:#99c2a3;
+  --bg:#f5f6f8; --surface:#ffffff; --line:#dfe2e8; --fg:#1e2a38; --muted:#5d6678;
+  --accent:#5e788e; --accent-soft:#e8edf9;
+  --up:#c8302f; --down:#5e788e; --flat:#6b7383;
+  --ok:#263445; --warn:#c8102e; --bad:#b3401f;
+  --st-p:#c8d3df; --st-s:#5e788e; --st-d:#1e2a38;
+  --hr0:#e5484d; --hr1:#5e788e; --cable:#5e788e; --zone:#263445;
+  --cap:#5e788e; --reg:#263445; --warm:#c8102e; --gray:#7b8494;
+  --sf1:#c8d3df; --sf2:#edf0f4; --sf3:#edf0f4; --sf4:#c8d3df;
   --tip-shadow:rgba(27,34,48,.14);
   --land:#e8ebf0; --land2:#f2f3f6; --bd:#b9c0cc; --bd2:#d3d8e0;
   --f-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -28,26 +28,26 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: argus-light){:root:not([data-theme="light"]){
-  --bg:#131e29; --surface:#131e29; --line:#131e29; --fg:#e6e9ef; --muted:#97a0b2;
-  --accent:#87c1d0; --accent-soft:#131e29;
-  --up:#ff7a72; --down:#87c1d0; --flat:#8b93a3;
-  --ok:#99c2a3; --warn:#c64901; --bad:#c8af9e;
-  --st-p:#3e788a; --st-s:#87c1d0; --st-d:#e1eef2;
-  --hr0:#ff6b78; --hr1:#99c2a3; --cable:#87c1d0; --zone:#117ea1;
-  --cap:#87c1d0; --reg:#117ea1; --warm:#c64901; --gray:#8b93a3;
-  --sf1:#c64901; --sf2:#c64901; --sf3:#131e29; --sf4:#131e29;
-  --land:#131e29; --land2:#131e29; --bd:#4a5468; --bd2:#343d4e;
+  --bg:#1e2a38; --surface:#1e2a38; --line:#1e2a38; --fg:#e6e9ef; --muted:#97a0b2;
+  --accent:#c8d3df; --accent-soft:#1e2a38;
+  --up:#ff7a72; --down:#c8d3df; --flat:#8b93a3;
+  --ok:#9aaec2; --warn:#c8102e; --bad:#9aaec2;
+  --st-p:#5e788e; --st-s:#9aaec2; --st-d:#c8d3df;
+  --hr0:#ff6b78; --hr1:#9aaec2; --cable:#9aaec2; --zone:#5e788e;
+  --cap:#9aaec2; --reg:#5e788e; --warm:#c8102e; --gray:#8b93a3;
+  --sf1:#1e2a38; --sf2:#1e2a38; --sf3:#1e2a38; --sf4:#263445;
+  --land:#1e2a38; --land2:#1e2a38; --bd:#4a5468; --bd2:#343d4e;
   --tip-shadow:rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#131e29; --surface:#131e29; --line:#131e29; --fg:#e6e9ef; --muted:#97a0b2;
-  --accent:#87c1d0; --accent-soft:#131e29;
-  --up:#ff7a72; --down:#87c1d0; --flat:#8b93a3;
-  --ok:#99c2a3; --warn:#c64901; --bad:#c8af9e;
-  --st-p:#3e788a; --st-s:#87c1d0; --st-d:#e1eef2;
-  --hr0:#ff6b78; --hr1:#99c2a3; --cable:#87c1d0; --zone:#117ea1;
-  --cap:#87c1d0; --reg:#117ea1; --warm:#c64901; --gray:#8b93a3;
-  --sf1:#c64901; --sf2:#c64901; --sf3:#131e29; --sf4:#131e29;
-  --land:#131e29; --land2:#131e29; --bd:#4a5468; --bd2:#343d4e;
+  --bg:#1e2a38; --surface:#1e2a38; --line:#1e2a38; --fg:#e6e9ef; --muted:#97a0b2;
+  --accent:#c8d3df; --accent-soft:#1e2a38;
+  --up:#ff7a72; --down:#c8d3df; --flat:#8b93a3;
+  --ok:#9aaec2; --warn:#c8102e; --bad:#9aaec2;
+  --st-p:#5e788e; --st-s:#9aaec2; --st-d:#c8d3df;
+  --hr0:#ff6b78; --hr1:#9aaec2; --cable:#9aaec2; --zone:#5e788e;
+  --cap:#9aaec2; --reg:#5e788e; --warm:#c8102e; --gray:#8b93a3;
+  --sf1:#1e2a38; --sf2:#1e2a38; --sf3:#1e2a38; --sf4:#263445;
+  --land:#1e2a38; --land2:#1e2a38; --bd:#4a5468; --bd2:#343d4e;
   --tip-shadow:rgba(0,0,0,.5); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -345,7 +345,7 @@ footer .ct{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style id="argus-skin">
-:root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#131e29;--muted:#5b6675;--accent:#3e788a;--accent-soft:#e8f0fa;
+:root,:root[data-theme]{--bg:#eef1f5;--surface:#ffffff;--line:#dbe0e7;--fg:#1e2a38;--muted:#5b6675;--accent:#5e788e;--accent-soft:#e8f0fa;
  --f-mono:Pretendard,system-ui,sans-serif;color-scheme:light}
 html,body{background:var(--bg)}
 body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -357,7 +357,7 @@ body{font-family:Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nu
 html{font-feature-settings:'tnum' 1}
 :root,:root[data-theme],:root:not([data-theme="light"]){
   --bg:#f2f3f5;--surface:#ffffff;--line:#dcdfe4;--fg:#0f1216;--muted:#5b616c;--accent:#111418;--accent-soft:#f0f1f3;
-  --st-p:#87c1d0;--st-s:#3e788a;--st-d:#131e29;--cap:#3e788a;--reg:#117ea1;--warm:#c64901;--gray:#a9b6b8;
+  --st-p:#9aaec2;--st-s:#5e788e;--st-d:#1e2a38;--cap:#5e788e;--reg:#263445;--warm:#c8102e;--gray:#a9b6b8;
   --f-sans:Pretendard,system-ui,sans-serif;--f-mono:"ArgusNum",ui-monospace,monospace;color-scheme:light}
 body{background:var(--bg)!important;color:var(--fg);font-size:13px}
 .wrap{max-width:none!important;padding:14px 18px 28px!important;gap:14px!important}
@@ -381,7 +381,7 @@ td.num,th.num,.num{font-family:var(--f-mono)}
 .pf{color:var(--fg)!important}
 td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:2px;margin-right:8px!important}
 .kd,.tag{margin-right:6px}
-.ftkc .p{margin-top:6px}.ftkc .p.up{color:#3e788a!important}.ftkc .p.dn{color:#c8302f!important}
+.ftkc .p{margin-top:6px}.ftkc .p.up{color:#5e788e!important}.ftkc .p.dn{color:#c8302f!important}
 /* Argus 요약 카드 통일 — B 가로 압축형
    제목·기준 시점 / (보조 설명) / 큰 숫자 + 증감 | 미니 차트 / 세부 수치 / 출처
    같은 줄 카드는 subgrid 로 줄 위치·높이를 맞춘다. 내용은 그대로 두고 배치만 바꾼다. */
@@ -416,7 +416,7 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .kpis>.kpi .val .chg,.rates>.rate .val .chg,.ftkc .pc .chg{font-family:ArgusNum,Pretendard,sans-serif!important;font-size:12px!important;font-weight:500!important;margin:4px 5px 0 0!important;white-space:nowrap;background:none!important;padding:0!important;border:0!important}
 .kpis>.kpi .val .cmp,.rates>.rate .val .cmp,.ftkc .pc .cmp{font-size:11.5px;color:#9aa0aa;margin:4px 12px 0 0;white-space:nowrap}
 .kpis .chg.up,.rates .chg.up,.ftkc .chg.up,.minis .chg.up{color:#c8302f!important}
-.kpis .chg.down,.rates .chg.down,.ftkc .chg.down,.minis .chg.down{color:#3e788a!important}
+.kpis .chg.down,.rates .chg.down,.ftkc .chg.down,.minis .chg.down{color:#5e788e!important}
 .kpis .chg.flat,.rates .chg.flat,.ftkc .chg.flat{color:#5b616c!important}
 .minis .cmp{font-size:11px;color:#9aa0aa;margin-left:4px;white-space:nowrap}
 .kpis>.kpi .val .lb{display:none}
@@ -476,13 +476,13 @@ td.rep a{color:var(--fg)!important;text-decoration:underline;text-decoration-col
 .kpis>.kpi .legend{gap:2px 8px!important;font-size:10.5px!important;letter-spacing:-.1px}
 /* 데이터센터 미니 차트 마우스오버 */
 .dc-sb{position:relative;cursor:crosshair}
-.dc-sb .dc-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#3e788a;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
+.dc-sb .dc-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#5e788e;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
 .dc-sb .dc-tip{position:absolute;bottom:100%;margin-bottom:2px;white-space:nowrap;background:#0f1216;color:#fff;font-size:11px;padding:2px 6px;border-radius:2px;pointer-events:none;font-family:ArgusNum,Pretendard,sans-serif}
 /* 섹션 제목 줄 설명은 (i) 안으로 (B안) */
 .sec-head .note.ak-hid,.sec-head .status.ak-hid{display:none!important}
 .sec-head>h2{display:inline-flex;align-items:center;gap:6px}
 .sec-head .ak-si{margin:0!important}
-.sec-head .ak-prog{margin-left:auto;font-size:11.5px;color:#3e788a;white-space:nowrap;font-family:ArgusNum,Pretendard,sans-serif}
+.sec-head .ak-prog{margin-left:auto;font-size:11.5px;color:#5e788e;white-space:nowrap;font-family:ArgusNum,Pretendard,sans-serif}
 /* 페이지 머리말 한 줄 + 시장 코멘트 (A안) */
 header.ak-hd{display:flex!important;align-items:baseline!important;justify-content:space-between;gap:12px;padding-bottom:10px!important;margin-bottom:6px!important;border-bottom:1px solid #dcdfe4}
 header.ak-hd>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
@@ -500,9 +500,9 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 .hgt>div>em,.hdk>div>em{margin-bottom:3px}
 .panel.rmap > svg,.panel.rmap .rwrap>svg{overflow:visible}
 /* 공통 말풍선 */
-.ak-tt{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #d5dae1;border-top:2px solid #14243b;box-shadow:0 8px 22px rgba(20,36,59,.14);padding:8px 10px;font:12px/1.5 Pretendard,system-ui,sans-serif;color:#1d2733;min-width:180px;max-width:300px}
+.ak-tt{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #d5dae1;border-top:2px solid #1e2a38;box-shadow:0 8px 22px rgba(20,36,59,.14);padding:8px 10px;font:12px/1.5 Pretendard,system-ui,sans-serif;color:#1e2a38;min-width:180px;max-width:300px}
 .ak-tt b{font-weight:600}.ak-tt .g{color:#8b95a3;font-weight:400}
-.ak-tt .r{display:flex;align-items:baseline;gap:6px;margin-top:3px;color:#5b6675;flex-wrap:wrap}.ak-tt .r b{margin-left:auto;color:#14243b;font-family:var(--mono,"ArgusNum",monospace)}
+.ak-tt .r{display:flex;align-items:baseline;gap:6px;margin-top:3px;color:#5b6675;flex-wrap:wrap}.ak-tt .r b{margin-left:auto;color:#1e2a38;font-family:var(--mono,"ArgusNum",monospace)}
 .ak-tt .r span{flex-basis:100%;text-align:right;font-size:11px;color:#8b95a3;margin-top:-2px}.ak-tt .r i{width:8px;height:8px;border-radius:2px;flex:none;align-self:center}
 .ak-tt .s{margin-top:5px;padding-top:4px;border-top:1px solid #eef0f3;font-size:10.5px;color:#a3abb6}
 g.akh{cursor:default}g.akh.ak-on>rect[fill="transparent"]{fill:rgba(20,36,59,.045)!important}
@@ -940,7 +940,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section aria-labelledby="h-dc2" id="sec-dc2">
     <div class="sec-head"><h2 id="h-dc2">허가 분석 · 시장 개요 · 지도 · 목록</h2><span class="note">허가 연도별 추이 · 단계별 현황 · 사업지 분포 · 지역별 연면적 · 연면적 상위 · 허가 구분 비중 · 전체 목록 (구 '데이터센터2')</span></div>
-    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=77ab72eb" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
+    <iframe id="dc2f" title="데이터센터 허가 분석" src="npf-dc2.html?v=720730db" style="width:100%;border:0;display:block;min-height:600px;background:transparent" scrolling="no"></iframe>
   </section>
 <script>(function(){var f=document.getElementById('dc2f');function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;
 if(!d.getElementById('argus-in')){var st=d.createElement('style');st.id='argus-in';st.textContent='html,body{background:transparent!important;overflow:hidden}.wrap{padding:0!important;max-width:none!important}.wrap>header,.wrap>.foot{display:none!important}';(d.head||d.body).appendChild(st)}
@@ -998,7 +998,7 @@ function renderKPI(){
   /* 최근 12개월 월별 막대(최신 달만 진하게) · 공사 중 건수 월말 추이 */
   const mon=[...Array(12)].map((_,i)=>{ const d=new Date(t); d.setDate(1); d.setMonth(d.getMonth()-11+i); return d.toISOString().slice(0,7); });
   /* 마우스를 올리면 시점별 수치가 보이는 미니 차트 */
-  const hsp=(vals,lbs,u)=>`<div class="sparkbox dc-sb" data-l='${JSON.stringify(lbs).replace(/'/g,"&#39;")}' data-v='${JSON.stringify(vals)}' data-u="${u}">${spark(vals,"#3e788a")}<span class="dc-dot" hidden></span><span class="dc-tip" hidden></span></div>`;
+  const hsp=(vals,lbs,u)=>`<div class="sparkbox dc-sb" data-l='${JSON.stringify(lbs).replace(/'/g,"&#39;")}' data-v='${JSON.stringify(vals)}' data-u="${u}">${spark(vals,"#5e788e")}<span class="dc-dot" hidden></span><span class="dc-tip" hidden></span></div>`;
   const ml=mon.map(m=>`'${m.slice(2,4)}.${m.slice(5,7)}`);
   const mbar=k=>hsp(mon.map(m=>R.filter(r=>r[k]&&r[k].slice(0,7)===m).length),ml,"건");
   const bars=hsp(G.map(g=>Math.round(g.c*10)/10),G.map(g=>g.sub?`${g.lb}(${g.sub})`:`${g.lb}년`),"MW");
