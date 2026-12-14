@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=1280"><script>(function(){function f(){var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content",screen.width>=1280?"width=device-width, initial-scale=1":"width=1280")}f();addEventListener("orientationchange",function(){setTimeout(f,200)})})()</script><style>html{overflow-x:hidden}</style><title>Argus Research · 시장지표</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=1600"><script>(function(){function f(){var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content",screen.width>=1600?"width=device-width, initial-scale=1":"width=1600")}f();addEventListener("orientationchange",function(){setTimeout(f,200)})})()</script><style>html{overflow-x:hidden}</style><title>Argus Research · 시장지표</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
@@ -306,7 +306,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:12px}
 table.mt th{background:#f6f8fa;color:var(--tx3);font-weight:500;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11px}
 table.mt td{padding:6px 10px;border-bottom:1px solid var(--line2,#eef1f5);white-space:nowrap}
 table.mt .r{text-align:right}.na{color:#c0c7d1}.up{color:#b23b3b}.dn{color:#5e788e}
-table.mt td.df{white-space:normal;color:var(--tx2);font-size:11px;max-width:320px}.src{color:var(--tx3);font-size:10.5px}
+table.mt td.df{white-space:normal;color:var(--tx2);font-size:11px;width:230px;max-width:230px}.src{color:var(--tx3);font-size:10.5px}
 table.mt td.hi{color:#b23b3b}table.mt td.lo{color:#5e788e}table.mt tr.rg td{color:var(--tx3);background:#fafbfc}
 /* 탐색기 */
 .ex.tc{grid-template-columns:1fr}.ex.tc .tree{display:none}.ph2 .sbt{margin-right:4px}
@@ -363,6 +363,21 @@ table.mt .ut{margin-left:6px;font-size:10px;color:var(--tx3);border:1px solid va
 /* 좁은 화면: 머리줄 버튼을 촘촘하게 */
 @media (max-width:1560px){.ph2 .seg button{padding:0 7px;font-size:11.5px}.ph2{gap:6px}.zh{font-size:10.5px}}
 @media (max-width:1280px){.ph2 .vsep{display:none}.zh{display:none}.ex{grid-template-columns:240px 1fr}}
+
+/* 탐색기 범례: 색 고르기 · 선/막대 */
+.lgx .lgi{gap:2px}.lgx .cpk{position:relative;display:inline-flex;align-items:center;cursor:pointer;margin-right:4px}
+.lgx .cpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.lgx .cpk i{width:14px!important;height:10px!important;border-radius:2px!important;margin:0!important;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lgx .kd{display:inline-flex;margin-left:6px;border:1px solid #dfe2e8;border-radius:3px;overflow:hidden}
+.lgx .kd button{border:0;background:#fff;font:inherit;font-size:10.5px;color:#8b93a3;padding:0 6px;line-height:16px;cursor:pointer}
+.lgx .kd button+button{border-left:1px solid #dfe2e8}.lgx .kd button.on{background:#eef1f5;color:#1e2a38;font-weight:600}
+.lgx .lgr{border:1px solid #dfe2e8;background:#fff;border-radius:3px;font:inherit;font-size:10.5px;color:#5b616c;padding:0 8px;line-height:18px;cursor:pointer}
+
+/* 정의 · 출처: 한 줄로 줄이고 더보기 */
+table.mt td.df .dfw{display:flex;align-items:baseline;gap:6px;min-width:0}
+table.mt td.df .dft{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.mt td.df.op .dft{white-space:normal;overflow:visible}
+table.mt td.df .dfm{flex:none;border:0;background:none;padding:0;font:inherit;font-size:10.5px;color:#5e788e;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -950,7 +965,7 @@ function chart(W,H,ser,o={}){
     visW=s=>{const g=Z0?gapOf(s.pts):0;return Z0?s.pts.filter(p=>p.t>=lo-g&&p.t<=hi+g):vis(s)};
   const all=ser.flatMap(vis);if(!all.length)return `<div class="empty">표시할 값이 없습니다.</div>`;
   let t0=Z0?Z0[0]:o.t0??Math.min(...all.map(p=>p.t)),t1=Z0?Z0[1]:Math.max(...all.map(p=>p.t));if(t1-t0<.5){t0-=.25;t1+=.25}
-  const ext=ax=>{const v=ser.filter(s=>(s.ax||0)===ax).flatMap(vis).map(p=>p.y);if(!v.length)return null;let mn=Math.min(...v),mx=Math.max(...v);const pad=(mx-mn)*.06||Math.abs(mx)*.1||1;mn=Z[ax]&&mn>=0?0:mn-pad;mx+=pad;return [mn,mx]};
+  const ext=ax=>{const v=ser.filter(s=>(s.ax||0)===ax).flatMap(vis).map(p=>p.y);if(!v.length)return null;let mn=Math.min(...v),mx=Math.max(...v);const pad=(mx-mn)*.06||Math.abs(mx)*.1||1;const hb=ser.some(s=>(s.ax||0)===ax&&s.kind==='bar');mn=(Z[ax]||hb)&&mn>=0?0:mn-pad;mx=hb&&mx<=0?0:mx+pad;return [mn,mx]};
   const e0=ext(0)||ext(1),e1=dual?ext(1):null;let st0=nice((e0[1]-e0[0])/10),a0=Math.floor(e0[0]/st0)*st0;const n=Math.max(2,Math.ceil((e0[1]-a0)/st0-1e-9));
   const AX=[[a0,a0+st0*n]];if(e1){let s1=nice((e1[1]-e1[0])/n),a1=Math.floor(e1[0]/s1)*s1;for(let k=0;k<20&&a1+s1*n<e1[1]-1e-9;k++){s1=nice(s1*1.001);a1=Math.floor(e1[0]/s1)*s1}AX[1]=[a1,a1+s1*n]}
   const fx=v=>f1(+v.toPrecision(10)),tw=ax=>Math.max(...Array.from({length:n+1},(_,i)=>fx(AX[ax][0]+(AX[ax][1]-AX[ax][0])*i/n).length))*6.4+14;
@@ -969,9 +984,15 @@ function chart(W,H,ser,o={}){
   if(o.band){const by={};ser.forEach(s=>s.pts.forEach(p=>{if(p.t<t0)return;const k=p.t.toFixed(3);(by[k]=by[k]||[]).push(p.y)}));
     const ks=Object.keys(by).filter(k=>by[k].length>1).sort((a,b)=>a-b);if(ks.length>1){const up=ks.map(k=>`${X(+k)},${Y(Math.max(...by[k]))}`),dn=ks.slice().reverse().map(k=>`${X(+k)},${Y(Math.min(...by[k]))}`);g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#5e788e" opacity=".07"/>`}}
   const ends=[];let defs='';
-  ser.forEach((s,si)=>{const ps=visW(s),pin=vis(s),ax=s.ax||0;if(!pin.length)return;let d='';const gt=s.gap||gapOf(s.pts);ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>gt;d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1);
+  // 막대로 고른 시계열: 같은 시점끼리 옆으로 나란히 (선과 함께 그릴 수 있음)
+  const BS=ser.filter(s=>s.kind==='bar');let bw=0;if(BS.length){const ts=[...new Set(BS.flatMap(vis).map(p=>+p.t.toFixed(3)))].sort((a,b)=>a-b);let dm=1e9;for(let i=1;i<ts.length;i++)dm=Math.min(dm,ts[i]-ts[i-1]);if(dm>=1e9)dm=.25;
+    bw=Math.max(1.2,Math.min(26,dm*(PR-P.l)/(t1-t0)*.78/BS.length))}
+  ser.forEach((s,si)=>{if(s.kind!=='bar')return;const pin=vis(s),ax=s.ax||0;if(!pin.length)return;const [a,b]=AX[ax]||AX[0],y0=Y(Math.min(Math.max(0,a),b),ax),bi=BS.indexOf(s),off=(bi-(BS.length-1)/2)*bw;
+    pin.forEach(p=>{const x=X(p.t)+off-bw/2,y=Y(p.y,ax);g+=`<rect class="br" clip-path="url(#${gid}c)" x="${x.toFixed(1)}" y="${Math.min(y,y0).toFixed(1)}" width="${(bw*.92).toFixed(1)}" height="${Math.max(.6,Math.abs(y0-y)).toFixed(1)}" fill="${s.col}"/>`});
+    const L=pin[pin.length-1],early=L.t<t1-gapOf(s.pts)*.9;ends.push({x:X(L.t)+off,y:Y(L.y,ax),col:s.col,si,early,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')+(early?' · '+L.p:'')})});
+  ser.forEach((s,si)=>{if(s.kind==='bar')return;const ps=visW(s),pin=vis(s),ax=s.ax||0;if(!pin.length)return;let d='';const gt=s.gap||gapOf(s.pts);ps.forEach((p,i)=>{const gap=i&&p.t-ps[i-1].t>gt;d+=(i&&!gap?'L':'M')+X(p.t).toFixed(1)+','+Y(p.y,ax).toFixed(1);
       const nx=ps[i+1],solo=(!i||gap)&&(!nx||nx.t-p.t>gt);if(solo)g+=`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.y,ax).toFixed(1)}" r="2.6" fill="${s.col}" clip-path="url(#${gid}c)"/>`});
-    if(si===0&&!o.band&&ser.length<=3&&ps.length>1){defs+=`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.col}" stop-opacity=".16"/><stop offset="1" stop-color="${s.col}" stop-opacity="0"/></linearGradient>`;
+    if(si===0&&!o.band&&!BS.length&&ser.length<=3&&ps.length>1){defs+=`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.col}" stop-opacity=".16"/><stop offset="1" stop-color="${s.col}" stop-opacity="0"/></linearGradient>`;
       const ad=d.split('M').filter(x=>x.includes('L')).map(x=>{const q=x.split(/[ML]/).filter(Boolean),f=q[0].split(',')[0],l=q[q.length-1].split(',')[0];return `M${f},${H-P.b}L${q.join('L')}L${l},${H-P.b}Z`}).join('');if(ad)g+=`<path class="ar" clip-path="url(#${gid}c)" d="${ad}" fill="url(#${gid})"/>`}
     g+=`<path class="ln" clip-path="url(#${gid}c)" pathLength="1" d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w||(si?1.8:2.2)}" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:${si*90}ms"/>`;
     const L=pin[pin.length-1],early=L.t<t1-gapOf(s.pts)*.9;ends.push({x:X(L.t),y:Y(L.y,ax),col:s.col,si,early,txt:f1(L.y)+((U[ax]||'')==='%'?'%':(U[ax]||'')==='%p'?'%p':'')+(early?' · '+L.p:'')})});
@@ -1017,10 +1038,13 @@ function withMode(s,mode){const pts=s.pts.map((p,i)=>{let y=p.v;if(mode==='qoq')
   if(mode==='yoy'){const q=s.pts.find(x=>Math.abs(x.t-(p.t-1))<.05);y=q?p.v-q.v:null}return {...p,y}}).filter(p=>p.y!=null);return {...s,pts}}
 
 // ── 상태
-const st={tab:'ex',asset:'오피스',sel:[],q:'',span:5,mode:'val',open:{},cmpR:'CBD',cmpM:'공실률',monSrc:'교보리얼코'};
+const st={tab:'ex',asset:'오피스',sel:[],q:'',span:5,mode:'val',open:{},cmpR:'CBD',cmpM:'공실률',monSrc:'교보리얼코',cols:{},kinds:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('argus.mkt')||'{}'))}catch(e){}
+st.cols=st.cols||{};st.kinds=st.kinds||{};
+// 시계열별 색 · 모양 (고르지 않으면 사이트 기본 팔레트 순서) — 개수 제한 없음, 팔레트를 넘으면 처음부터 다시
+const colOf=(ix,i)=>st.cols[ix]||C[i%C.length],kindOf=ix=>st.kinds[ix]==='bar'?'bar':'line';
 const linkOf=()=>{const q=new URLSearchParams({t:st.tab,a:st.asset,s:st.sel.join('.'),sp:st.span,m:st.mode,cr:st.cmpR,cm:st.cmpM,ms:st.monSrc});return location.pathname+location.search+'#'+q};
-const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.asset,sel:st.sel,span:st.span,mode:st.mode,tab:st.tab,cmpR:st.cmpR,cmpM:st.cmpM,monSrc:st.monSrc}))}catch(e){}
+const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.asset,sel:st.sel,span:st.span,mode:st.mode,tab:st.tab,cmpR:st.cmpR,cmpM:st.cmpM,monSrc:st.monSrc,cols:st.cols,kinds:st.kinds}))}catch(e){}
   try{history.replaceState(null,'',linkOf())}catch(e){}};
 // 받은 링크(#t=ex&a=…&s=…)가 있으면 그 상태로 연다
 try{const q=new URLSearchParams(location.hash.slice(1));if(q.get('t')){st.tab=q.get('t');st.asset=q.get('a')||st.asset;st.sel=(q.get('s')||'').split('.').filter(Boolean).map(Number);
@@ -1048,34 +1072,39 @@ function explorer(){
   const tree=Object.entries(byH).sort((a,b)=>Object.values(b[1]).flat().length-Object.values(a[1]).flat().length).map(([h,ms])=>{
     const n=Object.values(ms).flat().length;const op=st.open[h]??(q||Object.values(ms).flat().some(s=>st.sel.includes(s.ix)));
     return `<div class="th ${op?'op':''}" data-h="${esc(h)}"><span class="car">▸</span>${esc(h)}<span class="n">${n}</span></div>`+(op?Object.entries(ms).map(([m,ss])=>`<div class="tm">${esc(m)} <span class="u">${esc(ss[0].u)}</span></div>`+
-      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(sel.length>=6||(!IX&&units.length>=2&&!units.includes(s.u)));
-        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?(sel.length>=6?'최대 6개까지 비교할 수 있습니다':'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+') — 지수(=100) 보기에서는 단위와 관계없이 고를 수 있습니다'):esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${C[k]}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+      ss.sort((a,b)=>a.sub.localeCompare(b.sub,'ko')).map(s=>{const k=st.sel.indexOf(s.ix),dis=k<0&&(!IX&&units.length>=2&&!units.includes(s.u));
+        return `<label class="ti ${k>=0?'on':''} ${dis?'dis':''}" title="${dis?'단위는 좌·우축 2개까지 겹칠 수 있습니다 ('+esc(s.u)+') — 지수(=100) 보기에서는 단위와 관계없이 고를 수 있습니다':esc(s.h+' · '+s.name)}"><input type="checkbox" data-ix="${s.ix}" ${k>=0?'checked':''} ${dis?'disabled':''}>${k>=0?`<i style="background:${colOf(s.ix,k)}"></i>`:''}<span>${esc(s.sub||s.r||'전체')}</span><em class="num">${s.pts[0].p}~${s.last.p}</em></label>`}).join('')).join(''):'')}).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
   const span=st.span,tmax=Math.max(...(sel.length?sel:pool).flatMap(s=>s.pts.map(p=>p.t))),t0=span?tmax-span:null;
   const tb=IX?Math.max(...sel.map(s=>(s.pts.find(p=>p.t>=(t0??-1e9)&&p.v)||{t:-1e9}).t)):0;
-  const ser=sel.map((s,i)=>{if(IX){const b=s.pts.find(p=>p.t>=tb-.01&&p.v);return {...s,pts:b?s.pts.filter(p=>p.t>=b.t).map(p=>({...p,y:Math.round(p.v/b.v*1000)/10})):[],col:C[i],ax:0,lab:s.h+' · '+s.name,base:b}}
-    return {...withMode(s,st.mode),col:C[i],ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}}).filter(s=>s.ax<2);const hid=sel.length-ser.length;
-  const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-8);
+  const ser=sel.map((s,i)=>{if(IX){const b=s.pts.find(p=>p.t>=tb-.01&&p.v);return {...s,pts:b?s.pts.filter(p=>p.t>=b.t).map(p=>({...p,y:Math.round(p.v/b.v*1000)/10})):[],col:colOf(s.ix,i),kind:kindOf(s.ix),ax:0,lab:s.h+' · '+s.name,base:b}}
+    return {...withMode(s,st.mode),col:colOf(s.ix,i),kind:kindOf(s.ix),ax:Math.max(0,units.indexOf(s.u)),lab:s.h+' · '+s.name}}).filter(s=>s.ax<2);const hid=sel.length-ser.length;
+  const kw=($('#ct')?.clientWidth||1300)-(st.q!==undefined&&!(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})()?280:0),nk=Math.max(4,Math.min(8,Math.floor((kw-760)/64)));
+  const keys=[...new Set(sel.flatMap(s=>s.pts.map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-nk); // 표 폭에 맞춰 최근 4~8개 기간
   const XK='ex'+st.sel.join()+st.span+st.mode;const ZX=zoomer('ex',XK,IX?tb:(t0??Math.min(...ser.flatMap(s=>s.pts.map(p=>p.t)))),tmax,explorer);st.zoom=ZX.z;const zoomTo=ZX.to;
   const yu=IX?'지수 · 공통 기준 시점 = 100':units.map(mu).join(' · 우 ')+(hid?` · 단위 3개 이상이라 ${hid}개는 지수 보기에서만 표시`:'');
   const tc=(()=>{try{return localStorage.getItem('mk_tree')==='0'}catch(e){return false}})();
   $('#ct').innerHTML=`<div class="ex ${tc?'tc':''}">
   <aside class="tree"><div class="tq"><button class="sbt on" data-tt="1" title="지표 목록 접기" aria-label="지표 목록 접기" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button><input id="tq" placeholder="지표 · 권역 · 발행사 검색" value="${esc(st.q)}"></div>
-    <div class="tsel"><span>선택 <b>${sel.length}</b> / 6${units.length?` · 단위 <b>${esc(units.join(' / '))}</b>`:''}</span>${sel.length?'<button id="clr">모두 해제</button>':''}</div><div class="tl">${tree}</div></aside>
+    <div class="tsel"><span>선택 <b>${sel.length}</b>${units.length?` · 단위 <b>${esc(units.join(' / '))}</b>`:''}</span>${sel.length?'<button id="clr">모두 해제</button>':''}</div><div class="tl">${tree}</div></aside>
   <div class="exm">
     <div class="ph2">${tc?`<button class="sbt" data-tt="0" title="지표 목록 펼치기" aria-label="지표 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`:''}<b>${sel.length?esc(sel.length===1?sel[0].h+' · '+sel[0].name:[...new Set(sel.map(s=>s.m))].join(' · ')):'왼쪽에서 시계열을 고르세요'}</b><span class="s">${yu?esc(yu):''}</span><span class="sp"></span>
       <div class="seg xa" id="xa">${ASSETS.map(a=>`<button data-a="${a}" class="${st.asset===a?'on':''}">${a}</button>`).join('')}</div><span class="vsep"></span>
       <div class="seg" id="span">${[[3,'3년'],[5,'5년'],[10,'10년'],[0,'전체']].map(([v,t])=>`<button data-v="${v}" class="${st.span===v?'on':''}">${t}</button>`).join('')}</div>
       <div class="seg" id="mode">${[['val','값'],['qoq','전기 대비'],['yoy','전년 대비'],['idx','지수(=100)']].map(([v,t])=>`<button data-v="${v}" class="${st.mode===v?'on':''}">${t}</button>`).join('')}</div>${sel.length?`<span class="vsep"></span><div class="seg acts"><button id="xpng" title="차트를 PNG 그림으로">이미지 ↓</button><button id="xcsv" title="보이는 구간 값 (출처 · 쪽 포함)">CSV ↓</button><button id="xlnk" title="지금 화면을 그대로 여는 링크">링크 복사</button></div>`:''}</div>
     <div class="chartbox">${sel.length?ZH(st.zoom,'zreset'):''}${sel.length?chart(cw(tc?0:280),340,ser,{t0:IX?tb-.01:t0,zoom:st.zoom,onZoom:zoomTo,key:XK,orig:IX,units:IX?['']:units.map(mu),zeros:IX?[false]:units.map(u=>st.mode==='val'&&u==='%')}):'<div class="empty">시계열을 1개 이상 선택하면 차트가 그려집니다.</div>'}
-      <div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}${s.ax?'<em>우축</em>':''}${IX&&s.base?`<em>${esc(s.base.p)} = 100</em>`:''}</span>`).join('')}</div></div>
+      <div class="lg lgx">${ser.map(s=>`<span class="lgi"><label class="cpk" title="색 바꾸기"><input type="color" data-cix="${s.ix}" value="${s.col}"><i style="background:${s.col}"></i></label>${esc(s.lab)}${s.ax?'<em>우축</em>':''}${IX&&s.base?`<em>${esc(s.base.p)} = 100</em>`:''}<span class="kd"><button data-kix="${s.ix}" data-k="line" class="${s.kind!=='bar'?'on':''}" title="선 그래프">선</button><button data-kix="${s.ix}" data-k="bar" class="${s.kind==='bar'?'on':''}" title="막대 그래프">막대</button></span></span>`).join('')}${ser.some(s=>st.cols[s.ix]||st.kinds[s.ix])?'<button class="lgr" id="lgreset" title="색 · 그래프 모양을 기본으로">기본으로</button>':''}</div></div>
     ${sel.length?`<div class="tblw"><table class="mt"><thead><tr><th>시계열</th>${keys.map(k=>`<th class="r">${esc(k.p)}</th>`).join('')}<th class="r">최근값</th><th class="r">전년 대비</th><th>정의 · 출처</th></tr></thead><tbody>${sel.map((s,i)=>{const L=s.last,P=s.pts.find(x=>Math.abs(x.t-(L.t-1))<.05);const df=defOf(s);
-      return `<tr><td><i class="sw" style="background:${C[i]}"></i>${esc(s.h)} · ${esc(s.name)}<span class="ut">${esc(s.u)}</span></td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}<i class="uu">${esc(s.u==='%'?'%':' '+s.u)}</i></b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v)+`<i class="uu">${esc(s.u==='%'?'%p':' '+s.u)}</i>`:'—'}</td><td class="df">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')).slice(0,90):''}<div class="src">${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</div></td></tr>`}).join('')}</tbody></table></div>`:''}
+      return `<tr><td><i class="sw" style="background:${colOf(s.ix,i)}"></i>${esc(s.h)} · ${esc(s.name)}<span class="ut">${esc(s.u)}</span></td>${keys.map(k=>{const p=s.pts.find(x=>x.p===k.p);return `<td class="r num">${p?f1(p.v):'<span class="na">—</span>'}</td>`}).join('')}<td class="r num lv"><b>${f1(L.v)}<i class="uu">${esc(s.u==='%'?'%':' '+s.u)}</i></b><small>${esc(L.p)}${keys.length&&L.t<keys[0].t?' · 표 기간 밖':''}</small></td><td class="r num ${P?(L.v-P.v>0?'up':L.v-P.v<0?'dn':''):''}">${P?(L.v-P.v>0?'+':'')+f1(L.v-P.v)+`<i class="uu">${esc(s.u==='%'?'%p':' '+s.u)}</i>`:'—'}</td><td class="df"><div class="dfw"><span class="dft">${df?esc((df.def&&df.def!=='—'?df.def+' · ':'')+(df.tgt||'')):''}<span class="src">${df?' · ':''}${esc(fname(L.f))}${L.pg?' · p.'+esc(L.pg):''}</span></span><button class="dfm" type="button">더보기</button></div></td></tr>`}).join('')}</tbody></table></div>`:''}
   </div></div>`;
   $('#tq').oninput=e=>{st.q=e.target.value;const pos=e.target.selectionStart;explorer();const n=$('#tq');n.focus();n.setSelectionRange(pos,pos)};
   $$('.tree .th').forEach(h=>h.onclick=()=>{const k=h.dataset.h;st.open[k]=!h.classList.contains('op');explorer()});
   $$('.tree input[type=checkbox]').forEach(c=>c.onchange=()=>{const ix=+c.dataset.ix;st.sel=c.checked?[...st.sel,ix]:st.sel.filter(x=>x!==ix);save();explorer()});
   $$('[data-tt]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('mk_tree',b.dataset.tt==='1'?'0':'1')}catch(e){}explorer()});
   $('#clr')&&($('#clr').onclick=()=>{st.sel=[];save();explorer()});
+  $$('.mt td.df').forEach(td=>{const t=td.querySelector('.dft'),b=td.querySelector('.dfm');if(t.scrollWidth<=t.clientWidth+1)b.remove();else b.onclick=()=>{const o=td.classList.toggle('op');b.textContent=o?'접기':'더보기'}});
+  $$('.lgx input[type=color]').forEach(c=>{c.oninput=()=>{c.nextElementSibling.style.background=c.value};c.onchange=()=>{st.cols[c.dataset.cix]=c.value;save();explorer()}});
+  $$('.lgx .kd button').forEach(b=>b.onclick=()=>{const k=b.dataset.kix;if(b.dataset.k==='bar')st.kinds[k]='bar';else delete st.kinds[k];save();explorer()});
+  $('#lgreset')&&($('#lgreset').onclick=()=>{ser.forEach(s=>{delete st.cols[s.ix];delete st.kinds[s.ix]});save();explorer()});
   $('#xa').onclick=onAsset;
   $('#zreset')&&($('#zreset').onclick=()=>zoomTo(null));
   $$('#span button').forEach(b=>b.onclick=()=>{st.span=+b.dataset.v;save();explorer()});
