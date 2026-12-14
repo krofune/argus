@@ -390,6 +390,10 @@ table.mt.fold tbody{display:none}
 
 .lgx .kd1{display:inline-flex;align-items:center;gap:4px;margin-left:6px;border:1px solid #dfe2e8;border-radius:3px;background:#fff;font:inherit;font-size:10.5px;color:#5b616c;padding:0 6px;line-height:16px;cursor:pointer}
 .lgx .kd1:hover{border-color:#9aa3ae;color:#1e2a38}.lgx .kd1 svg{width:16px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 발행사 비교: 오른쪽 '조사 기준 차이' 접기 */
+.cmp.sc{grid-template-columns:1fr}.cmp.sc .defs{display:none}
+.defs h4{display:flex;align-items:center;justify-content:space-between;gap:8px}.defs h4 .sbt,.cmpm .ph2 .sbt{background:#fff;cursor:pointer;padding:0}
 .rail a.dis{opacity:.45;cursor:default}.rail a{position:relative}.wsbadge{display:none}
 
 body{min-width:1200px}
@@ -1059,6 +1063,8 @@ const colOf=(ix,i)=>st.cols[ix]||C[i%C.length],kindOf=ix=>({bar:'bar',dash:'dash
 st.lay=st.lay||{};const lay=k=>st.lay[k]||(st.lay[k]={ch:340});
 const tbar=k=>`<div class="tbh" data-lk="${k}" title="위아래로 끌어 차트 · 표 높이 조절"><span class="grip" aria-hidden="true"></span></div>`;
 // 접기 · 펴기 아이콘 (지표 목록 접기와 같은 그림, 방향만 위/아래)
+// 오른쪽 · 왼쪽 패널 접기 버튼 (지표 목록 접기와 같은 아이콘, 오른쪽 패널은 좌우 반전)
+const SBT=(open,attr,lab)=>`<button class="sbt ${open?'on':''}" data-${attr}="${open?1:0}" title="${lab}" aria-label="${lab}" aria-expanded="${open?'true':'false'}"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg></button>`;
 const PIC=r=>`<svg viewBox="0 0 24 24" style="transform:rotate(${r}deg)"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><rect class="fill" x="4.2" y="5.7" width="4.8" height="12.6" fill="none" stroke="none"/><path d="M9.5 4.5v15"/></svg>`;
 // 아이콘 하나로: 누를 때마다 [차트 + 표] → [표만 (표 위로)] → [차트만 (표 접기)] → 처음으로
 const KG={line:'<svg viewBox="0 0 16 10"><path d="M1 8L6 3l4 3 5-5"/></svg>',dash:'<svg viewBox="0 0 16 10"><path d="M1 8L6 3l4 3 5-5" stroke-dasharray="2.6 2"/></svg>',bar:'<svg viewBox="0 0 16 10"><path d="M3 9V5M8 9V2M13 9V4" stroke-width="2.6"/></svg>'};
@@ -1162,17 +1168,18 @@ function compare(){
   const ser=hs.map((s,i)=>({...s,col:C[i],lab:s.h+' · '+[s.m,s.g&&s.g!=='규모'?s.g:''].filter(Boolean).join(' · '),pts:s.pts.map(p=>({...p,y:rent?p.v*toWon(s):p.v}))}));
   const tmax=Math.max(...ser.flatMap(s=>s.pts.map(p=>p.t)),0);const keys=[...new Set(ser.flatMap(s=>s.pts.filter(p=>/Q$/.test(p.p)).map(p=>p.p)))].map(p=>({p,t:T(p)})).sort((a,b)=>a.t-b.t).slice(-9);
   const defs=hs.map(s=>[s,defOf(s)]);const ZC=zoomer('cmp','cmp'+st.cmpR+st.cmpM,tmax-10,tmax,compare);
-  $('#ct').innerHTML=`<div class="cmp"><div class="cmpm">
-    <div class="ph2"><b>권역</b><div class="seg" id="creg">${regs.map(r=>`<button data-v="${r}" class="${st.cmpR===r?'on':''}">${r}</button>`).join('')}</div><span style="width:14px"></span><b>지표</b><div class="seg" id="cmet">${['공실률','임대료'].map(m=>`<button data-v="${m}" class="${st.cmpM===m?'on':''}">${m}</button>`).join('')}</div><span class="sp"></span><span class="s">음영 = 같은 시점 발행사 간 최저~최고 범위${rent?' · 임대료는 원/3.3㎡·월로 환산':''}</span></div>
-    <div class="chartbox" style="${lay('cmp').chOff?'display:none':''}">${ser.length?ZH(ZC.z,'zresetc'):''}${ser.length?chart(cw(340),lay('cmp').ch,ser,{band:1,t0:tmax-10,zoom:ZC.z,onZoom:ZC.to,key:'cmp'+st.cmpR+st.cmpM,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
+  const sc=(()=>{try{return localStorage.getItem('mk_cside')==='0'}catch(e){return false}})();
+  $('#ct').innerHTML=`<div class="cmp ${sc?'sc':''}"><div class="cmpm">
+    <div class="ph2"><b>권역</b><div class="seg" id="creg">${regs.map(r=>`<button data-v="${r}" class="${st.cmpR===r?'on':''}">${r}</button>`).join('')}</div><span style="width:14px"></span><b>지표</b><div class="seg" id="cmet">${['공실률','임대료'].map(m=>`<button data-v="${m}" class="${st.cmpM===m?'on':''}">${m}</button>`).join('')}</div><span class="sp"></span><span class="s">음영 = 같은 시점 발행사 간 최저~최고 범위${rent?' · 임대료는 원/3.3㎡·월로 환산':''}</span>${sc?SBT(0,'cs','조사 기준 차이 펼치기'):''}</div>
+    <div class="chartbox" style="${lay('cmp').chOff?'display:none':''}">${ser.length?ZH(ZC.z,'zresetc'):''}${ser.length?chart(cw(sc?0:340),lay('cmp').ch,ser,{band:1,t0:tmax-10,zoom:ZC.z,onZoom:ZC.to,key:'cmp'+st.cmpR+st.cmpM,unit:rent?'원/3.3㎡':'%',zero:!rent}):'<div class="empty">이 권역에는 비교할 발행사 시계열이 없습니다.</div>'}<div class="lg">${ser.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.lab)}</span>`).join('')}</div></div>
     ${tbar('cmp')}
     <div class="ph2 bt"><b>${esc(st.cmpR)} ${esc(st.cmpM)} · 발행사 × 분기</b><span class="s">${rent?'원/3.3㎡·월':'%'} · 같은 분기 최고 ▲ 최저 ▼</span></div>
     <div class="tblw"><table class="mt ${lay('cmp').tbOff?'fold':''}"><thead><tr><th><span class="thw">발행사${tbIcons('cmp')}</span></th><th>기준</th>${keys.map(k=>`<th class="r">${k.p}</th>`).join('')}</tr></thead><tbody>${ser.map(s=>`<tr><td><i class="sw" style="background:${s.col}"></i>${esc(s.h)}</td><td class="g">${esc([s.m,s.g!=='규모'?s.g:''].filter(Boolean).join(' · '))}</td>${keys.map(k=>{const vs=ser.map(x=>x.pts.find(p=>p.p===k.p)).filter(Boolean).map(p=>p.y);const p=s.pts.find(p=>p.p===k.p);if(!p)return '<td class="r na">—</td>';
         const hi=vs.length>1&&p.y===Math.max(...vs),lo=vs.length>1&&p.y===Math.min(...vs);return `<td class="r num ${hi?'hi':lo?'lo':''}">${f1(p.y)}${hi?' ▲':lo?' ▼':''}</td>`}).join('')}</tr>`).join('')}
       <tr class="rg"><td colspan="2">범위 (최고 − 최저)</td>${keys.map(k=>{const vs=ser.map(x=>x.pts.find(p=>p.p===k.p)).filter(Boolean).map(p=>p.y);return `<td class="r num">${vs.length>1?f1(Math.max(...vs)-Math.min(...vs))+(rent?'':'%p'):'—'}</td>`}).join('')}</tr></tbody></table></div>
-  </div><aside class="defs"><h4>조사 기준 차이 · ${esc(st.cmpR)} ${esc(st.cmpM)}</h4>${defs.map(([s,d],i)=>`<div class="mdc"><div class="mdt"><i class="sw" style="background:${C[i]}"></i><b>${esc(s.h)}</b><span class="num">${esc(s.id.split('·')[0])}</span></div>${d?`<div>${esc(d.def&&d.def!=='—'?d.def:'')}</div><div class="g">${esc(d.tgt||'')}</div>${d.note&&d.note!=='—'?`<div class="warn">⚠ ${esc(d.note.replace(/^⚠\s*/,''))}</div>`:''}<div class="g num">보유 ${esc(d.per||s.pts[0].p+'~'+s.last.p)}</div>`:`<div class="g num">보유 ${esc(s.pts[0].p)}~${esc(s.last.p)}</div>`}</div>`).join('')}
+  </div><aside class="defs"><h4><span>조사 기준 차이 · ${esc(st.cmpR)} ${esc(st.cmpM)}</span>${SBT(1,'cs','조사 기준 차이 접기')}</h4>${defs.map(([s,d],i)=>`<div class="mdc"><div class="mdt"><i class="sw" style="background:${C[i]}"></i><b>${esc(s.h)}</b><span class="num">${esc(s.id.split('·')[0])}</span></div>${d?`<div>${esc(d.def&&d.def!=='—'?d.def:'')}</div><div class="g">${esc(d.tgt||'')}</div>${d.note&&d.note!=='—'?`<div class="warn">⚠ ${esc(d.note.replace(/^⚠\s*/,''))}</div>`:''}<div class="g num">보유 ${esc(d.per||s.pts[0].p+'~'+s.last.p)}</div>`:`<div class="g num">보유 ${esc(s.pts[0].p)}~${esc(s.last.p)}</div>`}</div>`).join('')}
    <p class="g">발행사마다 표본·면적 기준·신축 반영 시점이 달라 수준 차이가 납니다. IM에는 한 발행사 시계열을 기준으로 쓰고, 다른 발행사는 범위로 참고하세요.</p></aside></div>`;
-  $('#zresetc')&&($('#zresetc').onclick=()=>ZC.to(null));wireSplit('cmp',compare);
+  $('#zresetc')&&($('#zresetc').onclick=()=>ZC.to(null));$$('[data-cs]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('mk_cside',b.dataset.cs==='1'?'0':'1')}catch(e){}compare()});wireSplit('cmp',compare);
   $$('#creg button').forEach(b=>b.onclick=()=>{st.cmpR=b.dataset.v;save();compare()});$$('#cmet button').forEach(b=>b.onclick=()=>{st.cmpM=b.dataset.v;save();compare()});
 }
 
