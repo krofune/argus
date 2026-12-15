@@ -1151,6 +1151,9 @@ function explorer(){
   $('#clr')&&($('#clr').onclick=()=>{st.sel=[];save();explorer()});wireSplit('ex',explorer);
   $$('.mt td.df').forEach(td=>{const t=td.querySelector('.dft'),b=td.querySelector('.dfm');if(t.scrollWidth<=t.clientWidth+1)b.remove();else b.onclick=()=>{const o=td.classList.toggle('op');b.textContent=o?'접기':'더보기'}});
   $$('.lgx input[type=color]').forEach(c=>{c.oninput=()=>{c.nextElementSibling.style.background=c.value};c.onchange=()=>{st.cols[c.dataset.cix]=c.value;save();explorer()}});
+  // 범례 항목 가운데 클릭 = 차트에서 빼기 (탭 닫기와 같은 동작)
+  $$('.lgx .lgi').forEach(el=>{const c=el.querySelector('[data-cix]');if(!c)return;const ix=+c.dataset.cix;el.title='가운데 클릭: 차트에서 빼기';
+    el.onmousedown=e=>{if(e.button===1)e.preventDefault()};el.onauxclick=e=>{if(e.button!==1)return;e.preventDefault();st.sel=st.sel.filter(v=>v!==ix);save();explorer()}});
   $$('.lgx .kd1').forEach(b=>b.onclick=()=>{const k=b.dataset.kix;if(b.dataset.k==='line')delete st.kinds[k];else st.kinds[k]=b.dataset.k;save();explorer()});
   $('#lgreset')&&($('#lgreset').onclick=()=>{ser.forEach(s=>{delete st.cols[s.ix];delete st.kinds[s.ix]});save();explorer()});
   $('#xa').onclick=onAsset;
