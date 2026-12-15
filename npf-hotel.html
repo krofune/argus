@@ -55,7 +55,7 @@ body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 #ag-gate p{font-size:13px;line-height:1.65;color:#5e788e;margin:0}
 #ag-gate form{margin-top:26px}
 #ag-gate .gx-f+.gx-f,#ag-gate .gx-row2+.gx-f,#ag-gate .gx-row2{margin-top:14px}#ag-gate form>.gx-f:first-child,#ag-gate form>.gx-row2:first-child{margin-top:0}
-#ag-gate .gx-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ag-gate .gx-row2>.gx-f{margin-top:0!important}#ag-gate .gx-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}#ag-gate .gx-row3{grid-template-columns:.85fr .85fr 1.5fr}
 #ag-gate label{display:block;font-size:12px;font-weight:500;color:#263445;margin-bottom:6px}
 #ag-gate .gx-fw{position:relative}
 #ag-gate input{display:block;width:100%;box-sizing:border-box;height:42px;border:1px solid #dfe5ec;border-radius:7px;padding:0 38px 0 13px;font:inherit;font-size:14px;color:#1e2a38;background:#f7f9fb;color-scheme:light;outline:0;-webkit-appearance:none;appearance:none;transition:border-color .15s,background .15s}
@@ -122,7 +122,7 @@ function view(state,p,msg){
   if(fresh)G.innerHTML=`<div class="gx-cd">${LEFT()}<div class="gx-rt"></div></div>`;
   const rt=G.querySelector('.gx-rt');rt.classList.toggle('gx-again',!fresh);rt.innerHTML=`<div class="gx-md">${
     state==='login'?`<h1>로그인</h1><p>Argus Research 회원 계정으로 로그인하세요.</p><form id="ag-f">${F('이메일','email','email','username','required placeholder="name@company.com"')}${F('비밀번호','pw','password','current-password','required minlength="8" placeholder="8자 이상"')}<div class="gx-sub"><button type="button" class="gx-lk" id="ag-forgot">비밀번호를 잊으셨나요?</button></div><div class="gx-err" id="ag-err"></div><button class="gx-pbtn">로그인</button></form><div class="gx-sw">처음이신가요? <button id="ag-to-up">회원가입</button></div>`:
-    state==='signup'?`<h1>회원가입</h1><p>가입 후 관리자가 승인하면 이용할 수 있습니다.</p><form id="ag-f"><div class="gx-row2">${F('이름','name','text','name','required maxlength="40"')}${F('소속 (회사·팀)','org','text','organization','maxlength="60"')}</div>${F('이메일','email','email','username','required placeholder="name@company.com"')}${F('비밀번호 (8자 이상)','pw','password','new-password','required minlength="8"')}<div class="gx-err" id="ag-err"></div><button class="gx-pbtn">가입 신청</button></form><div class="gx-sw">이미 계정이 있나요? <button id="ag-to-in">로그인</button></div>`:
+    state==='signup'?`<h1>회원가입</h1><p>가입 후 관리자가 승인하면 이용할 수 있습니다.</p><form id="ag-f"><div class="gx-row2 gx-row3">${F('이름','name','text','name','required maxlength="40"')}${F('직급','title','text','organization-title','maxlength="30"')}${F('소속 (회사·팀)','org','text','organization','maxlength="60"')}</div>${F('이메일','email','email','username','required placeholder="name@company.com"')}${F('비밀번호 (8자 이상)','pw','password','new-password','required minlength="8"')}<div class="gx-err" id="ag-err"></div><button class="gx-pbtn">가입 신청</button></form><div class="gx-sw">이미 계정이 있나요? <button id="ag-to-in">로그인</button></div>`:
     state==='forgot'?`<h1>비밀번호 재설정</h1><p>비밀번호를 잊으셨다면 관리자에게 연락해 주세요. 관리자가 임시 비밀번호를 정해 드리면, 로그인한 뒤 화면 오른쪽 위 「비밀번호 변경」에서 새 비밀번호로 바꿀 수 있습니다.</p><div class="gx-sw" style="text-align:left"><button id="ag-to-in">← 로그인으로 돌아가기</button></div>`:
     state==='pending'?`<div class="gx-st">승인 대기</div><h1>가입 신청이 접수되었습니다</h1><p>관리자가 승인하면 바로 이용할 수 있습니다. 승인 후 이 페이지를 새로고침하세요.</p>${who}${out}`:
     state==='rejected'?`<div class="gx-st gx-r">이용 불가</div><h1>이용 승인이 되지 않은 계정입니다</h1><p>다른 계정으로 로그인하거나 관리자에게 문의해 주세요.</p>${who}${out}`:
@@ -137,7 +137,7 @@ function view(state,p,msg){
     const msg=e=>KO[e.message]||(/rate limit/i.test(e.message)?'잠시 후 다시 시도해 주세요.':/Password should be/i.test(e.message)?'비밀번호는 8자 이상으로 정해 주세요.':e.message);
     try{
       if(state==='signup'){
-        const {data,error}=await sb.auth.signUp({email:d.email.trim(),password:d.pw,options:{data:{full_name:d.name.trim(),org:(d.org||'').trim()}}});
+        const {data,error}=await sb.auth.signUp({email:d.email.trim(),password:d.pw,options:{data:{full_name:d.name.trim(),title:(d.title||'').trim(),org:[(d.org||'').trim(),(d.title||'').trim()].filter(Boolean).join(' · ')}}});
         if(error)throw error;
         if(!data.session){view('error',null,'가입은 접수되었지만 로그인하지 못했습니다. 관리자에게 \'가입 확인 메일 끄기\' 설정을 확인해 달라고 알려 주세요.');return}
       }else{
