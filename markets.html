@@ -1088,7 +1088,7 @@ function wireSplit(k,re){const L=lay(k),bar=document.querySelector(`.tbh[data-lk
   bar.onpointerdown=e=>{if(e.target.closest('button')||e.button)return;const svg=bar.parentElement.querySelector('.chartbox svg');const y0=e.clientY;
     const h0=L.chOff?0:(svg?svg.getBoundingClientRect().height:L.ch),r=svg&&!L.chOff?h0/L.ch:1;let h=h0;bar.setPointerCapture(e.pointerId);bar.classList.add('drag');
     if(L.chOff&&svg){L.chOff=false}const box=bar.parentElement.querySelector('.chartbox');if(box)box.style.display='';
-    const sc=bar.closest('.exm,.cmpm')||document.documentElement,lim=Math.min(innerHeight,sc.getBoundingClientRect().bottom),hMax=Math.max(h0,h0+lim-bar.getBoundingClientRect().bottom); // 막대가 화면 아래 끝에 닿으면 멈춤
+    const sc=bar.closest('.exm,.cmpm')||document.documentElement,lim=Math.min(innerHeight,sc.getBoundingClientRect().bottom),th=bar.parentElement.querySelector('.tblw thead'),bb=bar.getBoundingClientRect().bottom,tail=th?Math.max(0,th.getBoundingClientRect().bottom-bb):0,hMax=Math.max(0,h0+lim-bb-tail); // 표 머리 줄 아래 끝이 화면 아래 끝에 닿으면 멈춤
     bar.onpointermove=ev=>{h=Math.max(0,Math.min(hMax,h0+ev.clientY-y0));if(svg){svg.style.height=h+'px';svg.setAttribute('preserveAspectRatio','none')}};
     bar.onpointerup=()=>{bar.onpointermove=bar.onpointerup=null;bar.classList.remove('drag');if(h<120){L.chOff=true}else{L.chOff=false;L.ch=Math.round(Math.min(700,Math.max(160,h/(r||1))))}save();re()}}}
 const linkOf=()=>{const q=new URLSearchParams({t:st.tab,a:st.asset,s:st.sel.join('.'),sp:st.span,m:st.mode,cr:st.cmpR,cm:st.cmpM,ms:st.monSrc});return location.pathname+location.search+'#'+q};
