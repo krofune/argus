@@ -346,9 +346,9 @@ tbody tr.sel td{background:#f0f1f3}tbody tr.sel td:first-child{box-shadow:inset 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' aria-hidden='true'%3E%3Crect x='2' y='2' width='60' height='60' rx='11' fill='%231e2a38'/%3E%3Ccircle cx='32.00' cy='24.50' r='12' fill='none' stroke='%23fff' stroke-width='3.6'/%3E%3Ccircle cx='38.50' cy='35.75' r='12' fill='none' stroke='%23fff' stroke-width='3.6'/%3E%3Ccircle cx='25.50' cy='35.75' r='12' fill='none' stroke='%23fff' stroke-width='3.6'/%3E%3C/svg%3E">
 <style>
 body.ag-locked>:not(#ag-gate):not(script){display:none!important}
-#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:32px;text-align:left;line-height:normal;letter-spacing:normal;box-sizing:border-box;background:#edf0f4;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1e2a38}
+#ag-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:32px;text-align:left;line-height:normal;letter-spacing:normal;box-sizing:border-box;background:#fff;font-family:Pretendard,'Pretendard','Apple SD Gothic Neo',sans-serif;color:#1e2a38}
 #ag-gate h1,#ag-gate p,#ag-gate form,#ag-gate label,#ag-gate div{writing-mode:horizontal-tb;text-align:inherit;float:none}#ag-gate button{text-transform:none;letter-spacing:normal}
-#ag-gate .gx-cd{position:relative;display:flex;width:min(1180px,100%);height:min(720px,100%);background:#fff;border:1px solid #dfe5ec;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(30,42,56,.07);padding:10px;box-sizing:border-box;gap:10px}
+#ag-gate .gx-cd{position:relative;display:flex;width:min(1180px,100%);height:min(720px,100%);background:#fff;border:0;border-radius:14px;overflow:hidden;box-shadow:none;padding:10px;box-sizing:border-box;gap:10px}
 #ag-gate .gx-lf{flex:0 0 50%}
 #ag-gate .gx-bl{position:absolute;inset:10px;z-index:1;border-radius:9px;overflow:hidden;background:linear-gradient(160deg,#f6f8fb 0%,#edf0f4 55%,#e3e9f0 100%);will-change:clip-path;animation:agWipe 1.5s cubic-bezier(.65,0,.3,1) 3s both}
 @keyframes agWipe{from{clip-path:inset(0 0 0 0 round 9px)}to{clip-path:inset(0 50% 0 0 round 9px)}}
@@ -458,10 +458,10 @@ function LEFT(){
   const C=[0,1,2].map(k=>{const t=(-90+k*120)*Math.PI/180,x=(cx+44*Math.cos(t)).toFixed(1),y=(cy+44*Math.sin(t)).toFixed(1);return `<circle class="gx-dt" cx="${x}" cy="${y}" r="7" fill="#1e2a38" style="animation-delay:${.5+k*.22}s,${1.3+k*.22}s"/><circle class="gx-cc" cx="${x}" cy="${y}" r="70" fill="none" stroke="#1e2a38" stroke-width="1.6" vector-effect="non-scaling-stroke" style="animation-delay:${1.0+k*.22}s"/>`}).join('');
   const ticks=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=158,r2=i%18===0?172:i%2?163:166;return `<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="#9aaec2" stroke-width="${i%18===0?1:.6}"/>`}).join('');
   return `<div class="gx-lf"></div><div class="gx-bl"><svg class="gx-bg" viewBox="-300 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    ${L(-300,cy,900,cy,.1)}${L(cx,0,cx,cy+250,.25)}${L(cx-240,cy-240,cx+240,cy+240,.45,'#dfe5ec')}${L(cx-240,cy+240,cx+240,cy-240,.55,'#e6ebf1')}
+    ${L(-300,cy,900,cy,.1)}${L(cx,cy-235,cx,cy+235,.25)}${L(cx-160,cy-160,cx+160,cy+160,.45,'#dfe5ec')}${L(cx-160,cy+160,cx+160,cy-160,.55,'#e6ebf1')}
     <g class="gx-orb">${ticks}</g><g class="gx-orb gx-orb2"><circle cx="${cx}" cy="${cy}" r="217" fill="none"/><circle cx="${cx}" cy="${cy}" r="214" class="gx-ring" stroke-dasharray="1 9"/><circle cx="${cx+214}" cy="${cy}" r="3" fill="#9aaec2"/></g>
     <g class="gx-lg"><circle cx="${cx}" cy="${cy}" r="150" fill="none"/>${C}</g>
-    <g class="gx-sc" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="10" letter-spacing=".8" fill="#9aaec2"><text x="${cx+8}" y="22">37.5665° N</text><text x="510" y="${cy-8}">126.9780° E</text></g>
+    <g class="gx-sc" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="10" letter-spacing=".8" fill="#9aaec2"><text x="${cx+8}" y="${cy-222}">37.5665° N</text><text x="510" y="${cy-8}">126.9780° E</text></g>
   </svg>
   <div class="gx-br gx-fi" style="animation-delay:.2s">${MARK}<span>Argus <small>Research</small></span></div>
   <div class="gx-cp gx-fi" style="animation-delay:3.9s"><b>국내 상업용 부동산의 시장·거래·개발 데이터를<br>한 곳에서 보는 리서치 데이터베이스</b><span>© Argus Research 2026 · 승인 회원 전용</span></div></div>`;
