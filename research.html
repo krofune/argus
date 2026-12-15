@@ -1342,7 +1342,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const isWk=x=>x.dk==='d'&&(TODAY-new Date(x.d+'T12:00:00+09:00'))/864e5<7;
 const fd=x=>x.dk==='d'?x.d.replace(/-/g,'.'):x.dk==='m'?x.d.replace('-','.'):x.dk==='q'?x.d.replace('-','.'):x.dk==='y'?x.d:'—';
 const yr=x=>x.d?x.d.slice(0,4):'미상';
-const LT=x=>x.lt==='원문'?'<span class="src o">원문</span>':x.lt==='블로그'?'<span class="src b">블로그</span>':x.lt==='발행처'?'<span class="src p" title="원문 PDF 대신 발행처의 같은 시리즈 보고서 페이지로 연결됩니다">발행처</span>':'<span class="src n">링크 없음</span>';
+const LT=x=>x.lt==='기사'?'<span class="src b" title="발행처 블로그가 해외에서 막혀 리포트 발간 기사로 연결">기사</span>':x.lt==='원문'?'<span class="src o">원문</span>':x.lt==='블로그'?'<span class="src b">블로그</span>':x.lt==='발행처'?'<span class="src p" title="원문 PDF 대신 발행처의 같은 시리즈 보고서 페이지로 연결됩니다">발행처</span>':'<span class="src n">링크 없음</span>';
 const LTN=x=>x.lt||'링크 없음';
 const tlink=(x,cls)=>x.u?`<a class="${cls||''}" href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.t)}">${esc(x.t)}</a>`:`<span class="${cls||''}" title="${esc(x.t)}">${esc(x.t)}</span>`;
 const V=document.getElementById('view');

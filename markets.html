@@ -1084,7 +1084,8 @@ function wireSplit(k,re){const L=lay(k),bar=document.querySelector(`.tbh[data-lk
   bar.onpointerdown=e=>{if(e.target.closest('button')||e.button)return;const svg=bar.parentElement.querySelector('.chartbox svg');const y0=e.clientY;
     const h0=L.chOff?0:(svg?svg.getBoundingClientRect().height:L.ch),r=svg&&!L.chOff?h0/L.ch:1;let h=h0;bar.setPointerCapture(e.pointerId);bar.classList.add('drag');
     if(L.chOff&&svg){L.chOff=false}const box=bar.parentElement.querySelector('.chartbox');if(box)box.style.display='';
-    bar.onpointermove=ev=>{h=Math.max(0,Math.min(760,h0+ev.clientY-y0));if(svg){svg.style.height=h+'px';svg.setAttribute('preserveAspectRatio','none')}};
+    const sc=bar.closest('.exm,.cmpm')||document.documentElement,lim=Math.min(innerHeight,sc.getBoundingClientRect().bottom),hMax=Math.max(h0,h0+lim-bar.getBoundingClientRect().bottom); // 막대가 화면 아래 끝에 닿으면 멈춤
+    bar.onpointermove=ev=>{h=Math.max(0,Math.min(hMax,h0+ev.clientY-y0));if(svg){svg.style.height=h+'px';svg.setAttribute('preserveAspectRatio','none')}};
     bar.onpointerup=()=>{bar.onpointermove=bar.onpointerup=null;bar.classList.remove('drag');if(h<120){L.chOff=true}else{L.chOff=false;L.ch=Math.round(Math.min(700,Math.max(160,h/(r||1))))}save();re()}}}
 const linkOf=()=>{const q=new URLSearchParams({t:st.tab,a:st.asset,s:st.sel.join('.'),sp:st.span,m:st.mode,cr:st.cmpR,cm:st.cmpM,ms:st.monSrc});return location.pathname+location.search+'#'+q};
 const save=()=>{try{localStorage.setItem('argus.mkt',JSON.stringify({asset:st.asset,sel:st.sel,span:st.span,mode:st.mode,tab:st.tab,cmpR:st.cmpR,cmpM:st.cmpM,monSrc:st.monSrc,cols:st.cols,kinds:st.kinds,lay:st.lay}))}catch(e){}
