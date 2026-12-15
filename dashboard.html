@@ -482,8 +482,9 @@ html.ag-emb body{min-width:0!important}
 .top .brand{position:relative;padding:0 12px 0 16px!important}
 .ag-colb{margin-left:auto;width:24px;height:24px;align-self:center;display:grid;place-items:center;border:1px solid #dfe3e8;border-radius:5px;background:#fff;color:#8b95a3;cursor:pointer;flex:none}
 .top .brand .ag-colb svg{display:block!important;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
-.ag-tabs{flex:1;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:0 8px;overflow:hidden}
-.ag-tab{position:relative;display:flex;align-items:center;gap:7px;height:33px;flex:0 1 190px;min-width:92px;padding:0 6px 0 12px;font-size:12.5px;color:#5b6675;border-radius:8px 8px 0 0;cursor:pointer;user-select:none}
+.ag-tabs{flex:1;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.ag-tabs::-webkit-scrollbar{display:none}
+body>.top{min-width:0!important}
+.ag-tab{position:relative;display:flex;align-items:center;gap:7px;height:33px;flex:0 1 190px;min-width:46px;padding:0 6px 0 12px;font-size:12.5px;color:#5b6675;border-radius:8px 8px 0 0;cursor:pointer;user-select:none}
 .ag-tab span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-tab svg{width:13px;height:13px;fill:none;stroke:#8b95a3;stroke-width:1.7;flex:none}
 .ag-tab i{font-style:normal;width:18px;height:18px;display:grid;place-items:center;border-radius:4px;color:#8b95a3;font-size:14px;flex:none}
@@ -802,6 +803,7 @@ function draw(){bar.innerHTML="";
   d.ondrop=function(e){e.preventDefault();var f=+e.dataTransfer.getData("text/plain");if(isNaN(f)||f===i)return;var m=S.l.splice(f,1)[0];S.l.splice(i,0,m);save();draw()};
   bar.appendChild(d)});
  var ad=document.createElement("button");ad.className="ag-add";ad.title="새 탭";ad.textContent="+";ad.onclick=function(e){e.stopPropagation();addMenu(ad)};bar.appendChild(ad);
+ var on=bar.querySelector(".ag-tab.on");if(on&&bar.scrollWidth>bar.clientWidth){var bl=bar.getBoundingClientRect(),ol=on.getBoundingClientRect();if(ol.left<bl.left)bar.scrollLeft+=ol.left-bl.left-8;else if(ol.right>bl.right-40)bar.scrollLeft+=ol.right-bl.right+48}
  /* 왼쪽 메뉴 강조 = 지금 탭 */
  var b=S.a.split("#")[0].split("::")[0];NAV.forEach(function(a){a.classList.toggle("on",base(a.getAttribute("href"))===b)});
  if(sub)sub.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-u")===S.a)});
