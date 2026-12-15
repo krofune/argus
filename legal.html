@@ -651,6 +651,9 @@ html.ag-col .ag-mb{padding:5px}
 html.ag-col .ag-mm{right:auto;width:220px}
 html.ag-col .ag-colb{right:17px}
 html.ag-col .ag-srch{cursor:pointer}
+
+/* 새 탭 메뉴: 세부 항목은 들여쓰기 */
+.ag-menu a.ag-ms{padding-left:26px!important;font-size:12.5px;color:#5b616c}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
@@ -702,10 +705,11 @@ var here=window.ARGUS_HERE||base(location.pathname);if(!window.ARGUS_HERE&&here=
 var NAV=[].slice.call(rail.querySelectorAll("a[href]"));
 var ICO={};NAV.forEach(function(a){var s=a.querySelector("svg");ICO[base(a.getAttribute("href"))]=s?s.outerHTML:""});
 var TT={"admin.html":"회원 관리"};
-function title(u){if(TT[u])return TT[u];var b=u.split("#")[0],h=u.split("#")[1];
+function subName(u){var P=u.split("::"),L=PSUB[P[0]]||[];for(var i=0;i<L.length;i++){var t=L[i],n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];if(k===P[1])return n}return P[1]}
+function title(u){if(TT[u])return TT[u];if(u.indexOf("::")>0)return subName(u);var b=u.split("#")[0],h=u.split("#")[1];
  if(b==="dashboard.html"){for(var i=0;i<SEC.length;i++)if(SEC[i][0]===h)return SEC[i][1];return "대시보드"}
  for(var j=0;j<NAV.length;j++)if(base(NAV[j].getAttribute("href"))===b)return NAV[j].textContent.trim();return u}
-function ico(u){return ICO[u.split("#")[0]]||""}
+function ico(u){return ICO[u.split("#")[0].split("::")[0]]||""}
 /* ── 왼쪽 메뉴 ── */
 var srch=document.createElement("label");srch.className="ag-srch";
 srch.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><\/svg><input placeholder="메뉴 · 대시보드 찾기"><kbd>'+(/Mac/.test(navigator.platform)?"⌘":"Ctrl")+' K<\/kbd>';
@@ -721,11 +725,11 @@ if(dash&&SEC.length){dash.insertAdjacentHTML("beforeend",'<svg class="ch" viewBo
 var TSEL=".ph .tabs a,.ph .tabs button";
 var PSUB={"markets.html":[["시계열 조회","탐색기"],["하우스별 비교","발행사 비교"],["공실률 히트맵","공실률 모니터"]],"listings.html":["민관","공매","공모사업","PF사업장","전체보기"],"research.html":["뉴스","카테고리","하우스별","발간 피드","커버리지","마켓 사운딩"],"fs.html":["사업수지","재무모델링"],"legal.html":["법규 검토","건축 설계"]};
 var PSEL={"listings.html":".ttabs button","fs.html":".fsc-tabs button","legal.html":".fsc-tabs button"};
-function sel(u){return PSEL[u]||TSEL}
+function sel(u){u=u.split("::")[0];return PSEL[u]||TSEL}
 NAV.forEach(function(a){var b=base(a.getAttribute("href")),L=PSUB[b];if(!L)return;
  a.insertAdjacentHTML("beforeend",'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/><\/svg>');
  var d=document.createElement("div");d.className="ag-sub";d.setAttribute("data-p",b);
- d.innerHTML=L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a href="'+b+'" data-u="'+b+'" data-st="'+k+'">'+n+'<em class="ag-n"><\/em><\/a>'}).join("");d.innerHTML='<div class="ag-si">'+d.innerHTML+'<\/div>';
+ d.innerHTML=L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a href="'+b+'" data-u="'+b+'::'+k+'" data-st="'+k+'">'+n+'<em class="ag-n"><\/em><\/a>'}).join("");d.innerHTML='<div class="ag-si">'+d.innerHTML+'<\/div>';
  a.parentNode.insertBefore(d,a.nextSibling);var k="argusSub:"+b;
  try{if(localStorage.getItem(k)==="0"){d.classList.add("cl");a.classList.add("cl")}}catch(e){}
  d.setAttribute("data-k",k)});
@@ -737,10 +741,14 @@ function pickSub(u,t){var n=0;docOf(u,function tryit(d){var bt=[].filter.call(d.
  if(bt&&!bt.disabled){bt.click()}
  var ok=bt&&(bt.classList.contains("on")||bt.getAttribute("aria-selected")==="true"||bt.getAttribute("aria-pressed")==="true");
  if(!ok&&++n<40)return void setTimeout(function(){tryit(d)},300);setTimeout(markSub,80)})}
+/* 세부 항목 탭: 페이지 안 제목을 탭 이름으로 */
+function nameSub(u){var n=title(u),k=0;(function f(){var d;try{d=FR[u]&&FR[u].contentDocument}catch(e){return}
+ var h=d&&d.querySelector(".ph h1,h1.fsc-t,h1");var tn=h&&[].filter.call(h.childNodes,function(x){return x.nodeType===3&&x.data.trim()})[0];
+ if(tn){tn.data=n;try{d.title=n+" · Argus"}catch(e){}}else if(++k<30)setTimeout(f,300)})()}
 function markSub(){[].forEach.call(rail.querySelectorAll(".ag-sub[data-p]"),function(d){var p=d.getAttribute("data-p"),cur="";
  if(S.a===p)try{var dd=p===here?document:(FR[p]&&FR[p].contentDocument);var on=dd&&[].filter.call(dd.querySelectorAll(sel(p)),function(x){return x.classList.contains("on")||x.getAttribute("aria-selected")==="true"||x.getAttribute("aria-pressed")==="true"})[0];cur=on?lab(on):""}catch(e){}
  var dd2=null;try{dd2=p===here?document:(FR[p]&&FR[p].contentDocument)}catch(e){}
- [].forEach.call(d.querySelectorAll("a"),function(x){x.classList.toggle("on",x.getAttribute("data-st")===cur);
+ [].forEach.call(d.querySelectorAll("a"),function(x){x.classList.toggle("on",S.a.indexOf("::")>0?x.getAttribute("data-u")===S.a:x.getAttribute("data-st")===cur);
   if(dd2){var bt=[].filter.call(dd2.querySelectorAll(sel(p)),function(y){return lab(y)===x.getAttribute("data-st")})[0],sm=bt&&bt.querySelector("small");var em=x.querySelector(".ag-n");if(em&&sm)em.textContent=sm.textContent}})})}
 setInterval(markSub,1200);
 var sp=document.createElement("div");sp.className="ag-sp";rail.appendChild(sp);
@@ -805,12 +813,12 @@ function draw(){bar.innerHTML="";
   bar.appendChild(d)});
  var ad=document.createElement("button");ad.className="ag-add";ad.title="새 탭";ad.textContent="+";ad.onclick=function(e){e.stopPropagation();addMenu(ad)};bar.appendChild(ad);
  /* 왼쪽 메뉴 강조 = 지금 탭 */
- var b=S.a.split("#")[0];NAV.forEach(function(a){a.classList.toggle("on",base(a.getAttribute("href"))===b)});
+ var b=S.a.split("#")[0].split("::")[0];NAV.forEach(function(a){a.classList.toggle("on",base(a.getAttribute("href"))===b)});
  if(sub)sub.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-u")===S.a)});
  document.title="Argus Research · "+title(S.a);markSub()}
 function act(u){S.a=u;save();
  if(u===here){panes.classList.remove("on");for(var k in FR)FR[k].classList.remove("on")}
- else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(u);else f.src=u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";f.classList.add("ag-ld");f.addEventListener("load",function(){f.classList.remove("ag-ld")},{once:true});FR[u]=f;panes.appendChild(f)}
+ else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);var SB=u.split("::");if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(SB[0]);else f.src=SB.length>1?SB[0]+"?tab=1":u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";f.classList.add("ag-ld");(function(f,u,SB){f.addEventListener("load",function(){f.classList.remove("ag-ld");if(SB.length>1){pickSub(u,SB[1]);nameSub(u)}},{once:true})})(f,u,SB);FR[u]=f;panes.appendChild(f)}
   for(var x in FR)FR[x].classList.toggle("on",x===u);panes.classList.add("on")}
  draw()}
 function open(u){if(u==="dashboard.html")u="dashboard.html#office";if(!S.l.some(function(t){return t.u===u})){var i=-1;S.l.forEach(function(t,j){if(t.u===S.a)i=j});S.l.splice(i+1,0,{u:u})}act(u)}
@@ -833,7 +841,7 @@ function close(u){var i=-1;S.l.forEach(function(t,j){if(t.u===u)i=j});if(i<0)ret
 function addMenu(btn){var old=document.querySelector(".ag-menu");if(old){old.remove();return}
  var m=document.createElement("div");m.className="ag-menu";var r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-230)+"px";m.style.top=(r.bottom+4)+"px";
  var h='<div class="h">새 탭 열기<\/div><div class="g">대시보드<\/div>'+SEC.map(function(s){return '<a data-u="dashboard.html#'+s[0]+'">'+s[1]+'<\/a>'}).join("")+'<div class="g">데이터 · 도구<\/div>'+
-  NAV.filter(function(a){return base(a.getAttribute("href"))!=="dashboard.html"}).map(function(a){return '<a data-u="'+base(a.getAttribute("href"))+'">'+a.textContent.trim()+'<\/a>'}).join("");
+  NAV.filter(function(a){return base(a.getAttribute("href"))!=="dashboard.html"}).map(function(a){var b=base(a.getAttribute("href")),L=PSUB[b]||[];return '<a data-u="'+b+'">'+a.textContent.trim()+'<\/a>'+L.map(function(t){var n=typeof t==="string"?t:t[0],k=typeof t==="string"?t:t[1];return '<a class="ag-ms" data-u="'+b+'::'+k+'">'+n+'<\/a>'}).join("")}).join("");
  m.innerHTML=h;document.body.appendChild(m);
  m.onclick=function(e){var a=e.target.closest("a");if(a){m.remove();open(a.getAttribute("data-u"))}};
  setTimeout(function(){document.addEventListener("click",function f(e){if(!m.contains(e.target)){m.remove();document.removeEventListener("click",f)}})},0)}
@@ -841,7 +849,7 @@ rail.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!
  var d=a.nextElementSibling;if(d&&d.classList.contains("ag-sub")&&!H.classList.contains("ag-col")){var pp=d.getAttribute("data-p");if(pp&&S.a!==pp){d.classList.remove("cl");a.classList.remove("cl");try{localStorage.setItem(d.getAttribute("data-k"),"1")}catch(_){}go(a);a.blur();return}var c=d.classList.toggle("cl");a.classList.toggle("cl",c);try{localStorage.setItem(d.getAttribute("data-k"),c?"0":"1")}catch(_){}
   a.blur();return}
  go(a);a.blur()});
-function go(a){var u=a.getAttribute("data-u")||base(a.getAttribute("href"));open(u);var st=a.getAttribute("data-st");if(st)pickSub(u,st)}
+function go(a){var u=a.getAttribute("data-u")||base(a.getAttribute("href"));open(u)}
 /* 대시보드 안에서 주소 #이 바뀌면 그 탭 이름도 따라감 */
 addEventListener("hashchange",function(){if(here.indexOf("dashboard.html")===0){var n="dashboard.html"+(location.hash||"#office");if(n===here)return;
  S.l.forEach(function(t){if(t.u===here)t.u=n});if(S.a===here)S.a=n;here=n;save();draw()}});
