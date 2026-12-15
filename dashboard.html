@@ -636,6 +636,10 @@ html.ag-col .ag-srch{cursor:pointer}
 
 /* 새 탭 메뉴: 세부 항목은 들여쓰기 */
 .ag-menu a.ag-ms{padding-left:26px!important;font-size:12.5px;color:#5b616c}
+
+/* 사이트 전체 본문 바탕 흰색 (2026-12): 사이드바(--rail)는 그대로 */
+:root{--bg:#fff!important}
+html,body,.main{background:#fff!important}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
@@ -860,7 +864,7 @@ draw();save();rail.classList.add("ag-built");
     <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="c88a8f1e",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+<script>(function(){var V="39e52218",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
 function go(k){if(k==="dc2")k="dc";if(k==="hotel2")k="hotel";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;

@@ -704,6 +704,10 @@ html.ag-col .ag-srch{cursor:pointer}
 
 /* 새 탭 메뉴: 세부 항목은 들여쓰기 */
 .ag-menu a.ag-ms{padding-left:26px!important;font-size:12.5px;color:#5b616c}
+
+/* 사이트 전체 본문 바탕 흰색 (2026-12): 사이드바(--rail)는 그대로 */
+:root{--bg:#fff!important}
+html,body,.main{background:#fff!important}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
@@ -1392,7 +1396,7 @@ addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.sli
 })();
 </script>
 <script src="fs-host.js?v=abb1bad7f4"></script><script src="fs-app.js?v=abb1bad7f4"></script><script src="fs-cloud.js?v=abb1bad7f4"></script>
-<script>window.ArgusFMVer="8e0d4203ab";(function(){var FMV="8e0d4203ab";function tab(){var fm=location.hash.indexOf("#/fm")===0;document.body.classList.toggle("fs-fm",fm);
+<script>window.ArgusFMVer="b9a0ac4cc7";(function(){var FMV="b9a0ac4cc7";function tab(){var fm=location.hash.indexOf("#/fm")===0;document.body.classList.toggle("fs-fm",fm);
 document.getElementById("fst-su").classList.toggle("on",!fm);document.getElementById("fst-fm").classList.toggle("on",fm);
 var f=document.getElementById("fmf");if(fm&&!f.getAttribute("src"))f.setAttribute("src","fm-app.html?v="+FMV);}
 document.getElementById("fst-su").onclick=function(){if(location.hash.indexOf("#/fm")===0)location.hash="#/input/business-overview";};

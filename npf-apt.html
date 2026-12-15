@@ -733,6 +733,12 @@ header.ak-hd .hright,header.ak-hd .updated{font-size:12px!important;color:#5b616
 g.akh{cursor:default}g.akh.ak-on>rect[fill="transparent"]{fill:rgba(20,36,59,.045)!important}
 g.akh.ak-on circle,g.akh.ak-on rect:not([fill="transparent"]){filter:brightness(.88)}
 svg:has(g.akh)>:not(g.akh){pointer-events:none}
+
+/* 대시보드 바탕 흰색 (2026-12 A안): 사이드바는 그대로, 본문 바탕만 흰색 · 카드는 얇은 연회색 테두리 */
+html,body,.wrap,main{background:#fff!important}
+.card,.kpi,.ak-cm,.panel{background:#fff!important}
+.kpis,.card,.panel,.ak-cm{border-color:#e6e8ec!important;box-shadow:none!important}
+.sec-head{border-bottom-color:#eceef1!important}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
