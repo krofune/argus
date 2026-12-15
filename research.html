@@ -1021,7 +1021,7 @@ render();
 addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const sp=h.get('space');if(sp&&sp!==S.cur&&S.spaces.some(s=>s.id===sp)){S.cur=sp;render()}const it=h.get('item');if(it&&(!$('#wdlg .task')||$('#wdlg .task').dataset.id!==it)&&S.items.some(i=>i.id===it))detail(it)});
 })();
 </script>
-<script>try{var _n=Date.now(),_t=+localStorage.getItem("argusSeen")||0;localStorage.setItem("argusSeen",_n);if(self===top&&_n-_t>18e5&&!(/dashboard\.html$/.test(location.pathname)&&location.hash==="#office"))location.replace("dashboard.html#office")}catch(e){}</script><style>/* ── 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 ── */
+<script>try{var _n=Date.now(),_t=+localStorage.getItem("argusSeen")||0;localStorage.setItem("argusSeen",_n);var _s=0;try{_s=sessionStorage.getItem("agStart");sessionStorage.setItem("agStart","1")}catch(e){_s=1}var _q=location.search.length>1||location.hash.length>1;if(self===top&&(_n-_t>18e5||(!_s&&!_q))){try{var _o=JSON.parse(localStorage.getItem("argusTabs")||"null"),_p=(_o&&_o.l||[]).filter(function(t){return t&&t.p});localStorage.setItem("argusTabs",JSON.stringify({l:_p,a:""}))}catch(e){}if(!(/dashboard\.html$/.test(location.pathname)&&location.hash==="#office"))location.replace("dashboard.html#office")}}catch(e){}</script><style>/* ── 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 ── */
 :root{--sbw:236px}
 html.ag-col{--sbw:60px}
 /* 탭 안(iframe)에 뜬 화면: 머리줄·메뉴 숨김 */
