@@ -390,7 +390,7 @@ body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 @media (max-width:820px){#ag-gate .gx-rt{--d0:0s}#ag-gate .gx-rt>.gx-ft{animation:none;opacity:1}}
 #ag-gate .gx-rt.gx-again{--d0:0s}
 #ag-gate .gx-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
-#ag-gate .gx-ld .ag-dlw{position:absolute}.ag-dlw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;animation:agDlIn .35s ease .12s forwards}.ag-dl{position:relative;width:40px;height:40px;animation:agDlR 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:.75;mix-blend-mode:multiply;transform:rotate(var(--a)) translateY(-10px);animation:agDlM 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i:nth-child(1){--a:0deg;background:#1e2a38}.ag-dl i:nth-child(2){--a:120deg;background:#5e788e}.ag-dl i:nth-child(3){--a:240deg;background:#9aaec2}@keyframes agDlR{to{transform:rotate(360deg)}}@keyframes agDlM{0%,100%{transform:rotate(var(--a)) translateY(-10px)}45%,55%{transform:rotate(var(--a)) translateY(0)}}@keyframes agDlIn{to{opacity:1}}@media (prefers-reduced-motion:reduce){.ag-dl,.ag-dl i{animation-duration:6s}}
+#ag-gate .gx-ld .ag-dlw{position:absolute}html.ag-shell #ag-gate .gx-ld .ag-dlw{left:var(--sbw,236px)}.ag-dlw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;animation:agDlIn .35s ease .12s forwards}.ag-dl{position:relative;width:40px;height:40px;animation:agDlR 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:.75;mix-blend-mode:multiply;transform:rotate(var(--a)) translateY(-10px);animation:agDlM 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i:nth-child(1){--a:0deg;background:#1e2a38}.ag-dl i:nth-child(2){--a:120deg;background:#5e788e}.ag-dl i:nth-child(3){--a:240deg;background:#9aaec2}@keyframes agDlR{to{transform:rotate(360deg)}}@keyframes agDlM{0%,100%{transform:rotate(var(--a)) translateY(-10px)}45%,55%{transform:rotate(var(--a)) translateY(0)}}@keyframes agDlIn{to{opacity:1}}@media (prefers-reduced-motion:reduce){.ag-dl,.ag-dl i{animation-duration:6s}}
 #ag-gate.gx-bye{transition:opacity .6s ease}#ag-gate.gx-bye .gx-cd{animation:agOut .6s cubic-bezier(.4,0,.2,1) forwards}#ag-gate.gx-bye{opacity:0}
 @media (prefers-reduced-motion:reduce){#ag-gate *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 #ag-gate .gx-rt{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:16px 30px 18px;min-width:0}
@@ -726,6 +726,7 @@ html,body,.main{background:#fff!important}
 @keyframes agDlM{0%,100%{transform:rotate(var(--a)) translateY(-10px)}45%,55%{transform:rotate(var(--a)) translateY(0)}}
 @keyframes agDlIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ag-dl,.ag-dl i{animation-duration:6s}}
+.ag-dlw.now{animation:none;opacity:1}.ag-hdl{position:fixed;left:var(--sbw,236px);z-index:150}
 /* 사이트 공통 스크롤 막대 (A안: 얇은 둥근 막대 · 화살표 없음 · 바탕 투명 · 올리면 진해짐) */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
 ::-webkit-scrollbar{width:2px!important;height:2px!important;background:transparent!important}
@@ -741,8 +742,9 @@ html,body,.main{background:#fff!important}
 var SEC=window.ARGUS_SEC||[];
 var H=document.documentElement;
 /* 처음 열 때 메뉴·본문이 밀리며 그려지는 모습을 감추고, 자리 잡으면 부드럽게 보여 줌 */
-H.classList.add("ag-hold");
-(function(){var t0=Date.now(),tm=null,done=false;function fin(){if(done)return;done=true;mo.disconnect();requestAnimationFrame(function(){H.classList.remove("ag-hold")})}
+H.classList.add("ag-hold","ag-shell");
+/* 감춰 둔 동안에도 빈 화면 대신 점 로딩을 본문 가운데에 보여 줌 */
+(function(){var dl=document.createElement("div");dl.className="ag-dlw now ag-hdl";dl.innerHTML='<div class="ag-dl"><i><\/i><i><\/i><i><\/i><\/div>';H.appendChild(dl);var t0=Date.now(),tm=null,done=false;function fin(){if(done)return;done=true;mo.disconnect();requestAnimationFrame(function(){H.classList.remove("ag-hold");setTimeout(function(){dl.remove()},260)})}
  function kick(){clearTimeout(tm);tm=setTimeout(fin,Date.now()-t0<400?240:160)}var mo=new MutationObserver(kick);
  function go(){var m=document.querySelector(".main")||document.body;mo.observe(m,{childList:true,subtree:true});kick()}
  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();setTimeout(fin,1500)})();
@@ -956,7 +958,7 @@ if(S.a!==here)act(S.a);else draw();save();rail.classList.add("ag-built");
     <div class="dframe"><iframe id="dbf-office" title="오피스" loading="lazy"></iframe><iframe id="dbf-logi" title="물류센터" loading="lazy"></iframe><iframe id="dbf-hotel" title="호텔" loading="lazy"></iframe><iframe id="dbf-dc" title="데이터센터" loading="lazy"></iframe><iframe id="dbf-cons" title="시공사 · 신용등급" loading="lazy"></iframe><iframe id="dbf-abs" title="유동화 · 금리" loading="lazy"></iframe><iframe id="dbf-apt" title="아파트 수급 · 분양" loading="lazy"></iframe></div>
   </section>
 </div>
-<script>(function(){var V="5895f6cf",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
+<script>(function(){var V="98af6d84",K=["office","logi","hotel","dc","cons","abs","apt"],P=[],B=document.querySelectorAll(".dtabs button");
 function go(k){if(k==="dc2")k="dc";if(k==="hotel2")k="hotel";if(K.indexOf(k)<0)k="office";B.forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
  K.forEach(function(x){var f=document.getElementById("dbf-"+x);if(x===k&&!f.getAttribute("src"))f.src="npf-"+x+".html?v="+V;f.style.display=x===k?"block":"none"});
  document.getElementById("dbt").textContent=document.querySelector('.dtabs button[data-k="'+k+'"]').textContent;
