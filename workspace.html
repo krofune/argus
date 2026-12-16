@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><script>(function(){if(window.__agPend)return;var P=0,of=window.fetch;if(!of)return;window.fetch=function(){P++;var r;try{r=of.apply(this,arguments)}catch(e){P--;throw e}var d=function(){setTimeout(function(){P--},60)};r.then(d,d);return r};window.__agPend=function(){return P}})()</script><meta name="viewport" content="width=1600"><script>(function(){function f(){var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content",screen.width>=1600?"width=device-width, initial-scale=1":"width=1600")}f();addEventListener("orientationchange",function(){setTimeout(f,200)})})()</script><style>html{overflow-x:hidden}</style><title>Argus Research · 워크스페이스</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   color-scheme:light;
@@ -1041,6 +1041,11 @@ S.a=_sub?_pa:here;
 var bar=document.createElement("div");bar.className="ag-tabs";
 var meta=topb.querySelector(".meta");br&&br.nextSibling?topb.insertBefore(bar,br.nextSibling):topb.appendChild(bar);
 if(meta)topb.appendChild(meta);
+/* 본문(탭 판) 가운데 위치를 기억해 두었다가 다음 로딩 점(로그인 확인 · 처음 화면)도 그 자리에 그림 */
+(function sp(){if(self!==top)return;var r=main.getBoundingClientRect();if(!r.width||!r.height)return void setTimeout(sp,200);var sb=parseFloat(getComputedStyle(H).getPropertyValue("--sbw"))||236;
+ try{localStorage.setItem("agDlPos",JSON.stringify({x:Math.round((r.left+sb+r.right)/2),y:Math.round((r.top+r.bottom)/2),w:innerWidth,h:innerHeight}))}catch(e){}
+ var h=document.querySelector(".ag-hdl");if(h)(function(w,p){try{var e=w.querySelector('.ag-dl'),d=-(Date.now()%2400)+'ms';e.style.animationDelay=d;for(var i=0;i<e.children.length;i++)e.children[i].style.animationDelay=d;if(p&&self===top){var q=JSON.parse(localStorage.getItem('agDlPos')||'null');if(q&&q.w===innerWidth&&q.h===innerHeight){w.style.cssText+=';position:fixed;inset:auto;left:'+(q.x-50)+'px;top:'+(q.y-50)+'px;width:100px;height:100px'}}}catch(_){}})(h,1)})();
+addEventListener("resize",function(){clearTimeout(window.__agSp);window.__agSp=setTimeout(function(){if(self!==top)return;var r=main.getBoundingClientRect();if(!r.width)return;var sb=parseFloat(getComputedStyle(H).getPropertyValue("--sbw"))||236;try{localStorage.setItem("agDlPos",JSON.stringify({x:Math.round((r.left+sb+r.right)/2),y:Math.round((r.top+r.bottom)/2),w:innerWidth,h:innerHeight}))}catch(e){}},300)});
 var panes=document.createElement("div");panes.className="ag-panes";panes.innerHTML='<div class="ag-dlw"><div class="ag-dl"><i><\/i><i><\/i><i><\/i><\/div><\/div>';main.appendChild(panes);
 var FR={};
 function save(){try{localStorage.setItem("argusTabs",JSON.stringify({l:S.l.map(function(t){return t.p?{u:t.u,p:1}:{u:t.u}}),a:S.a}))}catch(e){}}
