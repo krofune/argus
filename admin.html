@@ -59,7 +59,7 @@ body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 @media (max-width:820px){#ag-gate .gx-rt{--d0:0s}#ag-gate .gx-rt>.gx-ft{animation:none;opacity:1}}
 #ag-gate .gx-rt.gx-again{--d0:0s}
 #ag-gate .gx-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
-#ag-gate .gx-ld .ag-dlw{position:absolute}html.ag-shell #ag-gate .gx-ld .ag-dlw{left:var(--sbw,236px)}.ag-dlw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;animation:agDlIn .35s ease .12s forwards}.ag-dl{position:relative;width:40px;height:40px;animation:agDlR 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:.75;mix-blend-mode:multiply;transform:rotate(var(--a)) translateY(-10px);animation:agDlM 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i:nth-child(1){--a:0deg;background:#1e2a38}.ag-dl i:nth-child(2){--a:120deg;background:#5e788e}.ag-dl i:nth-child(3){--a:240deg;background:#9aaec2}@keyframes agDlR{to{transform:rotate(360deg)}}@keyframes agDlM{0%,100%{transform:rotate(var(--a)) translateY(-10px)}45%,55%{transform:rotate(var(--a)) translateY(0)}}@keyframes agDlIn{to{opacity:1}}@media (prefers-reduced-motion:reduce){.ag-dl,.ag-dl i{animation-duration:6s}}
+#ag-gate .gx-ld .ag-dlw{position:absolute}.ag-dlw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}.ag-dl{position:relative;width:40px;height:40px;animation:agDlR 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;opacity:.75;mix-blend-mode:multiply;transform:rotate(var(--a)) translateY(-10px);animation:agDlM 2.4s cubic-bezier(.65,0,.35,1) infinite}.ag-dl i:nth-child(1){--a:0deg;background:#1e2a38}.ag-dl i:nth-child(2){--a:120deg;background:#5e788e}.ag-dl i:nth-child(3){--a:240deg;background:#9aaec2}@keyframes agDlR{to{transform:rotate(360deg)}}@keyframes agDlM{0%,100%{transform:rotate(var(--a)) translateY(-10px)}45%,55%{transform:rotate(var(--a)) translateY(0)}}@media (prefers-reduced-motion:reduce){.ag-dl,.ag-dl i{animation-duration:6s}}
 #ag-gate.gx-bye{transition:opacity .6s ease}#ag-gate.gx-bye .gx-cd{animation:agOut .6s cubic-bezier(.4,0,.2,1) forwards}#ag-gate.gx-bye{opacity:0}
 @media (prefers-reduced-motion:reduce){#ag-gate *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 #ag-gate .gx-rt{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:16px 30px 18px;min-width:0}
@@ -99,7 +99,7 @@ body.ag-locked>:not(#ag-gate):not(script){display:none!important}
 .ag-user a,.ag-user button{background:none;border:0;color:inherit;opacity:.8;font:inherit;cursor:pointer;text-decoration:none;padding:0}
 .ag-user a:hover,.ag-user button:hover{opacity:1;text-decoration:underline}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
 <style>
 body{margin:0;font-family:Pretendard,sans-serif;color:#1d2733;background:#f3f5f8;min-width:1100px}
@@ -126,7 +126,8 @@ input.memo{width:100%;border:1px solid #e3e7ec;padding:5px 8px;font:inherit;font
 .ac{font-size:11px;padding:2px 7px;font-weight:600}.ac.login{background:#eef1f5;color:#3b4552}.ac.view{background:#eaf2fb;color:#1f5fa8}.ac.download{background:#fbf3e3;color:#8a5a00}.ac.open{background:#f4ecfb;color:#7b3fb3}
 .tgt{font-size:12.5px;word-break:break-all}.more{text-align:center;margin:12px 0}.more button{border:1px solid #c9d0d9;background:#fff;padding:6px 16px;font:inherit;font-size:12.5px;cursor:pointer}.msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14243b;color:#fff;padding:9px 16px;font-size:13px;display:none}
 </style></head><body class="ag-locked">
-<div id="ag-gate" role="dialog" aria-modal="true" aria-label="로그인"></div>
+<div id="ag-gate" role="dialog" aria-modal="true" aria-label="로그인"><div class="gx-ld"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div></div>
+<script>(function(w,p){try{var e=w.querySelector('.ag-dl'),d=-(Date.now()%2400)+'ms';e.style.animationDelay=d;for(var i=0;i<e.children.length;i++)e.children[i].style.animationDelay=d;if(p&&self===top){var q=JSON.parse(localStorage.getItem('agDlPos')||'null');if(q&&q.w===innerWidth&&q.h===innerHeight){w.style.cssText+=';position:fixed;inset:auto;left:'+(q.x-50)+'px;top:'+(q.y-50)+'px;width:100px;height:100px'}}}catch(_){}})(document.querySelector("#ag-gate .ag-dlw"),1)</script>
 <script>
 (function(){
 const U="https://rxrpwwjibvjetlgdpjod.supabase.co",K="sb_publishable_Q6gikKDsSKSJjCf5Qe5WWA_iR2FVX5p",G=document.getElementById('ag-gate');
@@ -155,7 +156,7 @@ function view(state,p,msg){
   if(!G)return;
   const who=p?`<div class="gx-who">${av(p)}<div><div>${esc(p.name||'')}</div><div style="color:#9aaec2;font-size:12px">${esc(p.email||'')}</div></div></div>`:'';
   const out='<div class="gx-sw"><button id="ag-out">다른 계정으로 로그인</button></div>';
-  if(state==='loading'){if(!G.querySelector('.gx-cd'))G.innerHTML=`<div class="gx-ld"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div>`;else{const md=G.querySelector('.gx-md');if(md)md.innerHTML='<div style="position:relative;height:60px"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div>'}return}
+  if(state==='loading'){if(G.querySelector('.gx-ld'))return;if(!G.querySelector('.gx-cd'))G.innerHTML=`<div class="gx-ld"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div>`;else{const md=G.querySelector('.gx-md');if(md)md.innerHTML='<div style="position:relative;height:60px"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div>'}return}
   const fresh=!G.querySelector('.gx-cd');
   if(fresh)G.innerHTML=`<div class="gx-cd">${LEFT()}<div class="gx-rt"></div></div>`;
   const rt=G.querySelector('.gx-rt');rt.classList.toggle('gx-again',!fresh);rt.innerHTML=`<div class="gx-md">${
@@ -279,7 +280,7 @@ ArgusAuth.ready(async ({sb,profile})=>{
   const DN={deals:'딜 DB',listings:'매물·공고',research:'뉴스·리서치',markets:'시장지표',market:'시장지표',news:'뉴스레터',newsletters:'뉴스레터',reports:'리서치 보고서'};
   const PN={office:'대시보드 · 오피스',logi:'대시보드 · 물류센터',hotel:'대시보드 · 호텔',hotel2:'대시보드 · 호텔 상세',dc:'대시보드 · 데이터센터',dc2:'대시보드 · 허가 분석',cons:'대시보드 · 시공사',abs:'대시보드 · 유동화',apt:'대시보드 · 아파트'};
   async function drawD(){let o={};try{o=JSON.parse(localStorage.getItem('argusMeta')||'{}')}catch(e){}const k=Object.keys(o);document.getElementById('td').innerHTML=k.map(p=>`<tr><td>${esc(o[p].t||p)}</td><td class="mono">${esc(o[p].m)}</td><td class="mono">${d(o[p].at)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">아직 모인 정보가 없습니다 — 딜 DB · 시장지표 · 매물·공고 · 뉴스·리서치를 한 번 열면 채워집니다</td></tr>';
-    const ts=document.getElementById('ts');ts.innerHTML='<tr><td colspan="3" class="empty">불러오는 중…</td></tr>';const R=[];
+    const ts=document.getElementById('ts');ts.innerHTML='<tr><td colspan="3" class="empty" aria-label="불러오는 중"><span style="display:flex;justify-content:center;align-items:center;min-height:64px"><span class="ag-dl"><i></i><i></i><i></i></span></span></td></tr>';const R=[];
     try{const q=await sb.from('site_data').select('key,updated_at').order('updated_at',{ascending:false});(q.data||[]).forEach(x=>R.push([DN[x.key]||x.key,'site_data · '+x.key,x.updated_at]))}catch(e){}
     await Promise.all(Object.keys(PN).map(async p=>{try{const q=await sb.storage.from('private').list('npf/'+p+'/data',{search:'page.html'});const f=(q.data||[]).find(x=>x.name==='page.html');if(f)R.push([PN[p],'npf/'+p+'/data/page.html',f.updated_at||f.created_at])}catch(e){}}));
     R.sort((a,b)=>String(b[2]).localeCompare(String(a[2])));
