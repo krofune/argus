@@ -543,7 +543,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>window.ARGUS_DATA=k=>new Promise((res,rej)=>ArgusAuth.ready(async({sb})=>{const r=await sb.from('site_data').select('payload').eq('key',k).single();if(r.error)rej(new Error('데이터를 불러오지 못했습니다: '+r.error.message));else res(r.data.payload)}));</script>
 <header class="top"><div class="brand"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><g fill="none" stroke="#8fa3bd" stroke-width="1.2"><circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="4" cy="10" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="10" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></g><circle cx="10" cy="10" r="2.6" fill="#6ea6dd"/></svg>Argus <small>Research</small></div><span class="sep"></span><span class="crumb">홈 · <b>대시보드</b> · <span id="dbt"></span></span><span class="sp"></span><span data-ag-user style="display:flex"></span></header>
 <div class="main">
-  <script>try{var _n=Date.now(),_t=+localStorage.getItem("argusSeen")||0;localStorage.setItem("argusSeen",_n);var _s=0;try{_s=sessionStorage.getItem("agStart");sessionStorage.setItem("agStart","1")}catch(e){_s=1}var _q=/(^|[?&])share=1(&|$)/.test(location.search.slice(1));if(_q)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}if(self===top&&(_n-_t>18e5||!_s)&&!_q){try{var _o=JSON.parse(localStorage.getItem("argusTabs")||"null"),_p=(_o&&_o.l||[]).filter(function(t){return t&&t.p});localStorage.setItem("argusTabs",JSON.stringify({l:_p,a:""}))}catch(e){}if(!(/dashboard\.html$/.test(location.pathname)&&location.hash==="#office"))location.replace("dashboard.html#office")}}catch(e){}</script><style>/* ── 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 ── */
+  <script>try{var _n=Date.now(),_t=+localStorage.getItem("argusSeen")||0;localStorage.setItem("argusSeen",_n);var _s=0;try{_s=sessionStorage.getItem("agStart");sessionStorage.setItem("agStart","1")}catch(e){_s=1}var _q=/(^|[?&])share=1(&|$)/.test(location.search.slice(1));if(_q)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}var _v="";try{_v=(performance.getEntriesByType("navigation")[0]||{}).type||""}catch(e){}var _r=0;try{_r=document.referrer&&new URL(document.referrer).host===location.host}catch(e){}if(self===top&&(_n-_t>18e5||!_s||(_v==="navigate"&&!_r))&&!_q){try{var _o=JSON.parse(localStorage.getItem("argusTabs")||"null"),_p=(_o&&_o.l||[]).filter(function(t){return t&&t.p});localStorage.setItem("argusTabs",JSON.stringify({l:_p,a:""}))}catch(e){}if(!(/dashboard\.html$/.test(location.pathname)&&location.hash==="#office"))location.replace("dashboard.html#office")}}catch(e){}</script><style>/* ── 새 틀: 왼쪽 메뉴(검색 · 대시보드 하위 · 회원 카드) + 브라우저식 탭 ── */
 :root{--sbw:236px}
 html.ag-col{--sbw:60px}
 /* 탭 안(iframe)에 뜬 화면: 머리줄·메뉴 숨김 */
@@ -858,8 +858,9 @@ srch.addEventListener("mousedown",function(e){if(H.classList.contains("ag-col"))
 var S;try{S=JSON.parse(localStorage.getItem("argusTabs")||"null")}catch(e){}
 if(!S||!S.l||!S.l.length)S={l:[],a:""};
 S.l=S.l.filter(function(t){return t&&t.u});
-if(!S.l.some(function(t){return t.u===here}))S.l.push({u:here});
-S.a=here;
+var _pa=S.a,_sub=_pa&&_pa!==here&&_pa.split("::")[0]===here&&S.l.some(function(t){return t.u===_pa});
+if(!_sub&&!S.l.some(function(t){return t.u===here}))S.l.push({u:here});
+S.a=_sub?_pa:here;
 var bar=document.createElement("div");bar.className="ag-tabs";
 var meta=topb.querySelector(".meta");br&&br.nextSibling?topb.insertBefore(bar,br.nextSibling):topb.appendChild(bar);
 if(meta)topb.appendChild(meta);
@@ -884,7 +885,11 @@ function draw(){bar.innerHTML="";
  var b=S.a.split("#")[0].split("::")[0];NAV.forEach(function(a){a.classList.toggle("on",base(a.getAttribute("href"))===b)});
  if(sub)sub.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-u")===S.a)});
  document.title="Argus Research · "+title(S.a);markSub()}
-function act(u){S.a=u;save();
+var HOMEURL=location.pathname+location.search+location.hash,PREV;
+function syncUrl(u){try{if(window.ARGUS_HERE||window.ARGUS_PANE)return;var cur=location.pathname+location.search+location.hash;
+ if(PREV===here||PREV===undefined)HOMEURL=cur;
+ var dir=location.pathname.replace(/[^\/]*$/,"");var t=u===here?HOMEURL:dir+u.split("::")[0];if(t!==cur)history.replaceState(history.state,"",t)}catch(e){}PREV=u}
+function act(u){syncUrl(u);S.a=u;save();
  if(u===here){panes.classList.remove("on");for(var k in FR)FR[k].classList.remove("on")}
  else{var f=FR[u];if(!f){f=document.createElement("iframe");f.title=title(u);var SB=u.split("::");if(window.ARGUS_PANE)f.srcdoc=window.ARGUS_PANE(SB[0]);else f.src=SB.length>1?SB[0]+"?tab=1":u.indexOf("#")>0?u.replace("#","?tab=1#"):u+"?tab=1";f.classList.add("ag-ld");(function(f,u,SB){f.addEventListener("load",function(){f.classList.remove("ag-ld");if(SB.length>1){pickSub(u,SB[1]);nameSub(u)}},{once:true})})(f,u,SB);FR[u]=f;panes.appendChild(f)}
   for(var x in FR)FR[x].classList.toggle("on",x===u);panes.classList.add("on")}
@@ -921,7 +926,7 @@ function go(a){var u=a.getAttribute("data-u")||base(a.getAttribute("href"));open
 /* 대시보드 안에서 주소 #이 바뀌면 그 탭 이름도 따라감 */
 addEventListener("hashchange",function(){if(here.indexOf("dashboard.html")===0){var n="dashboard.html"+(location.hash||"#office");if(n===here)return;
  S.l.forEach(function(t){if(t.u===here)t.u=n});if(S.a===here)S.a=n;here=n;save();draw()}});
-draw();save();rail.classList.add("ag-built");
+if(S.a!==here)act(S.a);else draw();save();rail.classList.add("ag-built");
 })})();
 </script><nav class="rail">
     <div class="rs">데이터</div>
