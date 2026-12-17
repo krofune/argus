@@ -1095,7 +1095,7 @@ const S=DB.series.map((s,ix)=>{const pts=Object.entries(s.d).map(([p,a])=>({p,t:
 const ASSETS=['오피스','물류','리테일','호텔','투자','주거','데이터센터'].filter(a=>S.some(s=>s.a===a));
 const f1=(v,u)=>v==null?'—':Math.abs(v)>=1000?Math.round(v).toLocaleString():(+v.toFixed(2)).toLocaleString(undefined,{maximumFractionDigits:2});
 const fname=i=>(DB.files[i]||'').split(/[\\/]/).pop();
-const defOf=s=>DB.defs[s.id]||DB.defs[(s.id||'').split('·')[0]]||null;
+const defOf=s=>(s.dk&&DB.defs[s.dk])||DB.defs[s.id]||DB.defs[(s.id||'').split('·')[0]]||null;
 $('#updated').textContent=`KOREA CRE DB · 시계열 ${S.length.toLocaleString()}개 · 보고서 ${DB.files.length}건 · 기준 ${DB.updated}`;
 
 // ── 공통 차트 (시간축 · 좌/우 2단위) — 오피스 대시보드 톤 · 첫 렌더 라인 드로우 · 끝값 라벨
