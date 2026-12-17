@@ -1085,7 +1085,7 @@ function renderTable(rows){const MM=memos();
       <td class="r num">${pct(x.ltv)}</td>
       <td class="r num">${pct(x.allin)}</td>
       <td class="r num">${pct(x.cap)}</td></tr>`}).join('')||`<tr><td colspan="13" class="empty" style="text-align:center">조건에 맞는 딜이 없습니다</td></tr>`;
-  document.querySelectorAll('#tb tr[data-i]').forEach(tr=>tr.onclick=()=>openDrawer(+tr.dataset.i));
+  document.querySelectorAll('#tb tr[data-i]').forEach(tr=>tr.onclick=()=>{const i=+tr.dataset.i,sl=getSelection&&String(getSelection()).trim();if(sl&&tr.contains(getSelection().anchorNode))return;S.open===i&&document.getElementById('dr').classList.contains('open')?closeDrawer():openDrawer(i)});
   // pager
   const pg=document.getElementById('pg');let h=`<button ${S.page<=1?'disabled':''} data-p="${S.page-1}">‹</button>`;
   let gap=false;for(let i=1;i<=pages;i++){if(pages>7&&Math.abs(i-S.page)>1&&i!==1&&i!==pages){if(!gap){h+='<span class="gap">…</span>';gap=true}continue}gap=false;h+=`<button data-p="${i}" class="${i===S.page?'on':''}">${i}</button>`}
