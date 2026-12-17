@@ -989,7 +989,7 @@ if(S.a!==here)act(S.a);else draw();save();rail.classList.add("ag-built");
 
 <script>
 const KIND_COLOR={'매각완료':'--b-done','우협선정':'--b-pref','매각추진':'--b-mkt','매각예정':'--b-mkt','자문사 선정':'--b-mkt','입찰예정':'--b-bid','매각철회':'--b-wd','본PF':'--b-pf','브릿지론':'--b-br','담보대출':'--b-ln','기타 조달':'--b-ln'};
-const STAGE_ORDER=['자문사 선정','매각추진','입찰예정','우협선정','매각예정','매각완료','매각철회','브릿지론','본PF','담보대출','기타 조달'];
+const STAGE_ORDER=['자문사 선정','매각추진','입찰예정','우협선정','매각예정','매각완료','매각철회','공매 진행','공매 유찰','수의계약 추진','공매 낙찰','수의계약 완료','브릿지론','본PF','담보대출','기타 조달'];
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtEok=n=>n>=10000?(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'조':Math.round(n).toLocaleString('ko-KR')+'억';
@@ -999,7 +999,7 @@ const badge=k=>{const c=css(KIND_COLOR[k]||'--b-ln');return `<span class="badge"
 let D=[],TODAY;
 const FACETS=[
   {k:'q',t:'기간',desc:1,allTime:1},
-  {k:'grp',t:'구분',color:v=>v==='조달'?'#5e788e':'#c8d3df'},
+  {k:'grp',t:'구분',color:v=>v==='조달'?'#5e788e':v==='공매'?'#5e788e':'#c8d3df'},
   {k:'cat',t:'섹터'},
   {k:'kind',t:'진행단계',order:STAGE_ORDER,color:v=>css(KIND_COLOR[v]||'--b-ln')},
   {k:'asset',t:'자산유형'},
@@ -1072,7 +1072,7 @@ function renderTable(rows){const MM=memos();
     const amt=x.eok?`<span class="num">${fmtEok(x.eok)}</span>`:`<span class="mut">${esc(x.amt||'미공개')}</span>`;
     const lender=x.lender?esc(x.lender):dash;
     return `<tr data-i="${idx}" class="${S.open===idx?'sel':''}">
-      <td class="bar"><i style="background:${x.grp==='조달'?'#5e788e':'#c8d3df'}"></i></td>
+      <td class="bar"><i style="background:${x.grp==='조달'?'#5e788e':x.grp==='공매'?'#5e788e':'#c8d3df'}"></i></td>
       <td class="dt num">${x.date.slice(5)}</td>
       <td class="dt num">${qtr(x.date)}</td>
       <td class="nm ${x.size?'two':''}" title="${esc(x.name)}">${esc(x.name)}${MM[dkey(x)]?`<span class="mico" data-tip="${esc('<b>내 메모</b><div>'+esc(MM[dkey(x)].t.slice(0,200))+'</div>')}">메모</span>`:''}${x.size?`<span class="sub">${esc(x.size)}</span>`:''}</td>
