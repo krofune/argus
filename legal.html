@@ -536,12 +536,21 @@ function chip(p){
 let ready=null;const waiters=[];
 window.ArgusAuth={ready(cb){ready?cb(ready):waiters.push(cb)},client:()=>sb,
   async file(name){const {data,error}=await sb.storage.from('private').createSignedUrl(name,120,{download:name});if(error)throw error;window.ArgusAuth.log&&window.ArgusAuth.log('download',name);return data.signedUrl}};
+/* 탭(iframe) 안 화면은 로그인 창을 따로 띄우지 않고, 바깥 화면에서 로그인되면(같은 저장소) 바로 이어서 연다.
+   다른 탭·창에서 로그아웃되면 바깥 화면은 로그인 화면으로 돌아간다. */
+const AK=k=>!!k&&/^sb-.+-auth-token$/.test(k);let WI=null;
+function stopWait(){if(WI){clearInterval(WI.t);removeEventListener('storage',WI.f);WI=null}}
+function waitIn(){if(WI)return;const go=()=>{stopWait();boot()};const f=e=>{if(AK(e.key)&&e.newValue)go()};
+  const t=self!==top?setInterval(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session)go()}catch(_){}},2500):0;
+  WI={f,t};addEventListener('storage',f)}
+addEventListener('storage',e=>{if(ready&&AK(e.key)&&!e.newValue&&self===top)location.reload()});
 async function boot(){
   view('loading');ready=null;
   if(!window.supabase){view('error',null,'로그인 모듈을 불러오지 못했습니다. 네트워크를 확인해 주세요.');return}
   sb=sb||window.supabase.createClient(U,K,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){view('login');return}
+  if(!session){waitIn();if(self!==top){view('loading');return}view('login');return}
+  stopWait();
   const {data:p,error}=await sb.rpc('touch_me');
   if(error||!p){view('error',null,error?error.message:'회원 정보를 찾지 못했습니다.');return}
   if(p.status!=='approved'){view(p.status==='rejected'?'rejected':'pending',p);return}

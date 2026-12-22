@@ -586,12 +586,21 @@ function chip(p){
 let ready=null;const waiters=[];
 window.ArgusAuth={ready(cb){ready?cb(ready):waiters.push(cb)},client:()=>sb,
   async file(name){const {data,error}=await sb.storage.from('private').createSignedUrl(name,120,{download:name});if(error)throw error;window.ArgusAuth.log&&window.ArgusAuth.log('download',name);return data.signedUrl}};
+/* 탭(iframe) 안 화면은 로그인 창을 따로 띄우지 않고, 바깥 화면에서 로그인되면(같은 저장소) 바로 이어서 연다.
+   다른 탭·창에서 로그아웃되면 바깥 화면은 로그인 화면으로 돌아간다. */
+const AK=k=>!!k&&/^sb-.+-auth-token$/.test(k);let WI=null;
+function stopWait(){if(WI){clearInterval(WI.t);removeEventListener('storage',WI.f);WI=null}}
+function waitIn(){if(WI)return;const go=()=>{stopWait();boot()};const f=e=>{if(AK(e.key)&&e.newValue)go()};
+  const t=self!==top?setInterval(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session)go()}catch(_){}},2500):0;
+  WI={f,t};addEventListener('storage',f)}
+addEventListener('storage',e=>{if(ready&&AK(e.key)&&!e.newValue&&self===top)location.reload()});
 async function boot(){
   view('loading');ready=null;
   if(!window.supabase){view('error',null,'로그인 모듈을 불러오지 못했습니다. 네트워크를 확인해 주세요.');return}
   sb=sb||window.supabase.createClient(U,K,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){view('login');return}
+  if(!session){waitIn();if(self!==top){view('loading');return}view('login');return}
+  stopWait();
   const {data:p,error}=await sb.rpc('touch_me');
   if(error||!p){view('error',null,error?error.message:'회원 정보를 찾지 못했습니다.');return}
   if(p.status!=='approved'){view(p.status==='rejected'?'rejected':'pending',p);return}
@@ -1061,7 +1070,7 @@ if(S.a!==here)act(S.a);else draw();save();rail.classList.add("ag-built");
     <div id="fsc-toast" class="fsc-toast"></div>
   </section>
 </div>
-<script>window.ArgusFSBase="";window.ArgusFSVer="f54c9441cc";</script>
+<script>window.ArgusFSBase="";window.ArgusFSVer="7478808d9e";</script>
 <style>@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 .wmenu{position:fixed;z-index:200;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,36,59,.16);padding:5px;min-width:190px;border-radius:8px}
 .wmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;font-size:12.5px;color:var(--tx);border-radius:5px}
@@ -1507,8 +1516,8 @@ render();
 addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const sp=h.get('space');if(sp&&sp!==S.cur&&S.spaces.some(s=>s.id===sp)){S.cur=sp;render()}const it=h.get('item');if(it&&(!$('#wdlg .task')||$('#wdlg .task').dataset.id!==it)&&S.items.some(i=>i.id===it))detail(it)});
 })();
 </script>
-<script src="fs-host.js?v=f54c9441cc"></script><script src="fs-app.js?v=f54c9441cc"></script><script src="fs-cloud.js?v=f54c9441cc"></script>
-<script>window.ArgusFMVer="b9a0ac4cc7";(function(){var FMV="b9a0ac4cc7";function tab(){var fm=location.hash.indexOf("#/fm")===0;document.body.classList.toggle("fs-fm",fm);
+<script src="fs-host.js?v=7478808d9e"></script><script src="fs-app.js?v=7478808d9e"></script><script src="fs-cloud.js?v=7478808d9e"></script>
+<script>window.ArgusFMVer="8b5d762aff";(function(){var FMV="8b5d762aff";function tab(){var fm=location.hash.indexOf("#/fm")===0;document.body.classList.toggle("fs-fm",fm);
 document.getElementById("fst-su").classList.toggle("on",!fm);document.getElementById("fst-fm").classList.toggle("on",fm);
 var f=document.getElementById("fmf");if(fm&&!f.getAttribute("src"))f.setAttribute("src","fm-app.html?v="+FMV);}
 document.getElementById("fst-su").onclick=function(){if(location.hash.indexOf("#/fm")===0)location.hash="#/input/business-overview";};
