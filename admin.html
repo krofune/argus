@@ -124,7 +124,13 @@ input.memo{width:100%;border:1px solid #e3e7ec;padding:5px 8px;font:inherit;font
 .fbar{display:flex;gap:8px;margin:18px 0 12px}.fbar select,.fbar button{border:1px solid #c9d0d9;background:#fff;height:32px;padding:0 10px;font:inherit;font-size:13px}
 .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.sum div{background:#fff;border:1px solid #dfe3e9;padding:10px 14px}.sum b{display:block;font:500 20px 'Pretendard'}.sum span{font-size:12px;color:#5b6675}
 .ac{font-size:11px;padding:2px 7px;font-weight:600}.ac.login{background:#eef1f5;color:#3b4552}.ac.view{background:#eaf2fb;color:#1f5fa8}.ac.download{background:#fbf3e3;color:#8a5a00}.ac.open{background:#f4ecfb;color:#7b3fb3}
-.tgt{font-size:12.5px;word-break:break-all}.more{text-align:center;margin:12px 0}.more button{border:1px solid #c9d0d9;background:#fff;padding:6px 16px;font:inherit;font-size:12.5px;cursor:pointer}.msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14243b;color:#fff;padding:9px 16px;font-size:13px;display:none}
+.mb{margin:0;font-size:13px;color:#1d2733;font-weight:500;text-align:left}.mb:hover{text-decoration:underline}
+.mp{position:fixed;top:0;right:0;bottom:0;width:460px;background:#fff;border-left:1px solid #c9d0d9;box-shadow:-10px 0 30px rgba(20,36,59,.10);transform:translateX(102%);visibility:hidden;transition:transform .28s ease,visibility .28s;overflow:auto;z-index:50}.mp.on{transform:none;visibility:visible}
+.mp .hd{position:sticky;top:0;background:#fff;display:flex;align-items:flex-start;gap:10px;padding:18px 20px 14px;border-bottom:1px solid #dfe3e9;border-top:3px solid #1e2a38}.mp h2{font-size:17px;margin:0}.mp .hd>div{flex:1}.mp .x{background:none;border:0;font-size:20px;line-height:1;color:#8b95a3;cursor:pointer}
+.mp section{padding:14px 20px 4px}.mp .act{margin:14px 0 6px}.mp h3{font-size:12px;font-weight:600;color:#5b6675;margin:0 0 8px}.mp dl{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;margin:0;font-size:13px}.mp dt{color:#5b6675}.mp dd{margin:0;word-break:break-all}
+.mp .n3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #dfe3e9}.mp .n3 div{padding:9px 12px;border-left:1px solid #dfe3e9;font-size:12px;color:#5b6675}.mp .n3 div:first-child{border-left:0}.mp .n3 b{display:block;font-size:17px;font-weight:500;color:#1d2733}
+.mp table{border:0;font-size:12.5px}.mp td{padding:7px 0}.mp td+td{padding-left:12px}.mp td:last-child{text-align:right;color:#5b6675;white-space:nowrap}
+.ipl{margin:0;font-size:12.5px;font-variant-numeric:tabular-nums}.nt{color:#1d2733}#ti td{word-break:keep-all}#ta td:last-child .ipl{font-size:12px}.tgt{font-size:12.5px;word-break:break-all}.more{text-align:center;margin:12px 0}.more button{border:1px solid #c9d0d9;background:#fff;padding:6px 16px;font:inherit;font-size:12.5px;cursor:pointer}.msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14243b;color:#fff;padding:9px 16px;font-size:13px;display:none}
 </style></head><body class="ag-locked">
 <div id="ag-gate" role="dialog" aria-modal="true" aria-label="로그인"><div class="gx-ld"><div class="ag-dlw" aria-label="확인 중"><div class="ag-dl"><i></i><i></i><i></i></div></div></div></div>
 <script>(function(w,p){try{var e=w.querySelector('.ag-dl'),d=-(Date.now()%2400)+'ms';e.style.animationDelay=d;for(var i=0;i<e.children.length;i++)e.children[i].style.animationDelay=d;if(p&&self===top){var q=JSON.parse(localStorage.getItem('agDlPos')||'null');if(q&&q.w===innerWidth&&q.h===innerHeight){w.style.cssText+=';position:fixed;inset:auto;left:'+(q.x-50)+'px;top:'+(q.y-50)+'px;width:100px;height:100px'}}}catch(_){}})(document.querySelector("#ag-gate .ag-dlw"),1)</script>
@@ -133,7 +139,7 @@ input.memo{width:100%;border:1px solid #e3e7ec;padding:5px 8px;font:inherit;font
 const U="https://rxrpwwjibvjetlgdpjod.supabase.co",K="sb_publishable_Q6gikKDsSKSJjCf5Qe5WWA_iR2FVX5p",G=document.getElementById('ag-gate');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MARK="<svg viewBox=\"0 0 64 64\" width=\"24\" height=\"24\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"11\" fill=\"#1e2a38\"/><circle cx=\"32.00\" cy=\"24.50\" r=\"12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.2\"/><circle cx=\"38.50\" cy=\"35.75\" r=\"12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.2\"/><circle cx=\"25.50\" cy=\"35.75\" r=\"12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.2\"/></svg>";
-const FT='<div class="gx-ft">승인된 회원만 이용할 수 있는 비공개 리서치 사이트입니다. 서비스 운영과 보안을 위해 접속·열람·다운로드 기록이 저장되며 관리자가 확인할 수 있습니다.</div>';
+const FT='<div class="gx-ft">승인 회원 전용 사이트입니다. 보안을 위해 이용 기록과 IP·기기 정보를 저장합니다.</div>';
 const av=p=>p&&p.avatar?`<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer">`:`<i>${esc(((p&&(p.name||p.email))||'?').slice(0,1))}</i>`;
 const EYE='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function LEFT(){
@@ -235,20 +241,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <main><h1>회원 관리</h1><div class="sub">회원가입한 사람은 '승인 대기'로 들어옵니다. 승인한 계정만 사이트와 데이터를 볼 수 있습니다.</div>
-<div class="views" id="views"><button data-v="m" class="on">회원</button><button data-v="a">활동 기록</button><button data-v="d">데이터 현황</button></div>
+<div class="views" id="views"><button data-v="m" class="on">회원</button><button data-v="a">활동 기록</button><button data-v="i">접속 IP</button><button data-v="d">데이터 현황</button></div>
 <section id="v-m">
-<div class="tabs" id="tabs"><button data-s="pending" class="on">승인 대기<b id="n-pending">0</b></button><button data-s="approved">승인됨<b id="n-approved">0</b></button><button data-s="rejected">거절<b id="n-rejected">0</b></button></div>
+<div class="tabs" id="tabs"><button data-s="pending" class="on">승인 대기<b id="n-pending">0</b></button><button data-s="approved">승인됨<b id="n-approved">0</b></button><button data-s="rejected">거절 · 이용 정지<b id="n-rejected">0</b></button></div>
 <table><thead><tr><th>회원</th><th>이메일</th><th>가입일</th><th>최근 접속</th><th>30일 접속·다운로드</th><th>상태</th><th style="width:18%">메모 (소속 등)</th><th>처리</th></tr></thead><tbody id="tb"></tbody></table></section>
 <section id="v-a" style="display:none">
 <div class="fbar"><select id="f-u"><option value="">전체 회원</option></select><select id="f-a"><option value="">모든 기록</option><option value="login">로그인</option><option value="view">페이지 열람</option><option value="download">다운로드</option><option value="open">원문·외부 링크 열기</option></select><select id="f-d"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="90">최근 90일</option><option value="3650">전체</option></select><span style="flex:1"></span><button id="f-csv">CSV로 받기</button></div>
 <div class="sum" id="sum"></div>
-<table><thead><tr><th style="width:150px">시각</th><th style="width:200px">회원</th><th style="width:120px">기록</th><th>대상</th></tr></thead><tbody id="ta"></tbody></table><div class="more"><button id="f-more">더 보기</button></div>
+<table><thead><tr><th style="width:150px">시각</th><th style="width:200px">회원</th><th style="width:120px">기록</th><th>대상</th><th style="width:210px">IP · 기기</th></tr></thead><tbody id="ta"></tbody></table><div class="more"><button id="f-more">더 보기</button></div>
 </section>
+<section id="v-i" style="display:none">
+<div class="fbar"><select id="i-u"><option value="">전체 회원</option></select><select id="i-k"><option value="">모든 IP</option><option value="s">여러 회원이 쓴 IP만</option><option value="m">IP가 5개 이상인 회원만</option></select><select id="i-d"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="90">최근 90일</option><option value="365">최근 1년</option><option value="36500">전체</option></select><span style="flex:1"></span><button id="i-csv">CSV로 받기</button></div>
+<div class="sum" id="i-sum"></div>
+<table><thead><tr><th style="width:170px">회원</th><th>소속 · 직급</th><th style="width:125px">IP 주소</th><th style="width:140px">기기</th><th style="width:105px">로그인 · 활동</th><th style="width:135px">처음 접속</th><th style="width:135px">최근 접속</th><th style="width:150px">참고</th></tr></thead><tbody id="ti"></tbody></table>
+<p class="sub" style="margin:12px 0 0">같은 회사·건물에서는 여러 회원의 IP가 같을 수 있고, 휴대폰은 IP가 자주 바뀝니다.</p></section>
 <section id="v-d" style="display:none"><p class="sub" style="margin:16px 0 10px">서버에 마지막으로 올라간 시각입니다. 어느 컴퓨터에서 열어도 같습니다.</p>
 <table><thead><tr><th style="width:200px">데이터</th><th>저장 위치</th><th style="width:160px">마지막 갱신</th></tr></thead><tbody id="ts"></tbody></table>
 <p class="sub" style="margin:22px 0 10px">각 화면 머리줄에 있던 데이터 기준 문구 (이 브라우저에서 최근에 연 화면)</p>
 <table><thead><tr><th style="width:200px">화면</th><th>데이터 기준</th><th style="width:160px">확인 시각</th></tr></thead><tbody id="td"></tbody></table></section></main>
-<div class="msg" id="msg"></div>
+<aside class="mp" id="mp" aria-label="회원 정보"></aside><div class="msg" id="msg"></div>
 <script>
 ArgusAuth.ready(async ({sb,profile})=>{
   if(profile.role!=='admin'){document.querySelector('main').innerHTML='<h1>관리자만 볼 수 있는 페이지입니다</h1><p class="sub"><a href="./">사이트로 돌아가기</a></p>';return}
@@ -260,32 +271,71 @@ ArgusAuth.ready(async ({sb,profile})=>{
   async function load(){const r=await sb.from('profiles').select('*').order('created_at',{ascending:false});if(r.error){say(r.error.message);return}rows=r.data;
     const since=new Date(Date.now()-30*864e5).toISOString();const a=await sb.from('activity_log').select('user_id,action').gte('at',since).in('action',['login','download']).limit(10000);
     stat={};(a.data||[]).forEach(x=>{const s=stat[x.user_id]=stat[x.user_id]||{login:0,download:0};s[x.action]++});
-    const fu=document.getElementById('f-u');fu.innerHTML='<option value="">전체 회원</option>'+rows.map(x=>`<option value="${x.id}">${esc(x.name||'')} · ${esc(x.email)}</option>`).join('');draw()}
+    const fu=document.getElementById('f-u');document.getElementById('i-u').innerHTML=fu.innerHTML='<option value="">전체 회원</option>'+rows.map(x=>`<option value="${x.id}">${esc(x.name||'')} · ${esc(x.email)}</option>`).join('');draw()}
   function draw(){
     ['pending','approved','rejected'].forEach(s=>document.getElementById('n-'+s).textContent=rows.filter(x=>x.status===s).length);
     document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===tab));
     const a=rows.filter(x=>x.status===tab);
-    document.getElementById('tb').innerHTML=a.map(x=>`<tr data-id="${x.id}"><td><div class="u">${x.avatar?`<img src="${esc(x.avatar)}" referrerpolicy="no-referrer" alt="">`:`<i>${esc((x.name||x.email||'?').slice(0,1))}</i>`}<div>${esc(x.name||'')}${x.role==='admin'?' <span class="st approved">관리자</span>':''}</div></div></td>
-      <td class="mono">${esc(x.email)}</td><td class="mono">${d(x.created_at)}</td><td class="mono">${d(x.last_seen)}</td><td class="mono">${(stat[x.id]||{}).login||0}회 · ${(stat[x.id]||{}).download||0}건 <button class="lk" data-log="${x.id}">기록 보기</button></td><td><span class="st ${x.status}">${{pending:'승인 대기',approved:'승인됨',rejected:'거절'}[x.status]}</span></td>
+    document.getElementById('tb').innerHTML=a.map(x=>`<tr data-id="${x.id}"><td><div class="u">${x.avatar?`<img src="${esc(x.avatar)}" referrerpolicy="no-referrer" alt="">`:`<i>${esc((x.name||x.email||'?').slice(0,1))}</i>`}<div><button class="lk mb" data-m="${x.id}">${esc(x.name||x.email)}</button>${x.role==='admin'?' <span class="st approved">관리자</span>':''}</div></div></td>
+      <td class="mono">${esc(x.email)}</td><td class="mono">${d(x.created_at)}</td><td class="mono">${d(x.last_seen)}</td><td class="mono">${(stat[x.id]||{}).login||0}회 · ${(stat[x.id]||{}).download||0}건 <button class="lk" data-log="${x.id}">기록 보기</button></td><td><span class="st ${x.status}">${{pending:'승인 대기',approved:'승인됨',rejected:'이용 불가'}[x.status]}</span></td>
       <td><input class="memo" value="${esc(x.memo||'')}" placeholder="소속·관계 등"></td>
       <td class="act">${x.id===profile.id?'<span class="mono">본인</span>':
         x.status==='pending'?'<button class="ok" data-a="approved">승인</button><button class="no" data-a="rejected">거절</button>':
-        x.status==='approved'?`<button class="no" data-a="rejected">이용 중지</button>${x.role==='admin'?'<button data-a="member">관리자 해제</button>':'<button data-a="admin">관리자 지정</button>'}<button data-a="pw">임시 비밀번호</button>`:
-        '<button class="ok" data-a="approved">승인</button>'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">해당하는 회원이 없습니다</td></tr>';
+        x.status==='approved'?`<button class="no" data-a="rejected">이용 정지</button>${x.role==='admin'?'<button data-a="member">관리자 해제</button>':'<button data-a="admin">관리자 지정</button>'}<button data-a="pw">임시 비밀번호</button>`:
+        '<button class="ok" data-a="approved">정지 해제</button>'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">해당하는 회원이 없습니다</td></tr>';
   }
   document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.s;draw()}};
   document.getElementById('tb').onclick=async e=>{const lg=e.target.closest('[data-log]');if(lg){show('a');document.getElementById('f-u').value=lg.dataset.log;loadA(true);return}
     const b=e.target.closest('button[data-a]');if(!b)return;const tr=b.closest('tr'),x=rows.find(r=>r.id===tr.dataset.id),a=b.dataset.a;
-    if(a==='pw'){const pw=prompt(`${x.email} 계정의 임시 비밀번호 (8자 이상). 회원에게 전달한 뒤 로그인해서 바꾸도록 안내하세요.`);if(!pw)return;const r=await sb.rpc('admin_set_password',{target:x.id,new_password:pw});say(r.error?r.error.message:'임시 비밀번호를 정했습니다');return}
-    if(a==='rejected'&&!confirm(`${x.email} 계정의 이용을 막을까요?`))return;
+    if(a==='pw'){await setPw(x);return}
+    if(!okSt(x,a))return;
     const st=a==='admin'||a==='member'?x.status:a,role=a==='admin'?'admin':a==='member'?'member':null;
     const r=await sb.rpc('set_member',{target:x.id,new_status:st,new_role:role,new_memo:tr.querySelector('.memo').value});
     if(r.error){say(r.error.message);return}say('저장했습니다');load()};
   document.getElementById('tb').addEventListener('change',async e=>{if(!e.target.classList.contains('memo'))return;const tr=e.target.closest('tr'),x=rows.find(r=>r.id===tr.dataset.id);
     const r=await sb.rpc('set_member',{target:x.id,new_status:x.status,new_role:null,new_memo:e.target.value});say(r.error?r.error.message:'메모를 저장했습니다')});
   // 활동 기록
+  const dev=u=>{u=u||'';if(!u)return '기기 정보 없음';const o=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'기타';
+    const b=/Edg\//.test(u)?'Edge':/Whale\//.test(u)?'Whale':/SamsungBrowser/.test(u)?'삼성 인터넷':/KAKAOTALK/i.test(u)?'카카오톡':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'기타 브라우저';return o+' · '+b};
+  const okSt=(x,a)=>a==='rejected'?confirm(`${x.name||''} ${x.email}\n${x.status==='pending'?'가입 신청을 거절할까요?':'이용을 정지할까요? 바로 데이터를 볼 수 없게 되고, 언제든 해제할 수 있습니다.'}`):a==='approved'&&x.status==='rejected'?confirm(`${x.name||''} ${x.email}\n이용 정지를 해제할까요? 다시 사이트를 이용할 수 있게 됩니다.`):true;
+  async function setSt(x,a){if(!okSt(x,a))return;const r=await sb.rpc('set_member',{target:x.id,new_status:a,new_role:null,new_memo:x.memo||null});if(r.error){say(r.error.message);return}say(a==='rejected'?(x.status==='pending'?'가입을 거절했습니다':'이용을 정지했습니다'):x.status==='rejected'?'정지를 해제했습니다':'승인했습니다');closeM();await load();openM(x.id)}
+  async function setPw(x){const pw=prompt(`${x.email} 계정의 임시 비밀번호 (8자 이상). 회원에게 전달한 뒤 로그인해서 바꾸도록 안내하세요.`);if(!pw)return;const r=await sb.rpc('admin_set_password',{target:x.id,new_password:pw});say(r.error?r.error.message:'임시 비밀번호를 정했습니다');return}
+  // 회원 정보 (이름을 누르면 오른쪽에 열림)
+  const PG_N={'':'첫 화면','index.html':'딜 데이터베이스','markets.html':'시장지표','research.html':'뉴스·리서치','listings.html':'매물·공고','workspace.html':'워크스페이스','fs.html':'F/S 검토','legal.html':'건축 인허가','dashboard.html':'대시보드','admin.html':'회원 관리','classic.html':'첫 화면'};
+  const pn=t=>{const f=String(t||'').split('#')[0].split('/').pop(),k=f.replace(/^npf-|\.html$/g,'');return PG_N[f]||(typeof PN!=='undefined'&&PN[k])||f};
+  const mp=document.getElementById('mp');let mpId='';const closeM=()=>{mp.classList.remove('on');mpId=''};
+  async function openM(id){const x=rows.find(r=>r.id===id);if(!x)return;if(mpId===id){closeM();return}mpId=id;
+    const S={pending:'승인 대기',approved:'승인됨',rejected:'이용 불가 (거절 · 정지)'},kv=(a,b)=>`<dt>${a}</dt><dd>${b||'–'}</dd>`;
+    const paint=(L,I)=>{const c=k=>L?L.filter(y=>y.action===k).length:'…',v={};(L||[]).filter(y=>y.action==='view').forEach(y=>{const k=pn(y.target);v[k]=(v[k]||0)+1});const top=Object.entries(v).sort((a,b)=>b[1]-a[1]).slice(0,6);
+      mp.innerHTML=`<div class="hd"><div><h2>${esc(x.name||x.email)}</h2><span class="mono">${esc(x.memo||'소속 미기재')}</span></div><button class="x" aria-label="닫기">×</button></div>
+      <section><h3>회원 정보</h3><dl>${kv('로그인 ID',esc(x.email))}${kv('비밀번호','<span class="mono">암호화되어 볼 수 없음</span>'+(x.id===profile.id?'':' <button class="lk" id="mp-pw">임시 비밀번호 정하기</button>'))}${kv('소속 · 직급',esc(x.memo||''))}${kv('상태',S[x.status]+(x.role==='admin'?' · 관리자':''))}${kv('가입 신청',d(x.created_at))}${kv('처리 일시',d(x.decided_at))}${kv('최근 접속',d(x.last_seen))}</dl>${x.id===profile.id?'':`<div class="act">${x.status==='approved'?'<button class="no" data-st="rejected">이용 정지</button>':x.status==='pending'?'<button class="ok" data-st="approved">승인</button><button class="no" data-st="rejected">거절</button>':'<button class="ok" data-st="approved">정지 해제</button>'}</div>`}</section>
+      <section><h3>최근 30일 활동${L&&L.length===1000?' (최근 1,000건 기준)':''}</h3><div class="n3"><div><b>${c('login')}</b>로그인</div><div><b>${c('view')}</b>페이지 열람</div><div><b>${c('download')}</b>다운로드</div></div></section>
+      <section><h3>접속한 IP</h3><table>${I===null?'<tr><td>불러오는 중</td></tr>':I.map(y=>`<tr><td><button class="lk ipl" data-ip="${esc(y.ip)}">${esc(y.ip)}</button></td><td>${esc(dev(y.ua))}</td><td>${d(y.last_at)}</td></tr>`).join('')||'<tr><td class="mono">기록 없음</td></tr>'}</table></section>
+      <section><h3>자주 본 화면</h3><table>${top.map(t=>`<tr><td>${esc(t[0])}</td><td>${t[1]}회</td></tr>`).join('')||'<tr><td class="mono">기록 없음</td></tr>'}</table></section>
+      <section style="padding-bottom:24px"><h3>최근 활동</h3><table>${(L||[]).slice(0,12).map(y=>`<tr><td>${AL[y.action]||y.action}</td><td>${esc(y.action==='open'?(y.meta&&y.meta.text)||y.target:y.action==='download'?y.target:pn(y.target))}</td><td>${d(y.at)}</td></tr>`).join('')||'<tr><td class="mono">기록 없음</td></tr>'}</table></section>`;
+      mp.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>setSt(x,b.dataset.st));mp.querySelector('.x').onclick=closeM;const w=document.getElementById('mp-pw');if(w)w.onclick=()=>setPw(x)};
+    paint(null,null);mp.classList.add('on');
+    const [a,b]=await Promise.all([sb.from('activity_log').select('*').eq('user_id',id).gte('at',new Date(Date.now()-30*864e5).toISOString()).order('at',{ascending:false}).limit(1000),sb.rpc('admin_ip_summary',{p_days:30})]);
+    if(mpId===id)paint(a.data||[],(b.data||[]).filter(y=>y.user_id===id))}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('.mb');if(b){openM(b.dataset.m);return}if(mpId&&!ev.target.closest('#mp'))closeM()});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeM()});
+  // 접속 IP (회원 × IP)
+  let iRows=null,iIp='';const $i=k=>document.getElementById('i-'+k);
+  const who=id=>rows.find(x=>x.id===id)||{};
+  async function loadI(){const r=await sb.rpc('admin_ip_summary',{p_days:+$i('d').value});iRows=r.error?[]:r.data;drawI(r.error)}
+  function listI(){const by={},of={};iRows.forEach(x=>{(by[x.ip]=by[x.ip]||new Set()).add(x.user_id);(of[x.user_id]=of[x.user_id]||new Set()).add(x.ip)});
+    return iRows.map(x=>({...x,same:by[x.ip].size,many:of[x.user_id].size})).filter(x=>(!$i('u').value||x.user_id===$i('u').value)&&(!iIp||x.ip===iIp)&&($i('k').value!=='s'||x.same>1)&&($i('k').value!=='m'||x.many>=5))}
+  const noteI=x=>[x.same>1?`다른 회원 ${x.same-1}명도 사용`:'',x.many>=5?`이 회원 IP ${x.many}개`:''].filter(Boolean).join(' · ');
+  function drawI(err){const l=listI(),n=k=>new Set(l.map(x=>x[k])).size;
+    $i('sum').innerHTML=`<div><b>${n('user_id')}</b><span>접속한 회원</span></div><div><b>${n('ip')}</b><span>IP 주소</span></div><div><b>${new Set(l.filter(x=>x.same>1).map(x=>x.ip)).size}</b><span>여러 회원이 쓴 IP</span></div><div><b>${new Set(l.filter(x=>x.many>=5).map(x=>x.user_id)).size}</b><span>IP가 5개 이상인 회원</span></div>`;
+    document.getElementById('ti').innerHTML=(iIp?`<tr><td colspan="8" class="mono">IP ${esc(iIp)} 만 보는 중 <button class="lk" id="i-all">전체 보기</button></td></tr>`:'')+(l.map(x=>`<tr><td><button class="lk mb" data-m="${x.user_id||''}">${esc(who(x.user_id).name||who(x.user_id).email||'(탈퇴)')}</button><div class="mono">${esc(who(x.user_id).email||'')}</div></td><td>${esc(who(x.user_id).memo||'')||'–'}</td><td><button class="lk ipl" data-ip="${esc(x.ip)}">${esc(x.ip)}</button></td><td>${esc(dev(x.ua))}</td><td class="mono">${x.logins}회 · ${x.events}건</td><td class="mono">${d(x.first_at)}</td><td class="mono">${d(x.last_at)}</td><td class="mono nt">${esc(noteI(x))||'–'}</td></tr>`).join('')||`<tr><td colspan="8" class="empty">${err?'서버에 IP 기록 설정이 아직 적용되지 않았습니다':'기록이 없습니다'}</td></tr>`);
+    const a=$i('all');if(a)a.onclick=()=>{iIp='';drawI()}}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('.ipl');if(!b)return;closeM();iIp=b.dataset.ip;$i('u').value='';$i('k').value='';show('i');if(iRows)drawI()});
+  ['u','k'].forEach(k=>$i(k).onchange=()=>{iIp='';drawI()});$i('d').onchange=loadI;
+  $i('csv').onclick=()=>{const c='\ufeff'+[['이름','이메일','소속·직급','IP','기기','로그인','활동','처음 접속','최근 접속','참고'],...listI().map(x=>[who(x.user_id).name||'',who(x.user_id).email||'',who(x.user_id).memo||'',x.ip,dev(x.ua),x.logins,x.events,d(x.first_at),d(x.last_at),noteI(x)])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='argus_접속IP.csv';a.click()};
   const AL={login:'로그인',view:'페이지 열람',download:'다운로드',open:'원문·링크 열기'};let aRows=[],page=0;const PG=200;
-  function show(v){document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['m','a','d'].forEach(k=>document.getElementById('v-'+k).style.display=v===k?'':'none');if(v==='d')drawD()}
+  function show(v){document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['m','a','i','d'].forEach(k=>document.getElementById('v-'+k).style.display=v===k?'':'none');if(v==='d')drawD();if(v==='i'&&!iRows)loadI()}
   const DN={deals:'딜 데이터베이스',listings:'매물·공고',research:'뉴스·리서치',markets:'시장지표',market:'시장지표',news:'뉴스레터',newsletters:'뉴스레터',reports:'리서치 보고서'};
   const PN={office:'대시보드 · 오피스',logi:'대시보드 · 물류센터',hotel:'대시보드 · 호텔',hotel2:'대시보드 · 호텔 상세',dc:'대시보드 · 데이터센터',dc2:'대시보드 · 허가 분석',cons:'대시보드 · 시공사',abs:'대시보드 · 유동화',apt:'대시보드 · 아파트'};
   async function drawD(){let o={};try{o=JSON.parse(localStorage.getItem('argusMeta')||'{}')}catch(e){}const k=Object.keys(o);document.getElementById('td').innerHTML=k.map(p=>`<tr><td>${esc(o[p].t||p)}</td><td class="mono">${esc(o[p].m)}</td><td class="mono">${d(o[p].at)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">아직 모인 정보가 없습니다 — 딜 데이터베이스 · 시장지표 · 매물·공고 · 뉴스·리서치를 한 번 열면 채워집니다</td></tr>';
@@ -303,11 +353,11 @@ ArgusAuth.ready(async ({sb,profile})=>{
   function drawA(){const nm=id=>{const p=rows.find(x=>x.id===id);return p?(p.name||p.email):'(탈퇴)'};
     const c=k=>aRows.filter(x=>x.action===k).length;
     document.getElementById('sum').innerHTML=`<div><b>${new Set(aRows.map(x=>x.user_id)).size}</b><span>활동한 회원</span></div><div><b>${c('login')}</b><span>로그인</span></div><div><b>${c('view')}</b><span>페이지 열람</span></div><div><b>${c('download')}</b><span>다운로드</span></div>`;
-    document.getElementById('ta').innerHTML=aRows.map(x=>`<tr><td class="mono">${d(x.at)}</td><td>${esc(nm(x.user_id))}<div class="mono">${esc(x.email||'')}</div></td><td><span class="ac ${x.action}">${AL[x.action]||x.action}</span></td><td class="tgt">${x.action==='open'?`<a href="${esc(x.target)}" target="_blank" rel="noopener">${esc((x.meta&&x.meta.text)||x.target)}</a>`:esc(x.target||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">기록이 없습니다</td></tr>'}
+    document.getElementById('ta').innerHTML=aRows.map(x=>`<tr><td class="mono">${d(x.at)}</td><td><button class="lk mb" data-m="${x.user_id||''}">${esc(nm(x.user_id))}</button><div class="mono">${esc(x.email||'')}</div></td><td><span class="ac ${x.action}">${AL[x.action]||x.action}</span></td><td class="tgt">${x.action==='open'?`<a href="${esc(x.target)}" target="_blank" rel="noopener">${esc((x.meta&&x.meta.text)||x.target)}</a>`:esc(x.target||'')}</td><td class="mono">${x.ip?`<button class="lk ipl" data-ip="${esc(x.ip)}">${esc(x.ip)}</button><div>${esc(dev(x.ua))}</div>`:'–'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">기록이 없습니다</td></tr>'}
   ['f-u','f-a','f-d'].forEach(id=>document.getElementById(id).onchange=()=>loadA(true));
   document.getElementById('f-more').onclick=()=>loadA(false);
   document.getElementById('f-csv').onclick=()=>{const nm=id=>{const p=rows.find(x=>x.id===id);return p?(p.name||''):''};
-    const csv='\ufeff'+[['시각','이름','이메일','기록','대상'],...aRows.map(x=>[new Date(x.at).toLocaleString('ko-KR'),nm(x.user_id),x.email||'',AL[x.action]||x.action,x.target||''])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const csv='\ufeff'+[['시각','이름','이메일','기록','대상','IP','기기'],...aRows.map(x=>[new Date(x.at).toLocaleString('ko-KR'),nm(x.user_id),x.email||'',AL[x.action]||x.action,x.target||'',x.ip||'',x.ip?dev(x.ua):''])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='argus_활동기록.csv';a.click()};
   await load();
 });
